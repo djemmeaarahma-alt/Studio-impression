@@ -1,4 +1,4 @@
-CTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
@@ -35,13 +35,14 @@ nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{text-decoration:none;color:var(--dark);font-size:13px}
 nav a:hover{color:var(--pink)}
 .header-actions{display:flex;gap:9px;align-items:center}
-button{
+button,select{
   border:0;cursor:pointer;
   font-family:inherit;
 }
 .lang,.cart-btn{
   padding:9px 13px;border-radius:22px;
   background:var(--light);color:var(--dark);
+  font-size:13px;
 }
 .hero{
   min-height:430px;padding:85px 8%;
@@ -134,8 +135,8 @@ footer{
 }
 #cartPanel{
   display:none;position:fixed;z-index:30;
-  right:15px;top:80px;width:min(350px,92vw);
-  max-height:80vh;overflow:auto;
+  right:15px;top:80px;width:min(360px,93vw);
+  max-height:82vh;overflow:auto;
   background:white;border:1px solid #f0dce4;
   border-radius:15px;padding:20px;
   box-shadow:0 8px 35px #0002;
@@ -158,12 +159,21 @@ body.arabic #cartPanel{right:auto;left:15px}
   border-top:1px solid #f3e4e9;
   display:flex;flex-direction:column;gap:8px;
 }
-.order-form input,.order-form textarea{
+.order-form input,.order-form select,.order-form textarea{
   width:100%;padding:9px 11px;
   border:1px solid #e7ccd6;border-radius:10px;
-  font-family:inherit;font-size:13px;
+  font-family:inherit;font-size:13px;background:#fff;color:var(--dark);
 }
 .order-form textarea{resize:vertical;min-height:60px}
+.delivery-box{
+  display:flex;gap:8px;
+}
+.delivery-option{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 10px;border:1px solid #e7ccd6;border-radius:10px;
+  font-size:12px;cursor:pointer;background:#fffafb;
+}
+.delivery-option input{width:auto;margin:0}
 .cart-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .cart-actions button{flex:1}
 @media(max-width:650px){
@@ -179,166 +189,182 @@ body.arabic #cartPanel{right:auto;left:15px}
 <header>
   <div class="logo">✿ STUDIO IMPRESSION</div>
   <nav>
-    <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
-    <a href="#collections" data-en="Collections" data-ar="المجموعات">Collections</a>
-    <a href="#shop" data-en="Shop" data-ar="المتجر">Shop</a>
-    <a href="#about" data-en="About" data-ar="من نحن">About</a>
-    <a href="#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+    <a href="#home" data-en="Home" data-ar="الرئيسية" data-fr="Accueil">Home</a>
+    <a href="#collections" data-en="Collections" data-ar="المجموعات" data-fr="Collections">Collections</a>
+    <a href="#shop" data-en="Shop" data-ar="المتجر" data-fr="Boutique">Shop</a>
+    <a href="#about" data-en="About" data-ar="من نحن" data-fr="À propos">About</a>
+    <a href="#contact" data-en="Contact" data-ar="اتصل بنا" data-fr="Contact">Contact</a>
   </nav>
   <div class="header-actions">
-    <button class="lang" onclick="toggleLanguage()">عربي / EN</button>
-    <button class="cart-btn" onclick="toggleCart()">🛍️ <span data-en="Cart" data-ar="السلة">Cart</span> (<span id="cartCount">0</span>)</button>
+    <select id="langSelect" class="lang" aria-label="Language" onchange="setLanguage(this.value)">
+      <option value="en">EN</option>
+      <option value="ar">العربية</option>
+      <option value="fr">FR</option>
+    </select>
+    <button class="cart-btn" onclick="toggleCart()">🛍️ <span data-en="Cart" data-ar="السلة" data-fr="Panier">Cart</span> (<span id="cartCount">0</span>)</button>
   </div>
 </header>
 
 <div id="cartPanel">
-  <h3 data-en="Your Shopping Cart" data-ar="سلة مشترياتك">Your Shopping Cart</h3>
+  <h3 data-en="Your Shopping Cart" data-ar="سلة مشترياتك" data-fr="Votre panier">Your Shopping Cart</h3>
   <div id="cartItems"></div>
-  <p id="emptyCart" data-en="Your cart is empty." data-ar="سلتك فارغة.">Your cart is empty.</p>
+  <p id="emptyCart" data-en="Your cart is empty." data-ar="سلتك فارغة." data-fr="Votre panier est vide.">Your cart is empty.</p>
 
   <div class="cart-total" id="cartTotalRow" style="display:none;">
-    <span data-en="Total:" data-ar="المجموع:">Total:</span>
+    <span data-en="Total:" data-ar="المجموع:" data-fr="Total :">Total:</span>
     <span id="cartTotal">0 DA</span>
   </div>
 
   <form id="orderForm" class="order-form" onsubmit="submitOrder(event)">
-    <input type="text" id="firstName" required placeholder="First name / الاسم">
-    <input type="text" id="lastName" required placeholder="Last name / اللقب">
-    <input type="tel" id="phone" required placeholder="Phone / الهاتف">
-    <textarea id="notes" placeholder="Notes (color, size, text...) / ملاحظات (اللون، المقاس، النص...)"></textarea>
-    <button type="submit" class="primary" style="width:100%" data-en="Confirm Order" data-ar="تأكيد الطلب">Confirm Order</button>
+    <input type="text" id="firstName" required placeholder="First name / الاسم / Prénom" data-ph-en="First name" data-ph-ar="الاسم" data-ph-fr="Prénom">
+    <input type="text" id="lastName" required placeholder="Last name / اللقب / Nom" data-ph-en="Last name" data-ph-ar="اللقب" data-ph-fr="Nom">
+    <input type="tel" id="phone" required placeholder="Phone / الهاتف / Téléphone" data-ph-en="Phone" data-ph-ar="الهاتف" data-ph-fr="Téléphone">
+
+    <div class="delivery-box">
+      <label class="delivery-option">
+        <input type="radio" name="deliveryType" value="Home" checked>
+        <span data-en="Home Delivery" data-ar="توصيل للمنزل" data-fr="À domicile">Home Delivery</span>
+      </label>
+      <label class="delivery-option">
+        <input type="radio" name="deliveryType" value="Stop Desk">
+        <span data-en="Office / Stop Desk" data-ar="للبيرو / وكالة" data-fr="Bureau / Stop Desk">Office / Stop Desk</span>
+      </label>
+    </div>
+
+    <input type="text" id="address" required placeholder="Wilaya, commune & address" data-ph-en="Wilaya, commune & address" data-ph-ar="الولاية، البلدية والعنوان" data-ph-fr="Wilaya, commune et adresse">
+    <textarea id="notes" placeholder="Notes (color, size, text...)" data-ph-en="Notes (color, size, text...)" data-ph-ar="ملاحظات (اللون، المقاس، النص...)" data-ph-fr="Notes (couleur, taille, texte...)"></textarea>
+    <button type="submit" class="primary" style="width:100%" data-en="Confirm Order" data-ar="تأكيد الطلب" data-fr="Confirmer la commande">Confirm Order</button>
   </form>
 
   <div class="cart-actions">
-    <button class="lang" onclick="toggleCart()" data-en="Continue Shopping" data-ar="مواصلة التسوق">Continue Shopping</button>
+    <button class="lang" onclick="toggleCart()" data-en="Continue Shopping" data-ar="مواصلة التسوق" data-fr="Continuer mes achats">Continue Shopping</button>
   </div>
 </div>
 
 <main>
 <section class="hero" id="home">
   <div class="hero-content">
-    <div class="eyebrow" data-en="CREATIVITY • PRINTING • DETAILS" data-ar="إبداع • طباعة • تفاصيل">CREATIVITY • PRINTING • DETAILS</div>
-    <h1 data-en="Beautiful Ideas, Beautifully Printed." data-ar="أفكار جميلة، مطبوعة بكل أناقة.">Beautiful Ideas, Beautifully Printed.</h1>
-    <p data-en="Discover lovely stationery, planners, invitations and personalized printing made with love." data-ar="اكتشفي أجمل الدفاتر والبلانرات وكروت الدعوة وخدمات الطباعة المخصصة بكل حب.">Discover lovely stationery, planners, invitations and personalized printing made with love.</p>
-    <a href="#shop" class="primary" data-en="Explore Our Shop" data-ar="اكتشفي منتجاتنا">Explore Our Shop</a>
+    <div class="eyebrow" data-en="CREATIVITY • PRINTING • DETAILS" data-ar="إبداع • طباعة • تفاصيل" data-fr="CRÉATIVITÉ • IMPRESSION • DÉTAILS">CREATIVITY • PRINTING • DETAILS</div>
+    <h1 data-en="Beautiful Ideas, Beautifully Printed." data-ar="أفكار جميلة، مطبوعة بكل أناقة." data-fr="De belles idées, imprimées avec élégance.">Beautiful Ideas, Beautifully Printed.</h1>
+    <p data-en="Discover lovely stationery, planners, invitations and personalized printing made with love." data-ar="اكتشفي أجمل الدفاتر والبلانرات وكروت الدعوة وخدمات الطباعة المخصصة بكل حب." data-fr="Découvrez de jolies papeteries, agendas, faire-part et impressions personnalisées faits avec amour.">Discover lovely stationery, planners, invitations and personalized printing made with love.</p>
+    <a href="#shop" class="primary" data-en="Explore Our Shop" data-ar="اكتشفي منتجاتنا" data-fr="Découvrir la boutique">Explore Our Shop</a>
   </div>
 </section>
 
 <section id="collections">
   <div class="section-title">
-    <h2 data-en="Our Collections" data-ar="مجموعاتنا">Our Collections</h2>
-    <p data-en="Little details that make every day special." data-ar="تفاصيل صغيرة تجعل كل يوم مميزاً.">Little details that make every day special.</p>
+    <h2 data-en="Our Collections" data-ar="مجموعاتنا" data-fr="Nos collections">Our Collections</h2>
+    <p data-en="Little details that make every day special." data-ar="تفاصيل صغيرة تجعل كل يوم مميزاً." data-fr="De petits détails qui rendent chaque jour spécial.">Little details that make every day special.</p>
   </div>
 
   <div class="categories">
     <div class="category">
       <div class="emoji">📓</div>
-      <h3 data-en="Notebooks & Journals" data-ar="الدفاتر والكراريس">Notebooks & Journals</h3>
-      <p data-en="Beautiful notebooks for your notes and ideas." data-ar="دفاتر جميلة لملاحظاتك وأفكارك.">Beautiful notebooks for your notes and ideas.</p>
+      <h3 data-en="Notebooks & Journals" data-ar="الدفاتر والكراريس" data-fr="Carnets & Journaux">Notebooks & Journals</h3>
+      <p data-en="Beautiful notebooks for your notes and ideas." data-ar="دفاتر جميلة لملاحظاتك وأفكارك." data-fr="De beaux carnets pour vos notes et idées.">Beautiful notebooks for your notes and ideas.</p>
     </div>
     <div class="category">
       <div class="emoji">🗓️</div>
-      <h3 data-en="Planners" data-ar="البلانرات">Planners</h3>
-      <p data-en="Organize your goals and your days." data-ar="نظمي أهدافك وأيامك.">Organize your goals and your days.</p>
+      <h3 data-en="Planners" data-ar="البلانرات" data-fr="Agendas">Planners</h3>
+      <p data-en="Organize your goals and your days." data-ar="نظمي أهدافك وأيامك." data-fr="Organisez vos objectifs et vos journées.">Organize your goals and your days.</p>
     </div>
     <div class="category">
       <div class="emoji">🌷</div>
-      <h3 data-en="Stickers" data-ar="الستيكرز">Stickers</h3>
-      <p data-en="Cute and customized stickers." data-ar="ستيكرز لطيفة ومخصصة حسب الطلب.">Cute and customized stickers.</p>
+      <h3 data-en="Stickers" data-ar="الستيكرز" data-fr="Autocollants">Stickers</h3>
+      <p data-en="Cute and customized stickers." data-ar="ستيكرز لطيفة ومخصصة حسب الطلب." data-fr="Des autocollants mignons et personnalisés.">Cute and customized stickers.</p>
     </div>
     <div class="category">
       <div class="emoji">📝</div>
-      <h3 data-en="Sticky Notes" data-ar="الملاحظات اللاصقة">Sticky Notes</h3>
-      <p data-en="Pretty notes for everyday reminders." data-ar="ملاحظات جميلة لتذكيراتك اليومية.">Pretty notes for everyday reminders.</p>
+      <h3 data-en="Sticky Notes" data-ar="الملاحظات اللاصقة" data-fr="Notes adhésives">Sticky Notes</h3>
+      <p data-en="Pretty notes for everyday reminders." data-ar="ملاحظات جميلة لتذكيراتك اليومية." data-fr="De jolies notes pour vos rappels quotidiens.">Pretty notes for everyday reminders.</p>
     </div>
     <div class="category">
       <div class="emoji">📚</div>
-      <h3 data-en="Training Notebooks" data-ar="دفاتر التربص">Training Notebooks</h3>
-      <p data-en="Training notebooks for teachers and supervisors." data-ar="دفاتر تربص للأساتذة والمشرفين.">Training notebooks for teachers and supervisors.</p>
+      <h3 data-en="Training Notebooks" data-ar="دفاتر التربص" data-fr="Cahiers de stage">Training Notebooks</h3>
+      <p data-en="Training notebooks for teachers and supervisors." data-ar="دفاتر تربص للأساتذة والمشرفين." data-fr="Cahiers de stage pour enseignants et encadrants.">Training notebooks for teachers and supervisors.</p>
     </div>
     <div class="category">
       <div class="emoji">💌</div>
-      <h3 data-en="Business Cards" data-ar="كروت الفيزيت">Business Cards</h3>
-      <p data-en="Elegant business cards for your brand." data-ar="كروت فيزيت أنيقة لتعريف الزبائن بنشاطك.">Elegant business cards for your brand.</p>
+      <h3 data-en="Business Cards" data-ar="كروت الفيزيت" data-fr="Cartes de visite">Business Cards</h3>
+      <p data-en="Elegant business cards for your brand." data-ar="كروت فيزيت أنيقة لتعريف الزبائن بنشاطك." data-fr="Des cartes de visite élégantes pour votre marque.">Elegant business cards for your brand.</p>
     </div>
     <div class="category">
       <div class="emoji">💍</div>
-      <h3 data-en="Wedding Invitations" data-ar="كروت الدعوة">Wedding Invitations</h3>
-      <p data-en="Special invitations for weddings and events." data-ar="كروت دعوة مميزة للأعراس والمناسبات.">Special invitations for weddings and events.</p>
+      <h3 data-en="Wedding Invitations" data-ar="كروت الدعوة" data-fr="Faire-part de mariage">Wedding Invitations</h3>
+      <p data-en="Special invitations for weddings and events." data-ar="كروت دعوة مميزة للأعراس والمناسبات." data-fr="Des invitations uniques pour mariages et événements.">Special invitations for weddings and events.</p>
     </div>
     <div class="category">
       <div class="emoji">🎨</div>
-      <h3 data-en="Custom Printing" data-ar="الطباعة حسب الطلب">Custom Printing</h3>
-      <p data-en="Your ideas, our creative touch." data-ar="أفكارك نطبعوها بلمستنا الإبداعية.">Your ideas, our creative touch.</p>
+      <h3 data-en="Custom Printing" data-ar="الطباعة حسب الطلب" data-fr="Impression sur mesure">Custom Printing</h3>
+      <p data-en="Your ideas, our creative touch." data-ar="أفكارك نطبعوها بلمستنا الإبداعية." data-fr="Vos idées, notre touche créative.">Your ideas, our creative touch.</p>
     </div>
   </div>
 </section>
 
 <section id="shop">
   <div class="section-title">
-    <h2 data-en="Featured Products" data-ar="منتجاتنا المميزة">Featured Products</h2>
-    <p data-en="Made with care, created for you." data-ar="صُنعت بعناية ومن أجلك.">Made with care, created for you.</p>
+    <h2 data-en="Featured Products" data-ar="منتجاتنا المميزة" data-fr="Produits phares">Featured Products</h2>
+    <p data-en="Made with care, created for you." data-ar="صُنعت بعناية ومن أجلك." data-fr="Fabriqués avec soin, créés pour vous.">Made with care, created for you.</p>
   </div>
 
   <div class="products">
-    <!-- باش تضيفي صورة: بدّلي 📔 بـ <img src="images/notebook.jpg" alt="Elegant Notebooks"> -->
     <div class="product">
       <div class="product-image">📔</div>
       <div class="product-info">
-        <h3 data-en="Elegant Notebooks" data-ar="دفاتر أنيقة">Elegant Notebooks</h3>
-        <p data-en="Lovely notebooks for your daily writing." data-ar="دفاتر جميلة للكتابة اليومية.">Lovely notebooks for your daily writing.</p>
+        <h3 data-en="Elegant Notebooks" data-ar="دفاتر أنيقة" data-fr="Carnets élégants">Elegant Notebooks</h3>
+        <p data-en="Lovely notebooks for your daily writing." data-ar="دفاتر جميلة للكتابة اليومية." data-fr="De jolis carnets pour votre écriture quotidienne.">Lovely notebooks for your daily writing.</p>
         <div class="price">800 DA</div>
-        <button onclick="addToCart('Elegant Notebooks','دفاتر أنيقة', 800)" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+        <button onclick="addToCart('Elegant Notebooks','دفاتر أنيقة','Carnets élégants', 800)" data-en="Add to Cart" data-ar="أضيفي للسلة" data-fr="Ajouter au panier">Add to Cart</button>
       </div>
     </div>
 
     <div class="product">
       <div class="product-image">🌸</div>
       <div class="product-info">
-        <h3 data-en="2027 Planner" data-ar="بلانر 2027">2027 Planner</h3>
-        <p data-en="Plan your year, goals and dreams." data-ar="نظمي عامك وأهدافك وأحلامك.">Plan your year, goals and dreams.</p>
+        <h3 data-en="2027 Planner" data-ar="بلانر 2027" data-fr="Agenda 2027">2027 Planner</h3>
+        <p data-en="Plan your year, goals and dreams." data-ar="نظمي عامك وأهدافك وأحلامك." data-fr="Planifiez votre année, vos objectifs et vos rêves.">Plan your year, goals and dreams.</p>
         <div class="price">1500 DA</div>
-        <button onclick="addToCart('2027 Planner','بلانر 2027', 1500)" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+        <button onclick="addToCart('2027 Planner','بلانر 2027','Agenda 2027', 1500)" data-en="Add to Cart" data-ar="أضيفي للسلة" data-fr="Ajouter au panier">Add to Cart</button>
       </div>
     </div>
 
     <div class="product">
       <div class="product-image">🌷</div>
       <div class="product-info">
-        <h3 data-en="Custom Stickers" data-ar="ستيكرز مخصصة">Custom Stickers</h3>
-        <p data-en="Personalized stickers made for you." data-ar="ستيكرز مخصصة على ذوقك.">Personalized stickers made for you.</p>
+        <h3 data-en="Custom Stickers" data-ar="ستيكرز مخصصة" data-fr="Autocollants sur mesure">Custom Stickers</h3>
+        <p data-en="Personalized stickers made for you." data-ar="ستيكرز مخصصة على ذوقك." data-fr="Des autocollants personnalisés faits pour vous.">Personalized stickers made for you.</p>
         <div class="price">400 DA</div>
-        <button onclick="addToCart('Custom Stickers','ستيكرز مخصصة', 400)" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+        <button onclick="addToCart('Custom Stickers','ستيكرز مخصصة','Autocollants sur mesure', 400)" data-en="Add to Cart" data-ar="أضيفي للسلة" data-fr="Ajouter au panier">Add to Cart</button>
       </div>
     </div>
 
     <div class="product">
       <div class="product-image">💌</div>
       <div class="product-info">
-        <h3 data-en="Business Cards" data-ar="كروت فيزيت">Business Cards</h3>
-        <p data-en="Professional cards with your own design." data-ar="كروت احترافية بتصميمك ومعلوماتك.">Professional cards with your own design.</p>
+        <h3 data-en="Business Cards" data-ar="كروت فيزيت" data-fr="Cartes de visite">Business Cards</h3>
+        <p data-en="Professional cards with your own design." data-ar="كروت احترافية بتصميمك ومعلوماتك." data-fr="Des cartes professionnelles avec votre design.">Professional cards with your own design.</p>
         <div class="price">1200 DA</div>
-        <button onclick="addToCart('Business Cards','كروت فيزيت', 1200)" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+        <button onclick="addToCart('Business Cards','كروت فيزيت','Cartes de visite', 1200)" data-en="Add to Cart" data-ar="أضيفي للسلة" data-fr="Ajouter au panier">Add to Cart</button>
       </div>
     </div>
 
     <div class="product">
       <div class="product-image">💍</div>
       <div class="product-info">
-        <h3 data-en="Wedding Invitations" data-ar="كروت دعوة">Wedding Invitations</h3>
-        <p data-en="Beautiful invitations for your special day." data-ar="كروت دعوة أنيقة ليومك المميز.">Beautiful invitations for your special day.</p>
+        <h3 data-en="Wedding Invitations" data-ar="كروت دعوة" data-fr="Faire-part de mariage">Wedding Invitations</h3>
+        <p data-en="Beautiful invitations for your special day." data-ar="كروت دعوة أنيقة ليومك المميز." data-fr="De belles invitations pour votre grand jour.">Beautiful invitations for your special day.</p>
         <div class="price">2000 DA</div>
-        <button onclick="addToCart('Wedding Invitations','كروت دعوة', 2000)" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+        <button onclick="addToCart('Wedding Invitations','كروت دعوة','Faire-part de mariage', 2000)" data-en="Add to Cart" data-ar="أضيفي للسلة" data-fr="Ajouter au panier">Add to Cart</button>
       </div>
     </div>
 
     <div class="product">
       <div class="product-image">📚</div>
       <div class="product-info">
-        <h3 data-en="Training Notebooks" data-ar="دفاتر التربص">Training Notebooks</h3>
-        <p data-en="For teachers and supervisors." data-ar="للأساتذة والمشرفين.">For teachers and supervisors.</p>
+        <h3 data-en="Training Notebooks" data-ar="دفاتر التربص" data-fr="Cahiers de stage">Training Notebooks</h3>
+        <p data-en="For teachers and supervisors." data-ar="للأساتذة والمشرفين." data-fr="Pour enseignants et encadrants.">For teachers and supervisors.</p>
         <div class="price">900 DA</div>
-        <button onclick="addToCart('Training Notebooks','دفاتر التربص', 900)" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+        <button onclick="addToCart('Training Notebooks','دفاتر التربص','Cahiers de stage', 900)" data-en="Add to Cart" data-ar="أضيفي للسلة" data-fr="Ajouter au panier">Add to Cart</button>
       </div>
     </div>
   </div>
@@ -346,55 +372,64 @@ body.arabic #cartPanel{right:auto;left:15px}
 
 <section class="about" id="about">
   <div class="section-title">
-    <h2 data-en="A Little About Us" data-ar="من نحن">A Little About Us</h2>
+    <h2 data-en="A Little About Us" data-ar="من نحن" data-fr="À propos de nous">A Little About Us</h2>
   </div>
-  <p data-en="At STUDIO IMPRESSION, we love turning creative ideas into beautiful printed pieces. From planners and notebooks to business cards and wedding invitations, every detail matters to us." data-ar="في STUDIO IMPRESSION نحب نحولو الأفكار الإبداعية إلى مطبوعات جميلة. من البلانرات والدفاتر إلى كروت الفيزيت ودعوات الأعراس، كل تفصيلة تهمنا.">At STUDIO IMPRESSION, we love turning creative ideas into beautiful printed pieces. From planners and notebooks to business cards and wedding invitations, every detail matters to us.</p>
+  <p data-en="At STUDIO IMPRESSION, we love turning creative ideas into beautiful printed pieces. From planners and notebooks to business cards and wedding invitations, every detail matters to us." data-ar="في STUDIO IMPRESSION نحب نحولو الأفكار الإبداعية إلى مطبوعات جميلة. من البلانرات والدفاتر إلى كروت الفيزيت ودعوات الأعراس، كل تفصيلة تهمنا." data-fr="Chez STUDIO IMPRESSION, nous aimons transformer des idées créatives en belles impressions. Des agendas et carnets aux cartes de visite et faire-part, chaque détail compte.">At STUDIO IMPRESSION, we love turning creative ideas into beautiful printed pieces. From planners and notebooks to business cards and wedding invitations, every detail matters to us.</p>
 </section>
 
 <section>
   <div class="section-title">
-    <h2 data-en="Our Printing Services" data-ar="خدمات الطباعة">Our Printing Services</h2>
-    <p data-en="Personalized creations for every occasion." data-ar="تصاميم مخصصة لكل مناسبة.">Personalized creations for every occasion.</p>
+    <h2 data-en="Our Printing Services" data-ar="خدمات الطباعة" data-fr="Nos services d'impression">Our Printing Services</h2>
+    <p data-en="Personalized creations for every occasion." data-ar="تصاميم مخصصة لكل مناسبة." data-fr="Des créations personnalisées pour chaque occasion.">Personalized creations for every occasion.</p>
   </div>
   <div class="services">
-    <div class="service"><span>💼</span><h3 data-en="Business Cards" data-ar="كروت الفيزيت">Business Cards</h3><p data-en="Make your business memorable." data-ar="خلي نشاطك يبقى في الذاكرة.">Make your business memorable.</p></div>
-    <div class="service"><span>💌</span><h3 data-en="Wedding Invitations" data-ar="كروت الدعوة">Wedding Invitations</h3><p data-en="Invitations for weddings and celebrations." data-ar="دعوات للأعراس والاحتفالات.">Invitations for weddings and celebrations.</p></div>
-    <div class="service"><span>🎨</span><h3 data-en="Custom Designs" data-ar="تصاميم حسب الطلب">Custom Designs</h3><p data-en="Tell us your idea and we will create it." data-ar="ابعثيلنا فكرتك ونصمموهالك.">Tell us your idea and we will create it.</p></div>
-    <div class="service"><span>🖨️</span><h3 data-en="Custom Printing" data-ar="طباعة مخصصة">Custom Printing</h3><p data-en="Printing made to match your needs." data-ar="طباعة على حساب طلبك واحتياجاتك.">Printing made to match your needs.</p></div>
+    <div class="service"><span>💼</span><h3 data-en="Business Cards" data-ar="كروت الفيزيت" data-fr="Cartes de visite">Business Cards</h3><p data-en="Make your business memorable." data-ar="خلي نشاطك يبقى في الذاكرة." data-fr="Rendez votre activité inoubliable.">Make your business memorable.</p></div>
+    <div class="service"><span>💌</span><h3 data-en="Wedding Invitations" data-ar="كروت الدعوة" data-fr="Faire-part">Wedding Invitations</h3><p data-en="Invitations for weddings and celebrations." data-ar="دعوات للأعراس والاحتفالات." data-fr="Invitations pour mariages et fêtes.">Invitations for weddings and celebrations.</p></div>
+    <div class="service"><span>🎨</span><h3 data-en="Custom Designs" data-ar="تصاميم حسب الطلب" data-fr="Designs sur mesure">Custom Designs</h3><p data-en="Tell us your idea and we will create it." data-ar="ابعثيلنا فكرتك ونصمموهالك." data-fr="Partagez votre idée et nous la créerons.">Tell us your idea and we will create it.</p></div>
+    <div class="service"><span>🖨️</span><h3 data-en="Custom Printing" data-ar="طباعة مخصصة" data-fr="Impression personnalisée">Custom Printing</h3><p data-en="Printing made to match your needs." data-ar="طباعة على حساب طلبك واحتياجاتك." data-fr="Une impression adaptée à vos besoins.">Printing made to match your needs.</p></div>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="section-title">
-    <h2 data-en="Let's Create Something Beautiful" data-ar="خلينا نصنعو حاجة جميلة">Let's Create Something Beautiful</h2>
-    <p data-en="Have an idea or want to place an order? Contact us." data-ar="عندك فكرة أو حابة تطلبي؟ تواصلي معنا.">Have an idea or want to place an order? Contact us.</p>
+    <h2 data-en="Let's Create Something Beautiful" data-ar="خلينا نصنعو حاجة جميلة" data-fr="Créons quelque chose de beau">Let's Create Something Beautiful</h2>
+    <p data-en="Have an idea or want to place an order? Contact us." data-ar="عندك فكرة أو حابة تطلبي؟ تواصلي معنا." data-fr="Une idée ou une commande ? Contactez-nous.">Have an idea or want to place an order? Contact us.</p>
   </div>
   <p>STUDIO IMPRESSION 🌸</p>
-  <p data-en="Instagram / Phone: add your contact here" data-ar="إنستغرام / الهاتف: ضيفي معلوماتك هنا">Instagram / Phone: add your contact here</p>
+  <p data-en="Instagram / Phone: add your contact here" data-ar="إنستغرام / الهاتف: ضيفي معلوماتك هنا" data-fr="Instagram / Téléphone : ajoutez vos coordonnées ici">Instagram / Phone: add your contact here</p>
 </section>
 </main>
 
 <footer>
-  © 2026 STUDIO IMPRESSION — <span data-en="Made with love" data-ar="صُنع بكل حب">Made with love</span> ✿
+  © 2026 STUDIO IMPRESSION — <span data-en="Made with love" data-ar="صُنع بكل حب" data-fr="Fait avec amour">Made with love</span> ✿
 </footer>
 
 <script>
 let cart=[];
 let currentLanguage='en';
 
-function toggleLanguage(){
-  currentLanguage=currentLanguage==='en'?'ar':'en';
+function setLanguage(lang){
+  currentLanguage=['en','ar','fr'].includes(lang)?lang:'en';
   document.documentElement.lang=currentLanguage;
   document.documentElement.dir=currentLanguage==='ar'?'rtl':'ltr';
   document.body.classList.toggle('arabic',currentLanguage==='ar');
+  document.getElementById('langSelect').value=currentLanguage;
+
   document.querySelectorAll('[data-en]').forEach(el=>{
-    el.textContent=el.getAttribute('data-'+currentLanguage);
+    const val=el.getAttribute('data-'+currentLanguage);
+    if(val)el.textContent=val;
   });
+
+  document.querySelectorAll('[data-ph-en]').forEach(el=>{
+    const ph=el.getAttribute('data-ph-'+currentLanguage);
+    if(ph)el.placeholder=ph;
+  });
+
   renderCart();
 }
 
-function addToCart(en,ar,price){
-  cart.push({en,ar,price});
+function addToCart(en,ar,fr,price){
+  cart.push({en,ar,fr,price});
   document.getElementById('cartCount').textContent=cart.length;
   renderCart();
   document.getElementById('cartPanel').style.display='block';
@@ -421,10 +456,11 @@ function renderCart(){
     const div=document.createElement('div');
     div.className='cart-item';
     const name=document.createElement('span');
-    name.textContent=(currentLanguage==='ar'?item.ar:item.en)+' — '+item.price+' DA';
+    const label=item[currentLanguage]||item.en;
+    name.textContent=label+' — '+item.price+' DA';
     const remove=document.createElement('button');
     remove.className='remove';
-    remove.textContent=currentLanguage==='ar'?'حذف':'Remove';
+    remove.textContent=currentLanguage==='ar'?'حذف':(currentLanguage==='fr'?'Supprimer':'Remove');
     remove.onclick=()=>removeFromCart(index);
     div.append(name,remove);
     container.appendChild(div);
@@ -463,6 +499,8 @@ async function submitOrder(event) {
   const firstName = document.getElementById('firstName').value.trim();
   const lastName = document.getElementById('lastName').value.trim();
   const phone = document.getElementById('phone').value.trim();
+  const deliveryType = document.querySelector('input[name="deliveryType"]:checked')?.value || 'Home';
+  const address = document.getElementById('address').value.trim();
   const notes = document.getElementById('notes').value.trim();
 
   if (!cart.length) {
@@ -470,12 +508,17 @@ async function submitOrder(event) {
     return;
   }
 
-  if (!phone) {
-    alert('يرجى إدخال رقم الهاتف.');
+  if (!phone || !address) {
+    alert('يرجى إدخال رقم الهاتف والعنوان.');
     return;
   }
 
   const totalPrice = cart.reduce((sum, item) => sum + item.price, 0);
+  const fullNotes = [
+    `Delivery: ${deliveryType}`,
+    `Address: ${address}`,
+    notes ? `Notes: ${notes}` : null
+  ].filter(Boolean).join(' | ');
 
   const orderPayload = {
     first_name: firstName,
@@ -483,7 +526,7 @@ async function submitOrder(event) {
     phone: phone,
     product_name: cart.map(item => `${item.en} (${item.price} DA)`).join(', '),
     total_price: totalPrice,
-    notes: notes || null
+    notes: fullNotes
   };
 
   const ok = await saveOrderToSupabase(orderPayload);
@@ -504,5 +547,7 @@ async function submitOrder(event) {
 </script>
 </body>
 </html>
+
+
 
 
