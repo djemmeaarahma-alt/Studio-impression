@@ -378,6 +378,25 @@ function toggleCart(){
   const panel=document.getElementById('cartPanel');
   panel.style.display=panel.style.display==='block'?'none':'block';
 }
+  Async function saveOrderToSupabase(orderPayload) {
+  if (!window.supabase) {
+    alert('الاتصال بقاعدة البيانات لم يكتمل بعد، أعدي المحاولة.');
+    return false;
+  }
+
+  const { error } = await window.supabase
+    .from('orders')
+    .insert([orderPayload]);
+
+  if (error) {
+    console.error('Supabase insert error:', error);
+    alert('ما قدرناش نسجلو الطلب: ' + error.message);
+    return false;
+  }
+
+  alert('تم تسجيل طلبك بنجاح!');
+  return true;
+}
 </script>
   <script type="module">
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
