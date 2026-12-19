@@ -379,5 +379,13 @@ function toggleCart(){
   panel.style.display=panel.style.display==='block'?'none':'block';
 }
 </script>
+  <script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const supabaseUrl = 'https://rppgadjsonemqyoubwmr.supabase.co';
+  const supabaseKey = 'sb_publishable_KLZXELoyHHRZWUaHS3Q63w_V1Kpa-fy';
+
+  window.supabase = createClient(supabaseUrl, supabaseKey);
+</script>
 </body>
 </html>
