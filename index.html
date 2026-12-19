@@ -137,6 +137,18 @@ body.arabic #cartPanel{right:auto;left:15px}
   font-size:13px;
 }
 .remove{color:#c34f75;background:none}
+.order-form{
+  margin-top:14px;padding-top:12px;
+  border-top:1px solid #f3e4e9;
+  display:flex;flex-direction:column;gap:8px;
+}
+.order-form input{
+  width:100%;padding:9px 11px;
+  border:1px solid #e7ccd6;border-radius:10px;
+  font-family:inherit;font-size:13px;
+}
+.cart-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cart-actions button{flex:1}
 @media(max-width:650px){
   header{justify-content:center}
   nav{justify-content:center;gap:12px}
@@ -166,7 +178,17 @@ body.arabic #cartPanel{right:auto;left:15px}
   <h3 data-en="Your Shopping Cart" data-ar="سلة مشترياتك">Your Shopping Cart</h3>
   <div id="cartItems"></div>
   <p id="emptyCart" data-en="Your cart is empty." data-ar="سلتك فارغة.">Your cart is empty.</p>
-  <button class="primary" style="margin-top:15px" onclick="toggleCart()" data-en="Continue Shopping" data-ar="مواصلة التسوق">Continue Shopping</button>
+
+  <form id="orderForm" class="order-form" onsubmit="submitOrder(event)">
+    <input type="text" id="firstName" required placeholder="First name / الاسم">
+    <input type="text" id="lastName" required placeholder="Last name / اللقب">
+    <input type="tel" id="phone" placeholder="Phone / الهاتف">
+    <button type="submit" class="primary" style="width:100%" data-en="Confirm Order" data-ar="تأكيد الطلب">Confirm Order</button>
+  </form>
+
+  <div class="cart-actions">
+    <button class="lang" onclick="toggleCart()" data-en="Continue Shopping" data-ar="مواصلة التسوق">Continue Shopping</button>
+  </div>
 </div>
 
 <main>
@@ -378,7 +400,8 @@ function toggleCart(){
   const panel=document.getElementById('cartPanel');
   panel.style.display=panel.style.display==='block'?'none':'block';
 }
-  Async function saveOrderToSupabase(orderPayload) {
+
+async function saveOrderToSupabase(orderPayload) {
   if (!window.supabase) {
     alert('الاتصال بقاعدة البيانات لم يكتمل بعد، أعدي المحاولة.');
     return false;
@@ -397,13 +420,40 @@ function toggleCart(){
   alert('تم تسجيل طلبك بنجاح!');
   return true;
 }
-</script>
-  <script type="module">
-  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
+async function submitOrder(event) {
+  event.preventDefault();
+
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+
+  if (!cart.length) {
+    alert('السلة فارغة، أضيفي منتجًا قبل تأكيد الطلب.');
+    return;
+  }
+
+  const orderPayload = {
+    first_name: firstName,
+    last_name: lastName,
+    phone: phone || null,
+    items: cart.map(item => item.en).join(', ')
+  };
+
+  const ok = await saveOrderToSupabase(orderPayload);
+  if (ok) {
+    cart = [];
+    document.getElementById('cartCount').textContent = '0';
+    document.getElementById('orderForm').reset();
+    renderCart();
+  }
+}
+</script>
+
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
   const supabaseUrl = 'https://rppgadjsonemqyoubwmr.supabase.co';
   const supabaseKey = 'sb_publishable_KLZXELoyHHRZWUaHS3Q63w_V1Kpa-fy';
-
   window.supabase = createClient(supabaseUrl, supabaseKey);
 </script>
 </body>
