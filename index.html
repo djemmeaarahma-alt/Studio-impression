@@ -1,324 +1,383 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STUDIO IMPRESSION</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+<title>STUDIO IMPRESSION | Creative Printing</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 
-:root{
- --pink:#e9d5da;
- --pink-light:#faf3f5;
- --pink-dark:#bd929e;
- --black:#292629;
- --grey:#858085;
- --white:#fff;
+<style>
+:root {
+  --pink:#d9799b;
+  --light:#fff5f8;
+  --dark:#573744;
+  --rose:#f5dce5;
+  --white:#fff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{
- font-family:'Cairo',sans-serif;
- background:#fff;
- color:var(--black);
+  font-family:'Poppins',sans-serif;
+  background:#fffafb;color:var(--dark);
+  line-height:1.6;
 }
+body.arabic{font-family:'Cairo',sans-serif;direction:rtl}
 header{
- background:#fff;
- padding:20px 7%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #f1edef;
- position:sticky;
- top:0;
- z-index:10;
+  background:#fff;
+  padding:15px 6%;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  gap:15px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:10;
+  box-shadow:0 2px 15px #0000000b;
 }
-.logo{
- direction:ltr;
- font-size:21px;
- letter-spacing:2px;
- font-weight:700;
+.logo{font-size:21px;font-weight:700;color:var(--pink)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--dark);font-size:13px}
+nav a:hover{color:var(--pink)}
+.header-actions{display:flex;gap:9px;align-items:center}
+button{
+  border:0;cursor:pointer;
+  font-family:inherit;
 }
-.logo span{color:var(--pink-dark)}
-nav{display:flex;gap:25px}
-nav a{
- text-decoration:none;
- color:#555;
- font-size:13px;
+.lang,.cart-btn{
+  padding:9px 13px;border-radius:22px;
+  background:var(--light);color:var(--dark);
 }
-nav a:hover{color:var(--pink-dark)}
 .hero{
- background:var(--pink-light);
- min-height:490px;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:75px 20px;
+  min-height:430px;padding:85px 8%;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  background:linear-gradient(135deg,#fff1f5,#f9dce7,#fff8fa);
+  position:relative;overflow:hidden;
 }
-.hero-content{max-width:750px}
-.small-title{
- color:var(--pink-dark);
- letter-spacing:4px;
- font-size:12px;
- direction:ltr;
+.hero:before,.hero:after{
+  content:"✿";position:absolute;color:#d9799b33;
+  font-size:110px;
 }
-.hero h1{
- font-size:clamp(35px,6vw,60px);
- line-height:1.6;
- margin:20px 0;
- font-weight:700;
+.hero:before{top:15px;left:5%}
+.hero:after{bottom:10px;right:6%}
+.hero-content{max-width:700px;position:relative;z-index:1}
+.eyebrow{color:var(--pink);letter-spacing:3px;font-size:12px;font-weight:600}
+h1{font-size:clamp(35px,6vw,58px);line-height:1.2;margin:15px 0}
+.hero p{max-width:550px;margin:0 auto 25px;color:#765965}
+.primary{
+  display:inline-block;background:var(--pink);
+  color:white;text-decoration:none;
+  padding:12px 25px;border-radius:30px;
+  font-weight:600;
 }
-.hero h1 span{color:var(--pink-dark)}
-.hero p{
- color:#777;
- font-size:15px;
- line-height:2.3;
+section{padding:65px 7%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:29px;color:var(--dark)}
+.section-title p{color:#997d88;font-size:14px;margin-top:7px}
+.categories,.products{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:20px;
 }
-.button{
- display:inline-block;
- background:var(--pink-dark);
- color:white;
- padding:13px 35px;
- text-decoration:none;
- margin-top:27px;
- border-radius:3px;
- font-size:13px;
- transition:.3s;
+.category,.product{
+  background:white;border:1px solid #f4e3e9;
+  border-radius:17px;overflow:hidden;
+  box-shadow:0 5px 22px #7544540a;
+  transition:.2s;
 }
-.button:hover{background:#96717c}
-section{padding:85px 8%}
-.heading{text-align:center;margin-bottom:45px}
-.heading h2{font-size:27px;font-weight:600}
-.heading p{font-size:13px;color:#999;margin-top:10px}
-.underline{
- width:40px;height:2px;
- background:var(--pink-dark);
- margin:15px auto;
-}
-.categories{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:18px;
-}
+.category:hover,.product:hover{transform:translateY(-4px)}
 .category{
- background:#fff;
- border:1px solid #eee8ea;
- padding:35px 15px;
- text-align:center;
- transition:.3s;
+  padding:25px 18px;text-align:center;
+  background:linear-gradient(145deg,#fff,#fff5f8);
 }
-.category:hover{
- border-color:var(--pink-dark);
- background:var(--pink-light);
- transform:translateY(-4px);
-}
-.category .number{
- color:var(--pink-dark);
- font-size:12px;
- letter-spacing:2px;
-}
-.category h3{font-size:16px;margin-top:15px}
-.category p{font-size:12px;color:#999;margin-top:8px}
-.products{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:25px;
-}
-.product{
- border:1px solid #f0ebed;
- background:white;
- overflow:hidden;
- transition:.3s;
-}
-.product:hover{transform:translateY(-5px)}
+.category .emoji{font-size:37px;margin-bottom:12px}
+.category h3,.product h3{font-size:17px;margin-bottom:7px}
+.category p,.product p{font-size:13px;color:#947c85}
 .product-image{
- height:260px;
- background:var(--pink-light);
- display:flex;
- justify-content:center;
- align-items:center;
- color:var(--pink-dark);
- font-size:50px;
+  height:165px;background:linear-gradient(135deg,#fff0f5,#f8dce6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:60px;
 }
-.product-image img{
- width:100%;height:100%;object-fit:cover;
-}
-.product-info{padding:22px;text-align:center}
-.product-info h3{font-size:16px}
-.product-info p{
- color:#999;font-size:12px;
- line-height:2;margin-top:9px
-}
-.product-info a{
- color:var(--pink-dark);
- text-decoration:none;
- display:inline-block;
- margin-top:15px;
- font-size:13px;
- border-bottom:1px solid var(--pink);
+.product-info{padding:17px}
+.product-info button{
+  margin-top:13px;width:100%;
+  padding:10px;border-radius:25px;
+  background:var(--pink);color:white;
 }
 .about{
- background:var(--pink-light);
- text-align:center;
+  background:var(--light);
+  text-align:center;
 }
-.about h2{font-size:27px;margin-bottom:20px}
-.about p{
- max-width:650px;
- margin:auto;
- line-height:2.5;
- font-size:14px;
- color:#777;
+.about p{max-width:700px;margin:12px auto;color:#806b74}
+.services{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;max-width:950px;margin:auto;
 }
+.service{
+  background:#fff;border:1px solid #f1dce5;
+  padding:20px;border-radius:14px;text-align:center;
+}
+.service span{font-size:30px}
+.service h3{margin:8px 0}
+.service p{font-size:13px;color:#947c85}
 .contact{text-align:center}
-.contact-card{
- max-width:600px;
- margin:auto;
- border:1px solid #eee8ea;
- padding:40px 20px;
-}
-.contact-card h3{font-size:20px}
-.contact-card p{
- color:#888;
- font-size:13px;
- margin-top:15px;
- line-height:2;
-}
+.contact p{margin:10px;color:#806b74}
+.contact a{color:var(--pink);font-weight:600}
 footer{
- background:#fff;
- border-top:1px solid #f0ebed;
- text-align:center;
- padding:35px 15px;
+  background:#573744;color:white;
+  padding:25px;text-align:center;font-size:13px;
 }
-footer p{font-size:11px;color:#999;margin-top:12px}
-@media(max-width:750px){
- header{flex-direction:column;gap:15px}
- nav{gap:13px;flex-wrap:wrap;justify-content:center}
- .categories{grid-template-columns:repeat(2,1fr)}
- .products{grid-template-columns:1fr}
- section{padding:60px 6%}
- .product-image{height:240px}
+#cartPanel{
+  display:none;position:fixed;z-index:30;
+  right:15px;top:80px;width:min(340px,90vw);
+  max-height:75vh;overflow:auto;
+  background:white;border:1px solid #f0dce4;
+  border-radius:15px;padding:20px;
+  box-shadow:0 8px 35px #0002;
+}
+body.arabic #cartPanel{right:auto;left:15px}
+.cart-item{
+  display:flex;justify-content:space-between;
+  gap:10px;padding:10px 0;border-bottom:1px solid #f3e4e9;
+  font-size:13px;
+}
+.remove{color:#c34f75;background:none}
+@media(max-width:650px){
+  header{justify-content:center}
+  nav{justify-content:center;gap:12px}
+  .hero{padding:65px 6%}
+  section{padding:48px 5%}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
- <div class="logo">STUDIO <span>IMPRESSION</span></div>
- <nav>
-  <a href="#home">الرئيسية</a>
-  <a href="#categories">خدماتنا</a>
-  <a href="#products">منتجاتنا</a>
-  <a href="#about">قصتنا</a>
-  <a href="#contact">التواصل</a>
- </nav>
+  <div class="logo">✿ STUDIO IMPRESSION</div>
+  <nav>
+    <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+    <a href="#collections" data-en="Collections" data-ar="المجموعات">Collections</a>
+    <a href="#shop" data-en="Shop" data-ar="المتجر">Shop</a>
+    <a href="#about" data-en="About" data-ar="من نحن">About</a>
+    <a href="#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="lang" onclick="toggleLanguage()">عربي / EN</button>
+    <button class="cart-btn" onclick="toggleCart()">🛍️ <span data-en="Cart" data-ar="السلة">Cart</span> (<span id="cartCount">0</span>)</button>
+  </div>
 </header>
 
+<div id="cartPanel">
+  <h3 data-en="Your Shopping Cart" data-ar="سلة مشترياتك">Your Shopping Cart</h3>
+  <div id="cartItems"></div>
+  <p id="emptyCart" data-en="Your cart is empty." data-ar="سلتك فارغة.">Your cart is empty.</p>
+  <button class="primary" style="margin-top:15px" onclick="toggleCart()" data-en="Continue Shopping" data-ar="مواصلة التسوق">Continue Shopping</button>
+</div>
+
+<main>
 <section class="hero" id="home">
- <div class="hero-content">
-  <div class="small-title">CREATIVE PRINTING STUDIO</div>
-  <h1>تفاصيل صغيرة،<br><span>انطباعات لا تُنسى.</span></h1>
-  <p>
-   مساحة تجمع بين فن التصميم وجمال الطباعة.
-   نصنع منتجات مميزة، ونحوّل أفكارك إلى تفاصيل ملموسة.
-  </p>
-  <a href="#products" class="button">اكتشفي مجموعتنا</a>
- </div>
+  <div class="hero-content">
+    <div class="eyebrow" data-en="CREATIVITY • PRINTING • DETAILS" data-ar="إبداع • طباعة • تفاصيل">CREATIVITY • PRINTING • DETAILS</div>
+    <h1 data-en="Beautiful Ideas, Beautifully Printed." data-ar="أفكار جميلة، مطبوعة بكل أناقة.">Beautiful Ideas, Beautifully Printed.</h1>
+    <p data-en="Discover lovely stationery, planners, invitations and personalized printing made with love." data-ar="اكتشفي أجمل الدفاتر والبلانرات وكروت الدعوة وخدمات الطباعة المخصصة بكل حب.">Discover lovely stationery, planners, invitations and personalized printing made with love.</p>
+    <a href="#shop" class="primary" data-en="Explore Our Shop" data-ar="اكتشفي منتجاتنا">Explore Our Shop</a>
+  </div>
 </section>
 
-<section id="categories">
- <div class="heading">
-  <h2>اكتشفي عالمنا</h2>
-  <div class="underline"></div>
-  <p>كل ما تحتاجينه بلمسة إبداعية</p>
- </div>
- <div class="categories">
-  <div class="category">
-   <span class="number">01</span>
-   <h3>الدفاتر والكراريس</h3>
-   <p>تصاميم للدراسة والحياة اليومية</p>
+<section id="collections">
+  <div class="section-title">
+    <h2 data-en="Our Collections" data-ar="مجموعاتنا">Our Collections</h2>
+    <p data-en="Little details that make every day special." data-ar="تفاصيل صغيرة تجعل كل يوم مميزاً.">Little details that make every day special.</p>
   </div>
-  <div class="category">
-   <span class="number">02</span>
-   <h3>البلانرات</h3>
-   <p>خططي أيامك وأهدافك</p>
+
+  <div class="categories">
+    <div class="category">
+      <div class="emoji">📓</div>
+      <h3 data-en="Notebooks & Journals" data-ar="الدفاتر والكراريس">Notebooks & Journals</h3>
+      <p data-en="Beautiful notebooks for your notes and ideas." data-ar="دفاتر جميلة لملاحظاتك وأفكارك.">Beautiful notebooks for your notes and ideas.</p>
+    </div>
+    <div class="category">
+      <div class="emoji">🗓️</div>
+      <h3 data-en="Planners" data-ar="البلانرات">Planners</h3>
+      <p data-en="Organize your goals and your days." data-ar="نظمي أهدافك وأيامك.">Organize your goals and your days.</p>
+    </div>
+    <div class="category">
+      <div class="emoji">🌷</div>
+      <h3 data-en="Stickers" data-ar="الستيكرز">Stickers</h3>
+      <p data-en="Cute and customized stickers." data-ar="ستيكرز لطيفة ومخصصة حسب الطلب.">Cute and customized stickers.</p>
+    </div>
+    <div class="category">
+      <div class="emoji">📝</div>
+      <h3 data-en="Sticky Notes" data-ar="الملاحظات اللاصقة">Sticky Notes</h3>
+      <p data-en="Pretty notes for everyday reminders." data-ar="ملاحظات جميلة لتذكيراتك اليومية.">Pretty notes for everyday reminders.</p>
+    </div>
+    <div class="category">
+      <div class="emoji">📚</div>
+      <h3 data-en="Training Notebooks" data-ar="دفاتر التربص">Training Notebooks</h3>
+      <p data-en="Training notebooks for teachers and supervisors." data-ar="دفاتر تربص للأساتذة والمشرفين.">Training notebooks for teachers and supervisors.</p>
+    </div>
+    <div class="category">
+      <div class="emoji">💌</div>
+      <h3 data-en="Business Cards" data-ar="كروت الفيزيت">Business Cards</h3>
+      <p data-en="Elegant business cards for your brand." data-ar="كروت فيزيت أنيقة لتعريف الزبائن بنشاطك.">Elegant business cards for your brand.</p>
+    </div>
+    <div class="category">
+      <div class="emoji">💍</div>
+      <h3 data-en="Wedding Invitations" data-ar="كروت الدعوة">Wedding Invitations</h3>
+      <p data-en="Special invitations for weddings and events." data-ar="كروت دعوة مميزة للأعراس والمناسبات.">Special invitations for weddings and events.</p>
+    </div>
+    <div class="category">
+      <div class="emoji">🎨</div>
+      <h3 data-en="Custom Printing" data-ar="الطباعة حسب الطلب">Custom Printing</h3>
+      <p data-en="Your ideas, our creative touch." data-ar="أفكارك نطبعوها بلمستنا الإبداعية.">Your ideas, our creative touch.</p>
+    </div>
   </div>
-  <div class="category">
-   <span class="number">03</span>
-   <h3>الملصقات</h3>
-   <p>ستيكرات وأسماء وشعارات</p>
-  </div>
-  <div class="category">
-   <span class="number">04</span>
-   <h3>الطباعة المخصصة</h3>
-   <p>أفكار تصمم خصيصاً لك</p>
-  </div>
- </div>
 </section>
 
-<section id="products">
- <div class="heading">
-  <h2>منتجاتنا المختارة</h2>
-  <div class="underline"></div>
-  <p>اختاري ما يناسب ذوقك</p>
- </div>
- <div class="products">
-  <article class="product">
-   <div class="product-image">01</div>
-   <div class="product-info">
-    <h3>دفاتر أنيقة</h3>
-    <p>دفاتر بتصاميم مميزة للدراسة والتنظيم.</p>
-    <a href="#contact">اطلبي الآن</a>
-   </div>
-  </article>
-  <article class="product">
-   <div class="product-image">02</div>
-   <div class="product-info">
-    <h3>Planner 2027</h3>
-    <p>خططي لعامك واجمعي أجمل ذكرياتك.</p>
-    <a href="#contact">اطلبي الآن</a>
-   </div>
-  </article>
-  <article class="product">
-   <div class="product-image">03</div>
-   <div class="product-info">
-    <h3>ملصقات مخصصة</h3>
-    <p>ملصقات تحمل اسمك وهويتك الخاصة.</p>
-    <a href="#contact">اطلبي الآن</a>
-   </div>
-  </article>
- </div>
+<section id="shop">
+  <div class="section-title">
+    <h2 data-en="Featured Products" data-ar="منتجاتنا المميزة">Featured Products</h2>
+    <p data-en="Made with care, created for you." data-ar="صُنعت بعناية ومن أجلك.">Made with care, created for you.</p>
+  </div>
+
+  <div class="products">
+    <div class="product">
+      <div class="product-image">📔</div>
+      <div class="product-info">
+        <h3 data-en="Elegant Notebooks" data-ar="دفاتر أنيقة">Elegant Notebooks</h3>
+        <p data-en="Lovely notebooks for your daily writing." data-ar="دفاتر جميلة للكتابة اليومية.">Lovely notebooks for your daily writing.</p>
+        <button onclick="addToCart('Elegant Notebooks','دفاتر أنيقة')" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">🌸</div>
+      <div class="product-info">
+        <h3 data-en="2027 Planner" data-ar="بلانر 2027">2027 Planner</h3>
+        <p data-en="Plan your year, goals and dreams." data-ar="نظمي عامك وأهدافك وأحلامك.">Plan your year, goals and dreams.</p>
+        <button onclick="addToCart('2027 Planner','بلانر 2027')" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">🌷</div>
+      <div class="product-info">
+        <h3 data-en="Custom Stickers" data-ar="ستيكرز مخصصة">Custom Stickers</h3>
+        <p data-en="Personalized stickers made for you." data-ar="ستيكرز مخصصة على ذوقك.">Personalized stickers made for you.</p>
+        <button onclick="addToCart('Custom Stickers','ستيكرز مخصصة')" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">💌</div>
+      <div class="product-info">
+        <h3 data-en="Business Cards" data-ar="كروت فيزيت">Business Cards</h3>
+        <p data-en="Professional cards with your own design." data-ar="كروت احترافية بتصميمك ومعلوماتك.">Professional cards with your own design.</p>
+        <button onclick="addToCart('Business Cards','كروت فيزيت')" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">💍</div>
+      <div class="product-info">
+        <h3 data-en="Wedding Invitations" data-ar="كروت دعوة">Wedding Invitations</h3>
+        <p data-en="Beautiful invitations for your special day." data-ar="كروت دعوة أنيقة ليومك المميز.">Beautiful invitations for your special day.</p>
+        <button onclick="addToCart('Wedding Invitations','كروت دعوة')" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">📚</div>
+      <div class="product-info">
+        <h3 data-en="Training Notebooks" data-ar="دفاتر التربص">Training Notebooks</h3>
+        <p data-en="For teachers and supervisors." data-ar="للأساتذة والمشرفين.">For teachers and supervisors.</p>
+        <button onclick="addToCart('Training Notebooks','دفاتر التربص')" data-en="Add to Cart" data-ar="أضيفي للسلة">Add to Cart</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="about" id="about">
- <h2>STUDIO IMPRESSION</h2>
- <div class="underline"></div>
- <p>
-  نؤمن أن كل فكرة تستحق أن ترى النور.
-  لذلك نجمع بين الإبداع والدقة لنقدم تصاميم
-  ومنتجات مطبوعة تحمل لمسة خاصة.
- </p>
+  <div class="section-title">
+    <h2 data-en="A Little About Us" data-ar="من نحن">A Little About Us</h2>
+  </div>
+  <p data-en="At STUDIO IMPRESSION, we love turning creative ideas into beautiful printed pieces. From planners and notebooks to business cards and wedding invitations, every detail matters to us." data-ar="في STUDIO IMPRESSION نحب نحولو الأفكار الإبداعية إلى مطبوعات جميلة. من البلانرات والدفاتر إلى كروت الفيزيت ودعوات الأعراس، كل تفصيلة تهمنا.">At STUDIO IMPRESSION, we love turning creative ideas into beautiful printed pieces. From planners and notebooks to business cards and wedding invitations, every detail matters to us.</p>
 </section>
 
-<section id="contact">
- <div class="heading">
-  <h2>لنتواصل</h2>
-  <div class="underline"></div>
-  <p>للطلبات والاستفسارات نحن هنا لمساعدتك.</p>
- </div>
- <div class="contact-card">
-  <h3>STUDIO IMPRESSION</h3>
-  <p>تلمسان – الجزائر</p>
-  <p>التصميم والطباعة حسب الطلب</p>
-  <p>سيتم إضافة حسابات التواصل هنا.</p>
- </div>
+<section>
+  <div class="section-title">
+    <h2 data-en="Our Printing Services" data-ar="خدمات الطباعة">Our Printing Services</h2>
+    <p data-en="Personalized creations for every occasion." data-ar="تصاميم مخصصة لكل مناسبة.">Personalized creations for every occasion.</p>
+  </div>
+  <div class="services">
+    <div class="service"><span>💼</span><h3 data-en="Business Cards" data-ar="كروت الفيزيت">Business Cards</h3><p data-en="Make your business memorable." data-ar="خلي نشاطك يبقى في الذاكرة.">Make your business memorable.</p></div>
+    <div class="service"><span>💌</span><h3 data-en="Wedding Invitations" data-ar="كروت الدعوة">Wedding Invitations</h3><p data-en="Invitations for weddings and celebrations." data-ar="دعوات للأعراس والاحتفالات.">Invitations for weddings and celebrations.</p></div>
+    <div class="service"><span>🎨</span><h3 data-en="Custom Designs" data-ar="تصاميم حسب الطلب">Custom Designs</h3><p data-en="Tell us your idea and we will create it." data-ar="ابعثيلنا فكرتك ونصمموهالك.">Tell us your idea and we will create it.</p></div>
+    <div class="service"><span>🖨️</span><h3 data-en="Custom Printing" data-ar="طباعة مخصصة">Custom Printing</h3><p data-en="Printing made to match your needs." data-ar="طباعة على حساب طلبك واحتياجاتك.">Printing made to match your needs.</p></div>
+  </div>
 </section>
+
+<section class="contact" id="contact">
+  <div class="section-title">
+    <h2 data-en="Let's Create Something Beautiful" data-ar="خلينا نصنعو حاجة جميلة">Let's Create Something Beautiful</h2>
+    <p data-en="Have an idea or want to place an order? Contact us." data-ar="عندك فكرة أو حابة تطلبي؟ تواصلي معنا.">Have an idea or want to place an order? Contact us.</p>
+  </div>
+  <p>STUDIO IMPRESSION 🌸</p>
+  <p data-en="Contact details will be added here." data-ar="نضيفو معلومات التواصل هنا.">Contact details will be added here.</p>
+</section>
+</main>
 
 <footer>
- <div class="logo">STUDIO <span>IMPRESSION</span></div>
- <p>Creativity in every impression.</p>
- <p>© 2027 STUDIO IMPRESSION</p>
+  © 2026 STUDIO IMPRESSION — <span data-en="Made with love" data-ar="صُنع بكل حب">Made with love</span> ✿
 </footer>
 
+<script>
+let cart=[];
+let currentLanguage='en';
+
+function toggleLanguage(){
+  currentLanguage=currentLanguage==='en'?'ar':'en';
+  document.documentElement.lang=currentLanguage;
+  document.documentElement.dir=currentLanguage==='ar'?'rtl':'ltr';
+  document.body.classList.toggle('arabic',currentLanguage==='ar');
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.textContent=el.getAttribute('data-'+currentLanguage);
+  });
+  renderCart();
+}
+
+function addToCart(en,ar){
+  cart.push({en,ar});
+  document.getElementById('cartCount').textContent=cart.length;
+  renderCart();
+  document.getElementById('cartPanel').style.display='block';
+}
+
+function removeFromCart(index){
+  cart.splice(index,1);
+  document.getElementById('cartCount').textContent=cart.length;
+  renderCart();
+}
+
+function renderCart(){
+  const container=document.getElementById('cartItems');
+  const empty=document.getElementById('emptyCart');
+  container.innerHTML='';
+  empty.style.display=cart.length?'none':'block';
+
+  cart.forEach((item,index)=>{
+    const div=document.createElement('div');
+    div.className='cart-item';
+    const name=document.createElement('span');
+    name.textContent=currentLanguage==='ar'?item.ar:item.en;
+    const remove=document.createElement('button');
+    remove.className='remove';
+    remove.textContent=currentLanguage==='ar'?'حذف':'Remove';
+    remove.onclick=()=>removeFromCart(index);
+    div.append(name,remove);
+    container.appendChild(div);
+  });
+}
+
+function toggleCart(){
+  const panel=document.getElementById('cartPanel');
+  panel.style.display=panel.style.display==='block'?'none':'block';
+}
+</script>
 </body>
 </html>
