@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDIO IMPRESSION</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --pink:#e9d5da;
+ --pink-light:#faf3f5;
+ --pink-dark:#bd929e;
+ --black:#292629;
+ --grey:#858085;
+ --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:'Cairo',sans-serif;
+ background:#fff;
+ color:var(--black);
+}
+header{
+ background:#fff;
+ padding:20px 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #f1edef;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{
+ direction:ltr;
+ font-size:21px;
+ letter-spacing:2px;
+ font-weight:700;
+}
+.logo span{color:var(--pink-dark)}
+nav{display:flex;gap:25px}
+nav a{
+ text-decoration:none;
+ color:#555;
+ font-size:13px;
+}
+nav a:hover{color:var(--pink-dark)}
+.hero{
+ background:var(--pink-light);
+ min-height:490px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:75px 20px;
+}
+.hero-content{max-width:750px}
+.small-title{
+ color:var(--pink-dark);
+ letter-spacing:4px;
+ font-size:12px;
+ direction:ltr;
+}
+.hero h1{
+ font-size:clamp(35px,6vw,60px);
+ line-height:1.6;
+ margin:20px 0;
+ font-weight:700;
+}
+.hero h1 span{color:var(--pink-dark)}
+.hero p{
+ color:#777;
+ font-size:15px;
+ line-height:2.3;
+}
+.button{
+ display:inline-block;
+ background:var(--pink-dark);
+ color:white;
+ padding:13px 35px;
+ text-decoration:none;
+ margin-top:27px;
+ border-radius:3px;
+ font-size:13px;
+ transition:.3s;
+}
+.button:hover{background:#96717c}
+section{padding:85px 8%}
+.heading{text-align:center;margin-bottom:45px}
+.heading h2{font-size:27px;font-weight:600}
+.heading p{font-size:13px;color:#999;margin-top:10px}
+.underline{
+ width:40px;height:2px;
+ background:var(--pink-dark);
+ margin:15px auto;
+}
+.categories{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+.category{
+ background:#fff;
+ border:1px solid #eee8ea;
+ padding:35px 15px;
+ text-align:center;
+ transition:.3s;
+}
+.category:hover{
+ border-color:var(--pink-dark);
+ background:var(--pink-light);
+ transform:translateY(-4px);
+}
+.category .number{
+ color:var(--pink-dark);
+ font-size:12px;
+ letter-spacing:2px;
+}
+.category h3{font-size:16px;margin-top:15px}
+.category p{font-size:12px;color:#999;margin-top:8px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:25px;
+}
+.product{
+ border:1px solid #f0ebed;
+ background:white;
+ overflow:hidden;
+ transition:.3s;
+}
+.product:hover{transform:translateY(-5px)}
+.product-image{
+ height:260px;
+ background:var(--pink-light);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:var(--pink-dark);
+ font-size:50px;
+}
+.product-image img{
+ width:100%;height:100%;object-fit:cover;
+}
+.product-info{padding:22px;text-align:center}
+.product-info h3{font-size:16px}
+.product-info p{
+ color:#999;font-size:12px;
+ line-height:2;margin-top:9px
+}
+.product-info a{
+ color:var(--pink-dark);
+ text-decoration:none;
+ display:inline-block;
+ margin-top:15px;
+ font-size:13px;
+ border-bottom:1px solid var(--pink);
+}
+.about{
+ background:var(--pink-light);
+ text-align:center;
+}
+.about h2{font-size:27px;margin-bottom:20px}
+.about p{
+ max-width:650px;
+ margin:auto;
+ line-height:2.5;
+ font-size:14px;
+ color:#777;
+}
+.contact{text-align:center}
+.contact-card{
+ max-width:600px;
+ margin:auto;
+ border:1px solid #eee8ea;
+ padding:40px 20px;
+}
+.contact-card h3{font-size:20px}
+.contact-card p{
+ color:#888;
+ font-size:13px;
+ margin-top:15px;
+ line-height:2;
+}
+footer{
+ background:#fff;
+ border-top:1px solid #f0ebed;
+ text-align:center;
+ padding:35px 15px;
+}
+footer p{font-size:11px;color:#999;margin-top:12px}
+@media(max-width:750px){
+ header{flex-direction:column;gap:15px}
+ nav{gap:13px;flex-wrap:wrap;justify-content:center}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .products{grid-template-columns:1fr}
+ section{padding:60px 6%}
+ .product-image{height:240px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">STUDIO <span>IMPRESSION</span></div>
+ <nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#categories">خدماتنا</a>
+  <a href="#products">منتجاتنا</a>
+  <a href="#about">قصتنا</a>
+  <a href="#contact">التواصل</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="small-title">CREATIVE PRINTING STUDIO</div>
+  <h1>تفاصيل صغيرة،<br><span>انطباعات لا تُنسى.</span></h1>
+  <p>
+   مساحة تجمع بين فن التصميم وجمال الطباعة.
+   نصنع منتجات مميزة، ونحوّل أفكارك إلى تفاصيل ملموسة.
+  </p>
+  <a href="#products" class="button">اكتشفي مجموعتنا</a>
+ </div>
+</section>
+
+<section id="categories">
+ <div class="heading">
+  <h2>اكتشفي عالمنا</h2>
+  <div class="underline"></div>
+  <p>كل ما تحتاجينه بلمسة إبداعية</p>
+ </div>
+ <div class="categories">
+  <div class="category">
+   <span class="number">01</span>
+   <h3>الدفاتر والكراريس</h3>
+   <p>تصاميم للدراسة والحياة اليومية</p>
+  </div>
+  <div class="category">
+   <span class="number">02</span>
+   <h3>البلانرات</h3>
+   <p>خططي أيامك وأهدافك</p>
+  </div>
+  <div class="category">
+   <span class="number">03</span>
+   <h3>الملصقات</h3>
+   <p>ستيكرات وأسماء وشعارات</p>
+  </div>
+  <div class="category">
+   <span class="number">04</span>
+   <h3>الطباعة المخصصة</h3>
+   <p>أفكار تصمم خصيصاً لك</p>
+  </div>
+ </div>
+</section>
+
+<section id="products">
+ <div class="heading">
+  <h2>منتجاتنا المختارة</h2>
+  <div class="underline"></div>
+  <p>اختاري ما يناسب ذوقك</p>
+ </div>
+ <div class="products">
+  <article class="product">
+   <div class="product-image">01</div>
+   <div class="product-info">
+    <h3>دفاتر أنيقة</h3>
+    <p>دفاتر بتصاميم مميزة للدراسة والتنظيم.</p>
+    <a href="#contact">اطلبي الآن</a>
+   </div>
+  </article>
+  <article class="product">
+   <div class="product-image">02</div>
+   <div class="product-info">
+    <h3>Planner 2027</h3>
+    <p>خططي لعامك واجمعي أجمل ذكرياتك.</p>
+    <a href="#contact">اطلبي الآن</a>
+   </div>
+  </article>
+  <article class="product">
+   <div class="product-image">03</div>
+   <div class="product-info">
+    <h3>ملصقات مخصصة</h3>
+    <p>ملصقات تحمل اسمك وهويتك الخاصة.</p>
+    <a href="#contact">اطلبي الآن</a>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <h2>STUDIO IMPRESSION</h2>
+ <div class="underline"></div>
+ <p>
+  نؤمن أن كل فكرة تستحق أن ترى النور.
+  لذلك نجمع بين الإبداع والدقة لنقدم تصاميم
+  ومنتجات مطبوعة تحمل لمسة خاصة.
+ </p>
+</section>
+
+<section id="contact">
+ <div class="heading">
+  <h2>لنتواصل</h2>
+  <div class="underline"></div>
+  <p>للطلبات والاستفسارات نحن هنا لمساعدتك.</p>
+ </div>
+ <div class="contact-card">
+  <h3>STUDIO IMPRESSION</h3>
+  <p>تلمسان – الجزائر</p>
+  <p>التصميم والطباعة حسب الطلب</p>
+  <p>سيتم إضافة حسابات التواصل هنا.</p>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">STUDIO <span>IMPRESSION</span></div>
+ <p>Creativity in every impression.</p>
+ <p>© 2027 STUDIO IMPRESSION</p>
+</footer>
+
+</body>
+</html>
