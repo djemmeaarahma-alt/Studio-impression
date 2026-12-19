@@ -544,6 +544,31 @@ async function submitOrder(event) {
   const supabaseUrl = 'https://rppgadjsonemqyoubwmr.supabase.co';
   const supabaseKey = 'sb_publishable_KLZXELoyHHRZWUaHS3Q63w_V1Kpa-fy';
   window.supabase = createClient(supabaseUrl, supabaseKey);
+const TELEGRAM_BOT_TOKEN = '9097331379:AAHdv4TQonjq2jN5Pj7cKSAnafzX44sbaFk';
+const TELEGRAM_CHAT_ID = '7017419765';
+
+async function sendTelegramOrderNotification(orderPayload) {
+  const text =
+    `🛍️ طلب جديد - Studio Impression\n` +
+    `👤 الاسم: ${orderPayload.first_name || ''} ${orderPayload.last_name || ''}\n` +
+    `📞 الهاتف: ${orderPayload.phone || '-'}\n` +
+    `📦 المنتجات: ${orderPayload.product_name || '-'}\n` +
+    `💰 المجموع: ${orderPayload.total_price || 0} DA\n` +
+    `📝 التفاصيل / التوصيل: ${orderPayload.notes || '-'}`;
+
+  try {
+    await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHAT_ID,
+        text
+      })
+    });
+  } catch (err) {
+    console.error('Telegram notification error:', err);
+  }
+}
 </script>
 </body>
 </html>
