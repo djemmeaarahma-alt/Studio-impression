@@ -48,16 +48,16 @@
     button { cursor: pointer; font-weight: 600; }
     button.primary { background: var(--accent); color: #061018; border: none; }
     button.success { background: var(--accent-2); color: #05160c; border: none; }
-    button.ghost { background: transparent; }
+    button.ghost { background: transparent; border: 1px solid var(--border); }
     main {
-      max-width: 1140px;
+      max-width: 1150px;
       margin: 24px auto;
       padding: 0 16px;
       display: grid;
       grid-template-columns: 2fr 1fr;
       gap: 20px;
     }
-    @media (max-width: 880px) {
+    @media (max-width: 850px) {
       main { grid-template-columns: 1fr; }
     }
     .grid {
@@ -65,23 +65,24 @@
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 14px;
     }
-    .card, .design-card {
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      overflow: hidden;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 10px;
     }
     .thumb {
       width: 100%;
-      height: 150px;
+      height: 140px;
       object-fit: cover;
+      border-radius: 10px;
       background: #11141a;
-      display: block;
+      border: 1px solid var(--border);
     }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .price { color: var(--accent); font-weight: 700; }
     .meta { color: var(--muted); font-size: 0.88rem; }
     .panel {
@@ -90,6 +91,8 @@
       border-radius: 14px;
       padding: 18px;
       height: fit-content;
+      position: sticky;
+      top: 84px;
     }
     .cart-item {
       display: flex;
@@ -98,7 +101,7 @@
       gap: 8px;
       padding: 8px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
     form { display: grid; gap: 10px; margin-top: 14px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -113,11 +116,11 @@
     .status.err { display: block; background: rgba(239,68,68,0.15); border: 1px solid #ef4444; }
     .muted { color: var(--muted); font-size: 0.9rem; }
 
-    /* Modal */
+    /* نافذة التصاميم داخل القسم */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0,0,0,0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -126,10 +129,9 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%;
-      max-width: 820px;
+      width: min(860px, 100%);
       max-height: 88vh;
-      overflow: auto;
+      overflow-y: auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -141,11 +143,8 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 14px;
-    }
-    .designs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
     }
   </style>
 </head>
@@ -158,7 +157,7 @@
         <option value="fr">Français</option>
         <option value="en">English</option>
       </select>
-      <button id="cartBtn" class="primary" onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})">
+      <button id="cartBtn" class="primary">
         <span id="cartLabel">السلة</span> (<span id="cartCount">0</span>)
       </button>
     </div>
@@ -166,7 +165,7 @@
 
   <main>
     <section>
-      <h2 id="categoriesTitle">الأقسام</h2>
+      <h2 id="productsTitle">الأقسام والتصاميم</h2>
       <div class="grid" id="categoriesGrid"></div>
     </section>
 
@@ -189,10 +188,10 @@
           <option value="pickup">استلام من المحل</option>
         </select>
         <input type="text" id="address" required placeholder="الولاية / العنوان" />
-        <textarea id="notes" rows="3" placeholder="ملاحظات إضافية (مقاس، لون، عبارة...)"></textarea>
+        <textarea id="notes" rows="3" placeholder="ملاحظات إضافية (مقاس، لون، تصميم...)"></textarea>
 
         <label class="muted" for="referenceImage" id="uploadLabel">
-          صورة مرجعية للتصميم (اختياري — متوفرة في كل الأقسام)
+          صورة مرجعية / إلهام (اختياري - متاح في كل الأقسام)
         </label>
         <input type="file" id="referenceImage" accept="image/*" />
 
@@ -202,33 +201,36 @@
     </aside>
   </main>
 
-  <div class="modal-backdrop" id="categoryModal" onclick="if(event.target===this)closeCategoryModal()">
+  <div class="modal-backdrop" id="designsModal" aria-hidden="true">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="modalTitle" style="margin:0;">التصاميم</h3>
-        <button class="ghost" onclick="closeCategoryModal()">✕</button>
+        <div>
+          <h3 id="modalTitle" style="margin:0;"></h3>
+          <div class="muted" id="modalSubtitle"></div>
+        </div>
+        <button class="ghost" id="closeModalBtn">✕</button>
       </div>
-      <div class="designs-grid" id="modalDesigns"></div>
+      <div class="grid" id="designsGrid"></div>
     </div>
   </div>
 
   <script>
     const TELEGRAM_BOT_TOKEN = '9097331379:AAHdv4TQonjq2jN5Pj7cKSAnafzX44sbaFk';
     const TELEGRAM_CHAT_ID = '7017419765';
-    const STORAGE_BUCKET = 'order-uploads';
-    const MAX_FILE_MB = 5;
 
     const I18N = {
       ar: {
         dir: 'rtl',
         brand: 'Studio Impression',
         cart: 'السلة',
-        categories: 'الأقسام',
+        products: 'الأقسام والتصاميم',
         checkout: 'إتمام الطلب',
         empty: 'السلة فارغة',
         total: 'المجموع:',
-        browse: 'تصفح التصاميم',
+        openCat: 'عرض التصاميم',
         orderBtn: 'اطلب',
+        pagesLbl: 'عدد الصفحات / المواصفات',
+        uploadLbl: 'صورة مرجعية / إلهام (اختياري - متاح في كل الأقسام)',
         firstName: 'الاسم',
         lastName: 'اللقب',
         phone: 'رقم الهاتف',
@@ -236,12 +238,10 @@
         stopdesk: 'نقطة استلام (Stop Desk)',
         pickup: 'استلام من المحل',
         address: 'الولاية / العنوان',
-        notes: 'ملاحظات إضافية (مقاس، لون، عبارة...)',
-        upload: 'صورة مرجعية للتصميم (اختياري — حتى 5MB)',
+        notes: 'ملاحظات إضافية (مقاس، لون، تصميم...)',
         submit: 'تأكيد الطلب',
-        emptyCartErr: 'أضف تصميماً واحداً على الأقل قبل تأكيد الطلب.',
-        fileTooBig: 'حجم الصورة كبير جداً (الحد الأقصى 5MB).',
-        saving: 'جاري رفع الملف وتسجيل الطلب...',
+        emptyCartErr: 'أضف منتجاً واحداً على الأقل قبل تأكيد الطلب.',
+        saving: 'جاري تسجيل الطلب ورفع الصورة إن وُجدت...',
         success: 'تم تسجيل طلبك بنجاح وإرسال الإشعار!',
         fail: 'حدث خطأ أثناء تسجيل الطلب، حاول مرة أخرى.'
       },
@@ -249,12 +249,14 @@
         dir: 'ltr',
         brand: 'Studio Impression',
         cart: 'Panier',
-        categories: 'Catégories',
+        products: 'Catégories & Designs',
         checkout: 'Commander',
         empty: 'Le panier est vide',
         total: 'Total :',
-        browse: 'Voir les designs',
+        openCat: 'Voir les designs',
         orderBtn: 'Commander',
+        pagesLbl: 'Pages / Détails',
+        uploadLbl: 'Image de référence (optionnel - tous les rayons)',
         firstName: 'Prénom',
         lastName: 'Nom',
         phone: 'Téléphone',
@@ -262,12 +264,10 @@
         stopdesk: 'Point relais (Stop Desk)',
         pickup: 'Retrait en atelier',
         address: 'Wilaya / Adresse',
-        notes: 'Notes (taille, couleur, texte...)',
-        upload: 'Image de référence (optionnel — max 5MB)',
+        notes: 'Notes (taille, couleur, design...)',
         submit: 'Confirmer la commande',
-        emptyCartErr: 'Ajoutez au moins un design avant de commander.',
-        fileTooBig: 'Image trop lourde (max 5MB).',
-        saving: 'Envoi en cours...',
+        emptyCartErr: 'Ajoutez au moins un produit avant de commander.',
+        saving: 'Enregistrement en cours...',
         success: 'Commande enregistrée et notification envoyée !',
         fail: 'Erreur lors de l’enregistrement, réessayez.'
       },
@@ -275,12 +275,14 @@
         dir: 'ltr',
         brand: 'Studio Impression',
         cart: 'Cart',
-        categories: 'Categories',
+        products: 'Categories & Designs',
         checkout: 'Checkout',
         empty: 'Cart is empty',
         total: 'Total:',
-        browse: 'Browse designs',
+        openCat: 'Browse designs',
         orderBtn: 'Order',
+        pagesLbl: 'Pages / Specs',
+        uploadLbl: 'Reference image (optional - all categories)',
         firstName: 'First name',
         lastName: 'Last name',
         phone: 'Phone number',
@@ -288,11 +290,9 @@
         stopdesk: 'Stop Desk',
         pickup: 'Shop pickup',
         address: 'Wilaya / Address',
-        notes: 'Notes (size, color, quote...)',
-        upload: 'Reference image (optional — max 5MB)',
+        notes: 'Notes (size, color, design...)',
         submit: 'Confirm Order',
-        emptyCartErr: 'Please add at least one design before confirming.',
-        fileTooBig: 'File size exceeds 5MB.',
+        emptyCartErr: 'Please add at least one item before confirming.',
         saving: 'Saving order...',
         success: 'Order saved and notification sent!',
         fail: 'Failed to save order, please try again.'
@@ -304,23 +304,23 @@
         id: 'planners',
         allowImageUpload: true,
         title: { ar: 'بلانر (Planners)', fr: 'Planners', en: 'Planners' },
-        desc: { ar: 'مخططات يومية وأسبوعية بتصاميم متعددة', fr: 'Planners personnalisés', en: 'Custom daily & weekly planners' },
+        desc: { ar: 'مخططات يومية وأسبوعية بتصاميم وعبارات متنوعة', fr: 'Planners avec designs et citations', en: 'Custom planners with quotes' },
         priceRange: { ar: '800 دج - 1000 دج', fr: '800 DA - 1000 DA', en: '800 DA - 1000 DA' },
         img: 'images/planner1.jpg',
         designs: [
           {
             id: 'pl-1',
             name: { ar: 'بلانر الورد الناعم', fr: 'Planner Rose', en: 'Soft Rose Planner' },
-            spec: { ar: '100 صفحة', fr: '100 pages', en: '100 pages' },
-            desc: { ar: 'عبارة: كل يوم بداية جديدة', fr: 'Citation motivante', en: 'Motivational quote' },
+            desc: { ar: 'عبارة: كل يوم بداية جديدة', fr: 'Chaque jour est un nouveau départ', en: 'Every day is a fresh start' },
+            pages: { ar: '100 صفحة', fr: '100 pages', en: '100 pages' },
             price: 800,
             img: 'images/planner1.jpg'
           },
           {
             id: 'pl-2',
-            name: { ar: 'بلانر التنظيم الكلاسيكي', fr: 'Planner Classique', en: 'Classic Planner' },
-            spec: { ar: '150 صفحة', fr: '150 pages', en: '150 pages' },
-            desc: { ar: 'غلاف مقوّى + جدول أهداف شهرية', fr: 'Couverture rigide', en: 'Hardcover + monthly goals' },
+            name: { ar: 'بلانر الأهداف الكلاسيكي', fr: 'Planner Classique', en: 'Classic Planner' },
+            desc: { ar: 'غلاف مقوّى + تنظيم شهري', fr: 'Couverture rigide', en: 'Hardcover monthly layout' },
+            pages: { ar: '150 صفحة', fr: '150 pages', en: '150 pages' },
             price: 1000,
             img: 'images/planner2.jpg'
           }
@@ -329,53 +329,43 @@
       {
         id: 'mugs',
         allowImageUpload: true,
-        title: { ar: 'أكواب (Mugs)', fr: 'Mugs', en: 'Mugs' },
-        desc: { ar: 'أكواب مطبوعة بعبارات وصور', fr: 'Mugs imprimés', en: 'Printed mugs' },
+        title: { ar: 'أكواب مطبوعة (Mugs)', fr: 'Mugs', en: 'Custom Mugs' },
+        desc: { ar: 'أكواب حرارية بعبارات وصور حسب الطلب', fr: 'Mugs personnalisés', en: 'Printed ceramic mugs' },
         priceRange: { ar: '1000 دج - 1400 دج', fr: '1000 DA - 1400 DA', en: '1000 DA - 1400 DA' },
         img: 'images/mug1.jpg',
         designs: [
           {
             id: 'mg-1',
             name: { ar: 'كوب القهوة الصباحية', fr: 'Mug Café', en: 'Morning Coffee Mug' },
-            spec: { ar: '330 مل', fr: '330 ml', en: '330 ml' },
-            desc: { ar: 'طباعة حرارية ثابتة', fr: 'Impression durable', en: 'Durable print' },
+            desc: { ar: 'طباعة حرارية ثابتة', fr: 'Impression durable', en: 'Durable thermal print' },
+            pages: { ar: '330 مل', fr: '330 ml', en: '330 ml' },
             price: 1200,
             img: 'images/mug1.jpg'
           }
         ]
       },
       {
-        id: 'business-cards',
+        id: 'cards-logos',
         allowImageUpload: true,
-        title: { ar: 'بطاقات العمل (Cartes de visite)', fr: 'Cartes de visite', en: 'Business Cards' },
-        desc: { ar: 'تصميم وطباعة حسب الهوية أو صورة مرجعية', fr: 'Création sur mesure', en: 'Custom design & print' },
-        priceRange: { ar: '1200 دج - 2500 دج', fr: '1200 DA - 2500 DA', en: '1200 DA - 2500 DA' },
+        title: { ar: 'بطاقات عمل وشعارات', fr: 'Cartes & Logos', en: 'Cards & Logos' },
+        desc: { ar: 'تصميم بطاقات مهنية وشعارات مع إمكانية إرفاق صورة مرجعية', fr: 'Cartes de visite et logos', en: 'Business cards & logos' },
+        priceRange: { ar: '1200 دج - 3500 دج', fr: '1200 DA - 3500 DA', en: '1200 DA - 3500 DA' },
         img: 'images/card1.jpg',
         designs: [
           {
-            id: 'bc-1',
-            name: { ar: 'باقة 100 بطاقة', fr: 'Pack 100 cartes', en: '100 Cards Pack' },
-            spec: { ar: '100 نسخة', fr: '100 pcs', en: '100 pcs' },
-            desc: { ar: 'ورق مقوى + إمكانية إرفاق صورة مرجعية', fr: 'Avec référence visuelle', en: 'Reference image supported' },
+            id: 'cl-1',
+            name: { ar: 'بطاقة عمل (100 نسخة)', fr: 'Carte de visite (100)', en: 'Business Card (100)' },
+            desc: { ar: 'وجهين + طباعة فاخرة', fr: 'Recto-verso', en: 'Double-sided' },
+            pages: { ar: '100 بطاقة', fr: '100 cartes', en: '100 cards' },
             price: 1500,
             img: 'images/card1.jpg'
-          }
-        ]
-      },
-      {
-        id: 'logos',
-        allowImageUpload: true,
-        title: { ar: 'شعارات (Logos)', fr: 'Logos', en: 'Logos' },
-        desc: { ar: 'تصميم شعارات جديدة أو إعادة صياغة حسب صورة', fr: 'Création ou refonte', en: 'New logo or redesign' },
-        priceRange: { ar: '1500 دج - 4000 دج', fr: '1500 DA - 4000 DA', en: '1500 DA - 4000 DA' },
-        img: 'images/logo1.jpg',
-        designs: [
+          },
           {
-            id: 'lg-1',
-            name: { ar: 'شعار أساسي', fr: 'Logo Essentiel', en: 'Essential Logo' },
-            spec: { ar: '2 مقترحات', fr: '2 propositions', en: '2 concepts' },
-            desc: { ar: 'ملفات عالية الدقة + إرفاق صورة إلهام', fr: 'HD + référence', en: 'HD + reference upload' },
-            price: 2000,
+            id: 'cl-2',
+            name: { ar: 'تصميم شعار (Logo)', fr: 'Création Logo', en: 'Logo Design' },
+            desc: { ar: 'ملف عالي الجودة + مقترحات', fr: 'Fichier HD + propositions', en: 'HD files + concepts' },
+            pages: { ar: 'مقترحان', fr: '2 propositions', en: '2 concepts' },
+            price: 3000,
             img: 'images/logo1.jpg'
           }
         ]
@@ -384,13 +374,7 @@
 
     let lang = 'ar';
     let cart = [];
-
-    function fallbackImg(el) {
-      el.onerror = null;
-      el.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="100%" height="100%" fill="#11141a"/><text x="50%" y="50%" fill="#9ca3af" font-family="sans-serif" font-size="18" text-anchor="middle" dominant-baseline="middle">Studio Impression</text></svg>'
-      );
-    }
+    let selectedCategoryId = null;
 
     function applyLang() {
       const t = I18N[lang];
@@ -398,15 +382,15 @@
       document.documentElement.dir = t.dir;
       document.getElementById('brandTitle').textContent = t.brand;
       document.getElementById('cartLabel').textContent = t.cart;
-      document.getElementById('categoriesTitle').textContent = t.categories;
+      document.getElementById('productsTitle').textContent = t.products;
       document.getElementById('checkoutTitle').textContent = t.checkout;
       document.getElementById('totalLabel').textContent = t.total;
+      document.getElementById('uploadLabel').textContent = t.uploadLbl;
       document.getElementById('firstName').placeholder = t.firstName;
       document.getElementById('lastName').placeholder = t.lastName;
       document.getElementById('phone').placeholder = t.phone;
       document.getElementById('address').placeholder = t.address;
       document.getElementById('notes').placeholder = t.notes;
-      document.getElementById('uploadLabel').textContent = t.upload;
       document.getElementById('submitBtn').textContent = t.submit;
 
       const deliveryEl = document.getElementById('deliveryType');
@@ -416,6 +400,7 @@
 
       renderCategories();
       renderCart();
+      if (selectedCategoryId) openCategoryModal(selectedCategoryId);
     }
 
     function renderCategories() {
@@ -423,58 +408,62 @@
       const grid = document.getElementById('categoriesGrid');
       grid.innerHTML = '';
       CATALOG.forEach(cat => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+          <div>
+            <img class="thumb" src="${cat.img}" alt="${cat.title[lang]}" onerror="this.style.display='none'" />
+            <div style="margin-top:8px;"><strong>${cat.title[lang]}</strong></div>
+            <div class="meta">${cat.desc[lang]}</div>
+            <div class="price" style="margin-top:6px;">${cat.priceRange[lang]}</div>
+          </div>
+          <button class="primary" onclick="openCategoryModal('${cat.id}')">${t.openCat}</button>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function openCategoryModal(catId) {
+      const cat = CATALOG.find(c => c.id === catId);
+      if (!cat) return;
+      selectedCategoryId = catId;
+      const t = I18N[lang];
+
+      document.getElementById('modalTitle').textContent = cat.title[lang];
+      document.getElementById('modalSubtitle').textContent = `${cat.desc[lang]} — ${cat.priceRange[lang]}`;
+
+      const dGrid = document.getElementById('designsGrid');
+      dGrid.innerHTML = '';
+      cat.designs.forEach(d => {
         const card = document.createElement('div');
         card.className = 'card';
         card.innerHTML = `
-          <img class="thumb" src="${cat.img}" alt="${cat.title[lang]}" onerror="fallbackImg(this)" />
-          <div class="card-body">
-            <div><strong>${cat.title[lang]}</strong></div>
-            <div class="meta">${cat.desc[lang]}</div>
-            <div class="price">${cat.priceRange[lang]}</div>
-            <button class="primary" onclick="openCategoryModal('${cat.id}')">${t.browse}</button>
+          <div>
+            <img class="thumb" src="${d.img}" alt="${d.name[lang]}" onerror="this.style.display='none'" />
+            <div style="margin-top:8px;"><strong>${d.name[lang]}</strong></div>
+            <div class="meta">${d.desc[lang]}</div>
+            <div class="meta">${t.pagesLbl}: ${d.pages[lang]}</div>
+            <div class="price" style="margin-top:6px;">${d.price} DA</div>
           </div>
+          <button class="success" onclick="addDesignToCart('${cat.id}', '${d.id}')">${t.orderBtn}</button>
         `;
-        grid.appendChild(card);
-      });
-    }
-
-    function openCategoryModal(categoryId) {
-      const t = I18N[lang];
-      const cat = CATALOG.find(c => c.id === categoryId);
-      if (!cat) return;
-
-      document.getElementById('modalTitle').textContent = cat.title[lang];
-      const container = document.getElementById('modalDesigns');
-      container.innerHTML = '';
-
-      cat.designs.forEach(d => {
-        const item = document.createElement('div');
-        item.className = 'design-card';
-        item.innerHTML = `
-          <img class="thumb" src="${d.img}" alt="${d.name[lang]}" onerror="fallbackImg(this)" />
-          <div class="card-body">
-            <div><strong>${d.name[lang]}</strong></div>
-            <div class="meta">${d.spec[lang]} — ${d.desc[lang]}</div>
-            <div class="price">${d.price} DA</div>
-            <button class="success" onclick="addDesignToCart('${cat.id}', '${d.id}')">${t.orderBtn}</button>
-          </div>
-        `;
-        container.appendChild(item);
+        dGrid.appendChild(card);
       });
 
-      document.getElementById('categoryModal').classList.add('open');
+      document.getElementById('designsModal').classList.add('open');
     }
 
     function closeCategoryModal() {
-      document.getElementById('categoryModal').classList.remove('open');
+      selectedCategoryId = null;
+      document.getElementById('designsModal').classList.remove('open');
     }
 
-    function addDesignToCart(categoryId, designId) {
-      const cat = CATALOG.find(c => c.id === categoryId);
-      const d = cat?.designs.find(x => x.id === designId);
-      if (!d) return;
+    function addDesignToCart(catId, designId) {
+      const cat = CATALOG.find(c => c.id === catId);
+      const d = cat?.designs.find(item => item.id === designId);
+      if (!cat || !d) return;
 
-      const label = `${cat.title[lang]} - ${d.name[lang]} (${d.spec[lang]})`;
+      const label = `${cat.title[lang]} - ${d.name[lang]} (${d.pages[lang]})`;
       const existing = cart.find(item => item.id === d.id);
       if (existing) existing.qty += 1;
       else cart.push({ id: d.id, name: label, price: d.price, qty: 1 });
@@ -498,7 +487,8 @@
       const countEl = document.getElementById('cartCount');
       const totalEl = document.getElementById('totalPrice');
 
-      countEl.textContent = cart.reduce((s, i) => s + i.qty, 0);
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      countEl.textContent = totalQty;
       totalEl.textContent = getTotalPrice();
 
       if (cart.length === 0) {
@@ -526,20 +516,14 @@
       if (!file || !client) return null;
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
       const filePath = `refs/${Date.now()}_${safeName}`;
-
       const { error } = await client.storage
-        .from(STORAGE_BUCKET)
+        .from('order-uploads')
         .upload(filePath, file, { cacheControl: '3600', upsert: false });
-
       if (error) {
         console.error('Storage upload error:', error);
         return null;
       }
-
-      const { data } = client.storage
-        .from(STORAGE_BUCKET)
-        .getPublicUrl(filePath);
-
+      const { data } = client.storage.from('order-uploads').getPublicUrl(filePath);
       return data?.publicUrl || null;
     }
 
@@ -550,7 +534,7 @@
         `📞 الهاتف: ${orderPayload.phone || '-'}\n` +
         `📦 المنتجات: ${orderPayload.product_name || '-'}\n` +
         `💰 المجموع: ${orderPayload.total_price || 0} DA\n` +
-        `📝 التفاصيل / التوصيل / الصورة: ${orderPayload.notes || '-'}`;
+        `📝 التفاصيل / التوصيل: ${orderPayload.notes || '-'}`;
 
       try {
         await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
@@ -580,6 +564,11 @@
       }
     }
 
+    document.getElementById('closeModalBtn').addEventListener('click', closeCategoryModal);
+    document.getElementById('designsModal').addEventListener('click', (e) => {
+      if (e.target.id === 'designsModal') closeCategoryModal();
+    });
+
     document.getElementById('langSelect').addEventListener('change', (e) => {
       lang = e.target.value;
       applyLang();
@@ -594,43 +583,40 @@
         return;
       }
 
-      const fileInput = document.getElementById('referenceImage');
-      const selectedFile = fileInput?.files?.[0] || null;
-      if (selectedFile && selectedFile.size > MAX_FILE_MB * 1024 * 1024) {
-        showStatus(t.fileTooBig, false);
-        return;
-      }
-
       const firstName = document.getElementById('firstName').value.trim();
       const lastName = document.getElementById('lastName').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const deliveryType = document.getElementById('deliveryType').value;
       const address = document.getElementById('address').value.trim();
       const notesInput = document.getElementById('notes').value.trim();
+      const fileInput = document.getElementById('referenceImage');
+      const selectedFile = fileInput?.files?.[0] || null;
 
       showStatus(t.saving, true);
 
       let uploadedImageUrl = null;
-      if (selectedFile && window.supabase) {
+      if (selectedFile) {
         uploadedImageUrl = await uploadOrderReferenceImage(selectedFile, window.supabase);
       }
 
       const fullNotes =
         `التوصيل: ${deliveryType} | العنوان: ${address}` +
         `${notesInput ? ' | ملاحظات: ' + notesInput : ''}` +
-        `${uploadedImageUrl ? ' | صورة مرجعية: ' + uploadedImageUrl : (selectedFile ? ' | صورة مرفقة (تعذر رفعها)' : '')}`;
+        `${uploadedImageUrl ? ' | صورة مرجعية: ' + uploadedImageUrl : ''}`;
+
+      const productSummary = cart.map(item => `${item.name} (x${item.qty})`).join(', ');
+      const totalPrice = getTotalPrice();
 
       const orderPayload = {
         first_name: firstName,
         last_name: lastName,
         phone,
-        product_name: cart.map(item => `${item.name} (x${item.qty})`).join(', '),
-        total_price: getTotalPrice(),
+        product_name: productSummary,
+        total_price: totalPrice,
         notes: fullNotes
       };
 
       const ok = await saveOrderToSupabase(orderPayload);
-
       if (ok) {
         cart = [];
         renderCart();
@@ -653,8 +639,3 @@
   </script>
 </body>
 </html>
-
-
-
-
-
