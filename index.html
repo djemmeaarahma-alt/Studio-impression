@@ -109,15 +109,14 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLI
 const translations = {
 en:{home:"Home",collections:"Collections",services:"Services",about:"About",order:"Order",cart:"Cart",heroTitle:"Make Every Idea Special",heroText:"Creative planners, personalized stationery and beautiful printing made with love.",explore:"Explore Our Collection",designed:"✧ Designed with love ✧",collectionTitle:"Our Collections",collectionSub:"Find something beautiful for every moment",servicesTitle:"Our Services",servicesSub:"Everything you need, all in one place",s1:"Custom Planners",s2:"Notebooks & Journals",s3:"Custom Designs",s4:"Business Cards & Invitations",s5:"T-Shirt Printing",s6:"Printing & Copying",s7:"Logos & Branding",s8:"Stickers & Sticky Notes",aboutTitle:"About Studio Impression",aboutText:"Welcome to STUDIO IMPRESSION, a creative space for planners, stationery and personalized printing. We turn your ideas into special creations, designed with care and attention to detail.",aboutSign:"✿ ✧ Made especially for you ✧ ✿",orderTitle:"Complete Your Order",orderSub:"Fill in your details after adding your products to the cart",yourCart:"Your Cart",yourDetails:"Your details",empty:"Your cart is empty.",total:"Total of priced items",firstName:"First name *",lastName:"Last name *",phone:"Phone number 1 *",phone2:"Phone number 2 (optional)",email:"Email (required if phone 2 is empty)",emailHint:"Enter a second phone number or an email address.",designChoice:"Choose a design",customDesign:"Design details (optional)",wilaya:"Wilaya *",chooseWilaya:"Choose your wilaya",address:"Full address (optional)",delivery:"Delivery method *",chooseDelivery:"Choose delivery method",homeDelivery:"Home delivery",pickup:"Office / pickup point",notes:"Notes or special requests",reference:"Reference images (optional)",imageHint:"Optional: up to 10 images, JPEG / PNG / WEBP, 10 MB each.",submit:"Confirm My Order",secure:"Your order will only be confirmed after it has been saved successfully.",footerLine:"Creative Printing • Planners • Personalized Gifts",madeLove:"Made with love ✿",pageChoice:"Choose pages / units",quantity:"Quantity",addCart:"Add to cart",priceRequest:"Price on request",view:"View",remove:"Remove",totalItems:"Items",thankTitle:"Thank you!",thankVisit:"Thank you for visiting STUDIO IMPRESSION.",thankReceived:"Your order has been received successfully.",thankCall:"We will contact you later to confirm your order.",errorCart:"Please add at least one product to your cart.",errorRequired:"Please complete all required fields.",errorConfig:"Order service is not configured. Please contact the studio.",errorUpload:"We could not upload your reference images. Your order was not submitted.",errorSave:"We could not save your order. Please try again.",errorLimit:"You can upload up to 10 images, maximum 10 MB each, in JPEG, PNG or WEBP format.",success:"Order saved successfully.",added:"Added to cart.",chooseCategory:"All",noProducts:"No products in this category yet.",sending:"Submitting your order…",saved:"Your order has been saved."},
 fr:{home:"Accueil",collections:"Collections",services:"Services",about:"À propos",order:"Commande",cart:"Panier",heroTitle:"Rendez chaque idée spéciale",heroText:"Agendas créatifs, papeterie personnalisée et belles impressions réalisées avec amour.",explore:"Découvrir la collection",designed:"✧ Créé avec amour ✧",collectionTitle:"Nos collections",collectionSub:"Trouvez quelque chose de beau pour chaque moment",servicesTitle:"Nos services",servicesSub:"Tout ce dont vous avez besoin au même endroit",s1:"Agendas personnalisés",s2:"Carnets & journaux",s3:"Créations personnalisées",s4:"Cartes de visite & invitations",s5:"Impression sur t-shirts",s6:"Impression & photocopie",s7:"Logos & identité visuelle",s8:"Autocollants & notes adhésives",aboutTitle:"À propos de Studio Impression",aboutText:"Bienvenue chez STUDIO IMPRESSION, un espace créatif dédié aux agendas, à la papeterie et à l'impression personnalisée. Nous transformons vos idées en créations uniques, avec soin et attention aux détails.",aboutSign:"✿ ✧ Créé spécialement pour vous ✧ ✿",orderTitle:"Finaliser votre commande",orderSub:"Remplissez vos coordonnées après avoir ajouté vos produits au panier",yourCart:"Votre panier",yourDetails:"Vos coordonnées",empty:"Votre panier est vide.",total:"Total des articles tarifés",firstName:"Prénom *",lastName:"Nom *",phone:"Téléphone 1 *",phone2:"Téléphone 2 (facultatif)",email:"E-mail (obligatoire si le téléphone 2 est vide)",emailHint:"Saisissez un deuxième numéro ou une adresse e-mail.",designChoice:"Choisir un design",customDesign:"Détails du design (facultatif)",wilaya:"Wilaya *",chooseWilaya:"Choisissez votre wilaya",address:"Adresse complète (facultatif)",delivery:"Mode de livraison *",chooseDelivery:"Choisir le mode de livraison",homeDelivery:"Livraison à domicile",pickup:"Bureau / point relais",notes:"Notes ou demandes particulières",reference:"Images de référence (facultatif)",imageHint:"Facultatif : 10 images maximum, JPEG / PNG / WEBP, 10 Mo chacune.",submit:"Confirmer ma commande",secure:"Votre commande sera confirmée uniquement après son enregistrement réussi.",footerLine:"Impression créative • Agendas • Cadeaux personnalisés",madeLove:"Fait avec amour ✿",pageChoice:"Choisir les pages / unités",quantity:"Quantité",addCart:"Ajouter au panier",priceRequest:"Prix sur demande",view:"Voir",remove:"Supprimer",totalItems:"Articles",thankTitle:"Merci !",thankVisit:"Merci d'avoir visité STUDIO IMPRESSION.",thankReceived:"Votre commande a bien été reçue.",thankCall:"Nous vous contacterons ultérieurement pour confirmer votre commande.",errorCart:"Veuillez ajouter au moins un produit à votre panier.",errorRequired:"Veuillez remplir tous les champs obligatoires.",errorConfig:"Le service de commande n'est pas configuré. Contactez le studio.",errorUpload:"Impossible de télécharger les images. La commande n'a pas été envoyée.",errorSave:"Impossible d'enregistrer la commande. Veuillez réessayer.",errorLimit:"Maximum 10 images, 10 Mo chacune, formats JPEG, PNG ou WEBP.",success:"Commande enregistrée avec succès.",added:"Ajouté au panier.",chooseCategory:"Tout",noProducts:"Aucun produit dans cette catégorie.",sending:"Envoi de la commande…",saved:"Votre commande a été enregistrée."},
-ar:{home:"الرئيسية",collections:"المجموعات",services:"الخدمات",about:"من نحن",order:"الطلب",cart:"السلة",heroTitle:"اجعلي كل فكرة مميزة",heroText:"مخططات إبداعية وقرطاسية مخصصة وطباعة جميلة بكل حب.",explore:"اكتشفي مجموعتنا",designed:"✧ صُمّم بكل حب ✧",collectionTitle:"مجموعاتنا",collectionSub:"اختاري شيئاً جميلاً لكل مناسبة",servicesTitle:"خدماتنا",servicesSub:"كل ما تحتاجينه في مكان واحد",s1:"مخططات مخصصة",s2:"دفاتر ومجلات",s3:"تصاميم خاصة",s4:"بطاقات أعمال ودعوات",s5:"الطباعة على القمصان",s6:"الطباعة والنسخ",s7:"الشعارات والهوية",s8:"ملصقات وأوراق لاصقة",aboutTitle:"عن Studio Impression",aboutText:"مرحباً بك في STUDIO IMPRESSION، فضاء إبداعي للمخططات والقرطاسية والطباعة المخصصة. نحول أفكارك إلى إبداعات مميزة نصممها بعناية واهتمام بالتفاصيل.",aboutSign:"✿ ✧ صُنع خصيصاً من أجلك ✧ ✿",orderTitle:"إتمام طلبك",orderSub:"املئي معلوماتك بعد إضافة المنتجات إلى السلة",yourCart:"سلتك",yourDetails:"معلوماتك",empty:"سلتك فارغة.",total:"مجموع المنتجات المسعّرة",firstName:"الاسم *",lastName:"اللقب *",phone:"رقم الهاتف الأول *",phone2:"رقم الهاتف الثاني (اختياري)",email:"البريد الإلكتروني (إجباري إذا لم تدخلي رقم الهاتف الثاني)",emailHint:"أدخلي رقم هاتف ثانياً أو بريداً إلكترونياً.",designChoice:"اختاري التصميم",customDesign:"تفاصيل التصميم (اختياري)",wilaya:"الولاية *",chooseWilaya:"اختاري الولاية",address:"العنوان الكامل (اختياري)",delivery:"طريقة التوصيل *",chooseDelivery:"اختاري طريقة التوصيل",homeDelivery:"التوصيل إلى المنزل",pickup:"المكتب / نقطة الاستلام",notes:"ملاحظات أو طلبات خاصة",reference:"صور مرجعية (اختياري)",imageHint:"اختياري: حتى 10 صور، بصيغ JPEG أو PNG أو WEBP، بحجم 10 ميغابايت للصورة.",submit:"تأكيد الطلب",secure:"لن يتم تأكيد طلبك إلا بعد حفظه بنجاح.",footerLine:"طباعة إبداعية • مخططات • هدايا مخصصة",madeLove:"صُنع بكل حب ✿",pageChoice:"اختاري عدد الصفحات / الوحدات",quantity:"الكمية",addCart:"أضيفي إلى السلة",priceRequest:"السعر عند الطلب",view:"عرض",remove:"حذف",totalItems:"المنتجات",thankTitle:"شكراً لكِ!",thankVisit:"شكراً لزيارتكِ STUDIO IMPRESSION.",thankReceived:"تم استلام طلبكِ بنجاح.",thankCall:"سنتصل بكِ لاحقاً لتأكيد طلبكِ.",errorCart:"أضيفي منتجاً واحداً على الأقل إلى السلة.",errorRequired:"يرجى ملء جميع المعلومات الإلزامية.",errorConfig:"خدمة الطلب غير مهيأة. يرجى التواصل مع الاستوديو.",errorUpload:"تعذر رفع الصور المرجعية. لم يتم إرسال الطلب.",errorSave:"تعذر حفظ الطلب. حاولي مرة أخرى.",errorLimit:"الحد الأقصى 10 صور، 10 ميغابايت للصورة، بصيغ JPEG أو PNG أو WEBP.",success:"تم حفظ الطلب بنجاح.",added:"تمت الإضافة إلى السلة.",chooseCategory:"الكل",noProducts:"لا توجد منتجات في هذا التصنيف حالياً.",sending:"جارٍ إرسال الطلب…",saved:"تم حفظ طلبك."},
+ ar:{home:"الرئيسية",collections:"المجموعات",services:"الخدمات",about:"من نحن",order:"الطلب",cart:"السلة",heroTitle:"اجعلي كل فكرة مميزة",heroText:"مخططات إبداعية وقرطاسية مخصصة وطباعة جميلة بكل حب.",explore:"اكتشفي مجموعتنا",designed:"✧ صُمّم بكل حب ✧",collectionTitle:"مجموعاتنا",collectionSub:"اختاري شيئاً جميلاً لكل مناسبة",servicesTitle:"خدماتنا",servicesSub:"كل ما تحتاجينه في مكان واحد",s1:"مخططات مخصصة",s2:"دفاتر ومجلات",s3:"تصاميم خاصة",s4:"بطاقات أعمال ودعوات",s5:"الطباعة على القمصان",s6:"الطباعة والنسخ",s7:"الشعارات والهوية",s8:"ملصقات وأوراق لاصقة",aboutTitle:"عن Studio Impression",aboutText:"مرحباً بك في STUDIO IMPRESSION، فضاء إبداعي للمخططات والقرطاسية والطباعة المخصصة. نحول أفكارك إلى إبداعات مميزة نصممها بعناية واهتمام بالتفاصيل.",aboutSign:"✿ ✧ صُنع خصيصاً من أجلك ✧ ✿",orderTitle:"إتمام طلبك",orderSub:"املئي معلوماتك بعد إضافة المنتجات إلى السلة",yourCart:"سلتك",yourDetails:"معلوماتك",empty:"سلتك فارغة.",total:"مجموع المنتجات المسعّرة",firstName:"الاسم *",lastName:"اللقب *",phone:"رقم الهاتف الأول *",phone2:"رقم الهاتف الثاني (اختياري)",email:"البريد الإلكتروني (إجباري إذا لم تدخلي رقم الهاتف الثاني)",emailHint:"أدخلي رقم هاتف ثانياً أو بريداً إلكترونياً.",designChoice:"اختاري التصميم",customDesign:"تفاصيل التصميم (اختياري)",wilaya:"الولاية *",chooseWilaya:"اختاري الولاية",address:"العنوان الكامل (اختياري)",delivery:"طريقة التوصيل *",chooseDelivery:"اختاري طريقة التوصيل",homeDelivery:"التوصيل إلى المنزل",pickup:"المكتب / نقطة الاستلام",notes:"ملاحظات أو طلبات خاصة",reference:"صور مرجعية (اختياري)",imageHint:"اختياري: حتى 10 صور، بصيغ JPEG أو PNG أو WEBP، بحجم 10 ميغابايت للصورة.",submit:"تأكيد الطلب",secure:"لن يتم تأكيد طلبك إلا بعد حفظه بنجاح.",footerLine:"طباعة إبداعية • مخططات • هدايا مخصصة",madeLove:"صُنع بكل حب ✿",pageChoice:"اختاري عدد الصفحات / الوحدات",quantity:"الكمية",addCart:"أضيفي إلى السلة",priceRequest:"السعر عند الطلب",view:"عرض",remove:"حذف",totalItems:"المنتجات",thankTitle:"شكراً لكِ!",thankVisit:"شكراً لزيارتكِ STUDIO IMPRESSION.",thankReceived:"تم استلام طلبكِ بنجاح.",thankCall:"سنتصل بكِ لاحقاً لتأكيد طلبكِ.",errorCart:"أضيفي منتجاً واحداً على الأقل إلى السلة.",errorRequired:"يرجى ملء جميع المعلومات الإلزامية.",errorConfig:"خدمة الطلب غير مهيأة. يرجى التواصل مع الاستوديو.",errorUpload:"تعذر رفع الصور المرجعية. لم يتم إرسال الطلب.",errorSave:"تعذر حفظ الطلب. حاولي مرة أخرى.",errorLimit:"الحد الأقصى 10 صور، 10 ميغابايت للصورة، بصيغ JPEG أو PNG أو WEBP.",success:"تم حفظ الطلب بنجاح.",added:"تمت الإضافة إلى السلة.",chooseCategory:"الكل",noProducts:"لا توجد منتجات في هذا التصنيف حالياً.",sending:"جارٍ إرسال الطلب…",saved:"تم حفظ طلبك."},
 tz:{home:"ⴰⵙⵏⵓⴱⴳ",collections:"ⵜⵉⵎⵙⵉⵙⵉⵏ",services:"ⵜⵉⵎⵙⴰⵢ",about:"ⵖⴼ ⵏⵏⵖ",order:"ⵜⴰⵍⴰⵢⵜ",cart:"ⵜⴰⵙⵏⵉⴷⵜ",heroTitle:"ⵙⵙⵓⵎⵔ ⴽⵓ ⵜⵉⴽⵜⵉ ⵜⴰⵎⵣⵉⵣⵜ",heroText:"ⵉⵎⵙⵙⵓⵔⴰ, ⵜⵉⵡⵓⵔⵉⵡⵉⵏ ⵏ ⵜⵙⵏⴰⵏⵜ ⴷ ⵜⵙⵙⵉⵖⵉⵏ ⵙ ⵜⴰⵢⵔⵉ.",explore:"ⵙⵙⴽⵏ ⵜⵉⵎⵙⵉⵙⵉⵏ",designed:"✧ ⵉⵜⵜⵓⵙⵏⵓⵍⴼⴰ ⵙ ⵜⴰⵢⵔⵉ ✧",collectionTitle:"ⵜⵉⵎⵙⵉⵙⵉⵏ ⵏⵏⵖ",collectionSub:"ⴰⴼ ⵜⴰⵖⴰⵡⵙⴰ ⵜⴰⵎⵣⵉⵣⵜ ⵉ ⴽⵓ ⵜⵉⵎⵙⴰⵍ",servicesTitle:"ⵜⵉⵎⵙⴰⵢ ⵏⵏⵖ",servicesSub:"ⴽⵓ ⴰⵢⵏ ⵜⵃⵡⴰⵊⴷ ⴷⴰ",s1:"ⵉⵎⵙⵙⵓⵔⴰ ⵙ ⵓⵙⵎⵉⵍ",s2:"ⵉⴷⵍⵉⵙⵏ ⴷ ⵉⵎⴰⴳⵔⴰⵡⵏ",s3:"ⵉⵙⵏⵓⵍⴼⴰ ⵉⵎⴰⵏⴰⵡⵏ",s4:"ⵜⵉⴽⴰⵔⴹⵉⵡⵉⵏ ⴷ ⵜⵉⵏⵓⴱⴳⵉⵏ",s5:"ⵜⵉⵙⵙⵉⵖⵜ ⵖⴼ ⵜⵉⵙⵍⵉⵜⵉⵏ",s6:"ⵜⵉⵙⵙⵉⵖⵜ ⴷ ⵓⵏⵖⴰⵍ",s7:"ⵉⵙⵎⴰⵡⵏ ⴷ ⵜⵎⵙⴰⵢⵜ",s8:"ⵉⵙⵙⵓⵔⴰⵏ ⴷ ⵜⵉⵡⵓⵔⵉⵡⵉⵏ",aboutTitle:"ⵖⴼ Studio Impression",aboutText:"ⴰⵏⵙⵓⴼ ⵖⵔ STUDIO IMPRESSION. ⴰⴷⴷⴰⵢ ⴰⵎⵙⵏⵓⵍⴼⵓ ⵉ ⵉⵎⵙⵙⵓⵔⴰ, ⵜⴰⵙⵏⴰⵏⵜ ⴷ ⵜⵙⵙⵉⵖⵉⵏ. ⵏⵙⵙⵏⵓⵍⴼⴰ ⵜⵉⴽⵜⵉⵡⵉⵏ ⵏⵏⵓⵏ ⵙ ⵜⵓⵙⵙⵏⴰ ⴷ ⵓⵙⵏⵓⵍⴼⵓ.",aboutSign:"✿ ✧ ⵉⵜⵜⵓⵙⵏⵓⵍⴼⴰ ⵉ ⴽⵎ ✧ ✿",orderTitle:"ⵙⵎⴷ ⵜⴰⵍⴰⵢⵜ ⵏⵏⵓⵏ",orderSub:"ⵙⵙⵏ ⵉⵙⴼⴽⴰ ⵏⵏⵓⵏ ⴷⴼⴼⵉⵔ ⵏ ⵓⵔⵏⵓ ⵏ ⵉⴼⴰⵢⵍⵓⵜⵏ",yourCart:"ⵜⴰⵙⵏⵉⴷⵜ ⵏⵏⵓⵏ",yourDetails:"ⵉⵙⴼⴽⴰ ⵏⵏⵓⵏ",empty:"ⵜⴰⵙⵏⵉⴷⵜ ⵜⵍⵍⴰ ⴷ ⵜⴰⵎⵓⵔⵜ.",total:"ⴰⵎⵓⵔ ⵏ ⵉⴼⴰⵢⵍⵓⵜⵏ ⵙ ⵓⵙⵙⵉⵔ",firstName:"ⵉⵙⵎ *",lastName:"ⵜⵓⵙⵎⵉⵜ *",phone:"ⵓⵟⵟⵓⵏ ⵏ ⵜⵉⵍⵉⴼⵓⵏ 1 *",phone2:"ⵓⵟⵟⵓⵏ ⵏ ⵜⵉⵍⵉⴼⵓⵏ 2 (ⵓⵔ ⵉⵃⵜⴰⵊ)",email:"ⵉⵎⴰⵢⵍ (ⵉⵃⵜⴰⵊ ⵎⴽ ⵓⵔ ⵉⵍⵍⵉ ⵓⵟⵟⵓⵏ 2)",emailHint:"ⵙⵙⵏ ⵓⵟⵟⵓⵏ ⵏⵏⵉⴹⵏ ⵏⵖ ⵉⵎⴰⵢⵍ.",designChoice:"ⴼⵔⵏ ⴰⵙⵏⵓⵍⴼⵓ",customDesign:"ⵜⵉⵍⵉⵍⴰ ⵏ ⵓⵙⵏⵓⵍⴼⵓ",wilaya:"ⵜⴰⵡⵉⵍⴰⵢⵜ *",chooseWilaya:"ⴼⵔⵏ ⵜⴰⵡⵉⵍⴰⵢⵜ",address:"ⴰⵏⵙⴰ ⵓⵎⴷⵉ (ⵓⵔ ⵉⵃⵜⴰⵊ)",delivery:"ⴰⵎⴽ ⵏ ⵓⵙⵉⵡⴹ *",chooseDelivery:"ⴼⵔⵏ ⴰⵎⴽ ⵏ ⵓⵙⵉⵡⴹ",homeDelivery:"ⴰⵙⵉⵡⴹ ⵖⵔ ⵓⵅⵅⴰⵎ",pickup:"ⴰⵙⵓⴳⵔ / ⴰⵏⵙⴰ ⵏ ⵓⴳⴳⴰⵎ",notes:"ⵜⵉⵡⵉⵏ ⵏⵏⵉⴹⵏ",reference:"ⵜⵓⵙⵙⵓⵔⵉⵏ ⵏ ⵜⵎⵙⴽⵔⵉⵏ (ⵓⵔ ⵉⵃⵜⴰⵊ)",imageHint:"ⵓⵔ ⵉⵃⵜⴰⵊ: ⴰⵔ 10 ⵜⵓⵙⵙⵓⵔⵉⵏ, JPEG / PNG / WEBP, 10 MB ⴽⵓ ⵜⵓⵙⵙⵓⵔⵜ.",submit:"ⵙⵙⵏⵜⵎ ⵜⴰⵍⴰⵢⵜ",secure:"ⵓⵔ ⵜⵜⵓⵙⵙⵏⵜⵎ ⵜⴰⵍⴰⵢⵜ ⴰⵔ ⵜⵙⵙⵏⵖ ⵙ ⵓⵎⴷⴰⵏ.",footerLine:"ⵜⵉⵙⵙⵉⵖⵜ • ⵉⵎⵙⵙⵓⵔⴰ • ⵜⵉⴽⵛⵛⴰⵡⵉⵏ",madeLove:"ⵉⵜⵜⵓⵙⵏⵓⵍⴼⴰ ⵙ ⵜⴰⵢⵔⵉ ✿",pageChoice:"ⴼⵔⵏ ⵉⵙⵏⴰⵏ / ⵉⵎⴹⴰⵏ",quantity:"ⴰⵎⴹⴰⵏ",addCart:"ⵔⵏⵓ ⵖⵔ ⵜⴰⵙⵏⵉⴷⵜ",priceRequest:"ⴰⵙⵙⵉⵔ ⵙ ⵓⵙⵇⵙⵉ",view:"ⵙⵙⴽⵏ",remove:"ⴽⴽⵙ",totalItems:"ⵉⴼⴰⵢⵍⵓⵜⵏ",thankTitle:"ⵜⴰⵏⵎⵎⵉⵔⵜ!",thankVisit:"ⵜⴰⵏⵎⵎⵉⵔⵜ ⵎⴰ ⵜⵣⵔⵉⴷ STUDIO IMPRESSION.",thankReceived:"ⵜⴰⵍⴰⵢⵜ ⵏⵏⵓⵏ ⵜⵓⵙⵙⵏⵖ ⵙ ⵓⵎⴷⴰⵏ.",thankCall:"ⴰⴷ ⵏⵙⵙⵉⵡⵍ ⵢⵉⵡⵏ ⵉ ⵓⵙⵙⵏⵜⵎ ⵏ ⵜⴰⵍⴰⵢⵜ.",errorCart:"ⵔⵏⵓ ⵢⴰⵏ ⵓⴼⴰⵢⵍⵓ ⵖⵔ ⵜⴰⵙⵏⵉⴷⵜ.",errorRequired:"ⵙⵙⵏ ⴽⵓ ⵉⵙⴼⴽⴰ ⵉⵃⵜⴰⵊⵏ.",errorConfig:"ⴰⵎⵙⴰⵢ ⵏ ⵜⴰⵍⴰⵢⵜ ⵓⵔ ⵉⵜⵜⵓⵙⵏⵓⵍⴼⴰ ⴰⵔ ⵜⵙⵙⵉⵡⵍⵎ ⵙ ⵓⵙⵜⵓⴷⵢⵓ.",errorUpload:"ⵓⵔ ⵏⵣⵎⵉⵔ ⴰⴷ ⵏⵙⵙⴰⵡⴹ ⵜⵓⵙⵙⵓⵔⵉⵏ. ⵜⴰⵍⴰⵢⵜ ⵓⵔ ⵜⵜⵓⵙⵙⵏⵜⵎ.",errorSave:"ⵓⵔ ⵏⵣⵎⵉⵔ ⴰⴷ ⵏⵃⴼⴹ ⵜⴰⵍⴰⵢⵜ. ⵄⴰⵡⴷ ⵜⵉⵔⵎⵉⵜ.",errorLimit:"ⴰⵔ 10 ⵜⵓⵙⵙⵓⵔⵉⵏ, 10 MB, JPEG / PNG / WEBP.",success:"ⵜⴰⵍⴰⵢⵜ ⵜⵓⵃⴼⴹ ⵙ ⵓⵎⴷⴰⵏ.",added:"ⵉⵜⵜⵓⵔⵏⴰ ⵖⵔ ⵜⴰⵙⵏⵉⴷⵜ.",chooseCategory:"ⴽⵓ",noProducts:"ⵓⵔ ⵍⵍⵉⵏ ⵉⴼⴰⵢⵍⵓⵜⵏ ⴷⴰ.",sending:"ⴰⵙⵉⵣⴷ ⵏ ⵜⴰⵍⴰⵢⵜ…",saved:"ⵜⴰⵍⴰⵢⵜ ⵜⵓⵃⴼⴹ."}
 };
+
 const wilayas = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Algiers","Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine","Médéa","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt","Djanet","El M'Ghair","El Meniaa"];
-// DESIGN OPTIONS: edit these names or add your own designs at any time.
+
 const designOptions = ["Floral", "Minimal", "Pink aesthetic", "Cute / Kawaii", "Elegant", "Custom design / My own idea"];
-// PRICES: enter real prices in DA here. Keep null until prices are confirmed.
-// Example: priceByAmount: {50: 800, 100: 1200, 150: 1600, 200: 2000}
-// The key is the selected page/unit count; the value is the price for ONE item.
+
 const products = [
 {id:1,name:"Planner 2027",cat:"Planners",icon:"📒",desc:"A planner to organize your days, goals and plans.",images:["https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Victorian%20planner/image_2cb1d7f4.jpg"],pageOptions:[50,100,150,200],priceByAmount:{}},
 {id:2,name:"Pregnancy Planner",cat:"Planners",icon:"🤰",desc:"A special planner to follow your pregnancy journey.",images:["images/pregnancy-1.jpg","images/pregnancy-2.jpg"],pageOptions:[50,100,150],priceByAmount:{}},
@@ -141,17 +140,27 @@ const products = [
 {id:20,name:"Victorian Planner — Normal Planner",cat:"Planners",icon:"📔",desc:"Normal Planner. We also accept personalized and custom planner design requests.",images:["https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Victorian%20planner/Normla%20Planner/image_d5a71d51.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Victorian%20planner/Normla%20Planner/image_b0d1bbd5.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Victorian%20planner/Normla%20Planner/image_978927bd.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Victorian%20planner/Normla%20Planner/image_80ae0718.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Victorian%20planner/Normla%20Planner/image_1619b292.jpg"],pageOptions:[100,150,200,250],priceByAmount:{100:600,150:750,200:900,250:1100}},
 {id:21,name:"Small Planner — First Model",cat:"Planners",icon:"📒",desc:"75 pages · 400 DA. We also accept personalized and custom planner design requests.",images:["https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/First%20model/image_1a5bbb2f.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/First%20model/image_2006d4e8.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/First%20model/image_3b55af90%20(1).jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/First%20model/image_6eb73c17.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/First%20model/image_a09c3887.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/First%20model/image_d1696648.jpg"],pageOptions:[75],priceByAmount:{75:400}},
 {id:22,name:"Small Planner — Second Model",cat:"Planners",icon:"📒",desc:"75 pages · 400 DA. We also accept personalized and custom planner design requests.",images:["https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Second%20model/image_2006d4e8.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Second%20model/image_55d8932a.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Second%20model/image_6eb73c17.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Second%20model/image_efc1e19a.jpg"],pageOptions:[75],priceByAmount:{75:400}},
-{id:23,name:"Small Planner — Third Model",cat:"Planners",icon:"📒",desc:"75 pages · 400 DA. We also accept personalized and custom planner design requests.",images:["https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_178ff343.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_580e61e6-1.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_8b36d09f.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_8de314a4%20(1).jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_dd2cf76b%20(2).jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_e6d056eb.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_f856234e.jpg"],pageOptions:[75],priceByAmount:{75:400}},
+{id:23,name:"Small Planner — Third Model",cat:"Planners",icon:"📒",desc:"75 pages · 400 DA. We also accept personalized and custom planner design requests.",images:["https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_178ff343.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_580e61e6-1.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_8b36d09f.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_8de314a4%20(1).jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_dd2cf76b%20(2).jpg","https://rppgadjsonnemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_e6d056eb.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/Third%20model/image_f856234e.jpg"],pageOptions:[75],priceByAmount:{75:400}},
 {id:24,name:"Cute Planner",cat:"Planners",icon:"🌸",desc:"Cute Planner collection. We also accept personalized and custom planner design requests.",images:["https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Cute%20planner/image_1bdbd744%20(1).jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Cute%20planner/image_1bdbd744.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Cute%20planner/image_2c68b3ba.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Cute%20planner/image_31a75068.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Cute%20planner/image_67df747d.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Cute%20planner/image_7396a9a.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Cute%20planner/image_c1931765.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Cute%20planner/image_cece2e8f.jpg"],pageOptions:[1],priceByAmount:{}}
 ];
+
 let currentLang="en",cart=[],activeProduct=null,activeCategory="All",plannerLevel=null;
 const $=id=>document.getElementById(id);
 function t(key){return translations[currentLang][key]||translations.en[key]||key}
+
 function applyLanguage(lang){
- currentLang=lang;document.documentElement.lang=lang==="tz"?"zgh":lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.body.dir=document.documentElement.dir;
- document.querySelectorAll("[data-i]").forEach(el=>{const key=el.dataset.i;if(translations[lang][key])el.textContent=translations[lang][key]});
- $("language").value=lang;renderCategories();renderProducts();renderCart();
+ currentLang=lang;
+ document.documentElement.lang=lang==="tz"?"zgh":lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.body.dir=document.documentElement.dir;
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  const key=el.dataset.i;
+  if(translations[lang][key])el.textContent=translations[lang][key]
+ });
+ $("language").value=lang;
+ renderCategories();renderProducts();renderCart();
 }
+
 function categoryLabel(cat){
  const map={
   "Planners":{en:"Planners",fr:"Agendas",ar:"المخططات",tz:"ⵉⵎⵙⵙⵓⵔⴰ"},
@@ -169,10 +178,12 @@ function categoryLabel(cat){
  };
  return map[cat]?.[currentLang]||cat
 }
+
 function renderCategories(){
  const cats=["All",...new Set(products.map(p=>p.cat))];
  $("categories").innerHTML=cats.map(c=>`<button class="chip ${activeCategory===c?"active":""}" onclick="setCategory('${c.replace(/'/g,"\\\\'")}')">${c==="All"?t("chooseCategory"):categoryLabel(c)}</button>`).join("")
 }
+
 function renderProducts(){
  const list=products.filter(p=>(activeCategory==="All"||p.cat===activeCategory)&&p.id<19);
  $("plannerBrowser").hidden=!plannerLevel;
@@ -184,13 +195,21 @@ function renderProducts(){
    <div class="product-bottom"><span class="price">${t("priceRequest")}</span><button class="small-btn" onclick="${p.id===1?"openPlannerBrowser('root')":"openProduct("+p.id+")"}">${t("view")}</button></div></div></article>`
  }).join("")||`<p>${t("noProducts")}</p>`
 }
+
 function setCategory(c){activeCategory=c;plannerLevel=null;$("plannerBrowser").hidden=true;$("products").style.display="grid";renderCategories();renderProducts()}
+
 const plannerImages={
  root:{victorian:"https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Victorian%20planner/image_2cb1d7f4.jpg",small:"https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/image_580e61e6-1.jpg",cute:"https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/Cute%20planner/image_1bdbd744%20(1).jpg"},
  small:["https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/image_580e61e6-1.jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/image_d1696648%20(1).jpg","https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Planner%202027/small%20planner/image_efc1e19a.jpg"]
 };
+
 function plannerCard(title,img,action,subtitle=""){return `<button class="planner-card" type="button" onclick="${action}"><img src="${img}" alt="${title}" loading="lazy"><strong>${title}</strong>${subtitle?`<small>${subtitle}</small>`:""}</button>`}
-function openPlannerBrowser(level){plannerLevel=level;$("products").style.display="none";$("plannerBrowser").hidden=false;renderPlannerBrowser();$("plannerBrowser").scrollIntoView({behavior:"smooth",block:"start"})}
+
+function openPlannerBrowser(level){
+ plannerLevel=level;$("products").style.display="none";$("plannerBrowser").hidden=false;
+ renderPlannerBrowser();$("plannerBrowser").scrollIntoView({behavior:"smooth",block:"start"})
+}
+
 function renderPlannerBrowser(){
  const b=$("plannerBrowser");let html="";
  if(plannerLevel==="root"){
@@ -202,7 +221,9 @@ function renderPlannerBrowser(){
  }
  b.innerHTML=html;
 }
+
 function closePlannerBrowser(){plannerLevel=null;$("plannerBrowser").hidden=true;$("products").style.display="grid"}
+
 function openProduct(id){
  if(id===1){openPlannerBrowser("root");return;}
  activeProduct=products.find(p=>p.id===id);
@@ -211,7 +232,8 @@ function openProduct(id){
   ? `<img src="${activeProduct.images[0]}" alt="${activeProduct.name}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','${activeProduct.icon}')">`
   : activeProduct.icon;
  $("modalName").textContent=activeProduct.name;
- $("modalThumbs").className="modal-thumbs";$("modalThumbs").innerHTML=(activeProduct.images||[]).map((src,i)=>`<button type="button" onclick="showProductImage(${i})" aria-label="Show image ${i+1}"><img src="${src}" alt="${activeProduct.name} photo ${i+1}" loading="lazy"></button>`).join("");
+ $("modalThumbs").className="modal-thumbs";
+ $("modalThumbs").innerHTML=(activeProduct.images||[]).map((src,i)=>`<button type="button" onclick="showProductImage(${i})" aria-label="Show image ${i+1}"><img src="${src}" alt="${activeProduct.name} photo ${i+1}" loading="lazy"></button>`).join("");
  $("modalDescription").textContent=activeProduct.desc+(activeProduct.extraNote?"\n\n"+activeProduct.extraNote:"");
  $("modalQty").value=1;
  $("modalPages").innerHTML=(activeProduct.pageOptions||[1]).map(n=>`<option value="${n}">${n} pages / units</option>`).join("");
@@ -220,11 +242,24 @@ function openProduct(id){
  $("modalCustomDesign").value="";
  $("productModal").classList.add("show")
 }
-function updateModalPrice(){if(!activeProduct)return;const amount=Number($("modalPages").value||1);const price=getItemPrice(activeProduct,amount);$("modalPricePreview").textContent=price===null?t("priceRequest"):formatPrice(price);}
-function showProductImage(index){if(!activeProduct)return;const src=activeProduct.images?.[index];if(!src)return;$("modalArt").innerHTML=`<img src="${src}" alt="${activeProduct.name}" onerror="this.parentElement.textContent='${activeProduct.icon}'">`}
+
+function updateModalPrice(){
+ if(!activeProduct)return;
+ const amount=Number($("modalPages").value||1);
+ const price=getItemPrice(activeProduct,amount);
+ $("modalPricePreview").textContent=price===null?t("priceRequest"):formatPrice(price);
+}
+
+function showProductImage(index){
+ if(!activeProduct)return;
+ const src=activeProduct.images?.[index];if(!src)return;
+ $("modalArt").innerHTML=`<img src="${src}" alt="${activeProduct.name}" onerror="this.parentElement.textContent='${activeProduct.icon}'">`
+}
+
 function closeProduct(){$("productModal").classList.remove("show")}
 function getItemPrice(product,amount){const value=product.priceByAmount?.[amount];return Number.isFinite(value)&&value>=0?value:null}
-function formatPrice(value){return value===null? t("priceRequest") : `${value.toLocaleString("fr-DZ")} DA`}
+function formatPrice(value){return value===null?t("priceRequest"):`${value.toLocaleString("fr-DZ")} DA`}
+
 function addToCart(){
  if(!activeProduct)return;
  const qty=Math.max(1,Math.min(99,parseInt($("modalQty").value)||1));
@@ -237,11 +272,23 @@ function addToCart(){
  else cart.push({...activeProduct,amount,qty,design,designDetails,price});
  closeProduct();renderCart();showStatus(t("added"),"info")
 }
-function changeQty(index,delta){const item=cart[index];if(!item)return;item.qty+=delta;if(item.qty<=0)cart.splice(index,1);renderCart()}
+
+function changeQty(index,delta){
+ const item=cart[index];if(!item)return;
+ item.qty+=delta;if(item.qty<=0)cart.splice(index,1);
+ renderCart()
+}
+
 function removeItem(index){cart.splice(index,1);renderCart()}
+
 function renderCart(){
  $("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);
- if(!cart.length){$("cartItems").className="cart-empty";$("cartItems").textContent=t("empty");$("cartTotal").textContent="0 DA";return}
+ if(!cart.length){
+  $("cartItems").className="cart-empty";
+  $("cartItems").textContent=t("empty");
+  $("cartTotal").textContent="0 DA";
+  return
+ }
  $("cartItems").className="";
  $("cartItems").innerHTML=cart.map((x,i)=>`<div class="cart-line"><div><strong>${x.icon} ${x.name}</strong><small>${x.amount} pages / units · ${x.design||""} ${x.designDetails?"· "+x.designDetails:""} · ${formatPrice(x.price)}</small></div><div class="qty"><button onclick="changeQty(${i},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${i},1)">+</button><button class="remove" onclick="removeItem(${i})">×</button></div></div>`).join("");
  const allPriced=cart.every(x=>x.price!==null);
@@ -249,43 +296,73 @@ function renderCart(){
  $("cartTotal").textContent=allPriced?`${total.toLocaleString("fr-DZ")} DA`:t("priceRequest");
 }
 
-function goToOrder(){document.getElementById("order").scrollIntoView({behavior:"smooth"});$("navlinks").classList.remove("open")}
+function goToOrder(){
+ document.getElementById("order").scrollIntoView({behavior:"smooth"});
+ $("navlinks").classList.remove("open")
+}
+
 function showStatus(msg,type){const s=$("formStatus");s.textContent=msg;s.className="status "+type}
 function clearStatus(){$("formStatus").textContent="";$("formStatus").className="status"}
 function closeThank(){$("thankModal").classList.remove("show")}
+
 function validateFiles(files){
  if(files.length>10)return false;
  return files.every(f=>["image/jpeg","image/png","image/webp"].includes(f.type)&&f.size<=10*1024*1024);
 }
+
 async function uploadReferenceImages(files){
  const paths=[];
  for(const file of files){
   const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
   const path=`orders/${crypto.randomUUID()}.${ext}`;
   const {error}=await supabaseClient.storage.from(ORDER_BUCKET).upload(path,file,{contentType:file.type,upsert:false});
-  if(error){if(paths.length)await supabaseClient.storage.from(ORDER_BUCKET).remove(paths);throw error}
+  if(error){
+   if(paths.length){
+    try{await supabaseClient.storage.from(ORDER_BUCKET).remove(paths)}
+    catch(cleanupError){console.error("Image cleanup error:",cleanupError)}
+   }
+   throw error
+  }
   paths.push(path);
  }
  return paths;
 }
+
 function validateSecondaryContact(){
  const phone2=$("phone2"),email=$("email");
  email.setCustomValidity(!phone2.value.trim()&&!email.value.trim()?"Please enter an email address if phone number 2 is empty.":"");
 }
+
 $("phone2").addEventListener("input",validateSecondaryContact);
 $("email").addEventListener("input",validateSecondaryContact);
+
 $("orderForm").addEventListener("submit",async event=>{
- event.preventDefault();clearStatus();validateSecondaryContact();
+ event.preventDefault();
+ clearStatus();
+ validateSecondaryContact();
+
  if(!cart.length){showStatus(t("errorCart"),"error");return}
+
  const form=event.currentTarget;
  if(!form.reportValidity()){showStatus(t("errorRequired"),"error");return}
+
  const files=Array.from($("referenceImages").files||[]);
  if(!validateFiles(files)){showStatus(t("errorLimit"),"error");return}
- if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY||!ORDER_BUCKET){showStatus(t("errorConfig"),"error");return}
- const btn=$("submitBtn");btn.classList.add("loading");btn.disabled=true;btn.textContent=t("sending");
+
+ if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY||!ORDER_BUCKET){
+  showStatus(t("errorConfig"),"error");return
+ }
+
+ const btn=$("submitBtn");
+ btn.classList.add("loading");
+ btn.disabled=true;
+ btn.textContent=t("sending");
+
  let uploadedPaths=[];
+
  try{
   if(files.length)uploadedPaths=await uploadReferenceImages(files);
+
   const data={
    customer_name:`${$("firstName").value.trim()} ${$("lastName").value.trim()}`,
    phone:$("phone").value.trim(),
@@ -293,27 +370,77 @@ $("orderForm").addEventListener("submit",async event=>{
    wilaya:$("wilaya").value,
    address:$("address").value.trim()||null,
    delivery_method:$("delivery").value,
-   notes:[$("notes").value.trim(),$("email").value.trim()?`Customer email: ${$("email").value.trim()}`:""] .filter(Boolean).join("\n")||null,
-   items:cart.map(x=>({id:x.id,name:x.name,category:x.cat,pages_or_units:x.amount,quantity:x.qty,design:x.design,design_details:x.designDetails||null,unit_price:x.price,total_price:x.price===null?null:x.price*x.qty})),
+   notes:[$("notes").value.trim(),$("email").value.trim()?`Customer email: ${$("email").value.trim()}`:""].filter(Boolean).join("\n")||null,
+   items:cart.map(x=>({
+    id:x.id,
+    name:x.name,
+    category:x.cat,
+    pages_or_units:x.amount,
+    quantity:x.qty,
+    design:x.design,
+    design_details:x.designDetails||null,
+    unit_price:x.price,
+    total_price:x.price===null?null:x.price*x.qty
+   })),
    total:cart.every(x=>x.price!==null)?cart.reduce((sum,x)=>sum+x.price*x.qty,0):0,
    reference_image_paths:uploadedPaths,
    status:"new"
   };
+
   const {error}=await supabaseClient.from("orders").insert([data]);
+
   if(error)throw error;
-  cart=[];renderCart();form.reset();validateSecondaryContact();clearStatus();$("thankModal").classList.add("show");
+
+  cart=[];
+  renderCart();
+  form.reset();
+  validateSecondaryContact();
+  clearStatus();
+  $("thankModal").classList.add("show");
+
  }catch(error){
   console.error("Order submission error:",error);
-  if(uploadedPaths.length)await supabaseClient.storage.from(ORDER_BUCKET).remove(uploadedPaths);
-  const message=error?.message||"";
-  showStatus(message.toLowerCase().includes("storage")||message.toLowerCase().includes("bucket")?t("errorUpload"):t("errorSave"),"error");
+
+  if(uploadedPaths.length){
+   try{
+    await supabaseClient.storage.from(ORDER_BUCKET).remove(uploadedPaths);
+   }catch(cleanupError){
+    console.error("Image cleanup error:",cleanupError);
+   }
+  }
+
+  const details=[
+   error?.message,
+   error?.details,
+   error?.hint,
+   error?.code
+  ].filter(Boolean).join(" | ");
+
+  showStatus(
+   "ERROR: "+(details||"Unknown error. Check the browser console."),
+   "error"
+  );
+
  }finally{
-  btn.classList.remove("loading");btn.disabled=false;btn.textContent=t("submit");
+  btn.classList.remove("loading");
+  btn.disabled=false;
+  btn.textContent=t("submit");
  }
 });
-function populateWilayas(){const select=$("wilaya");wilayas.forEach(w=>{const option=document.createElement("option");option.value=w;option.textContent=w;select.appendChild(option)})}
+
+function populateWilayas(){
+ const select=$("wilaya");
+ wilayas.forEach(w=>{
+  const option=document.createElement("option");
+  option.value=w;
+  option.textContent=w;
+  select.appendChild(option)
+ })
+}
+
 $("language").addEventListener("change",e=>applyLanguage(e.target.value));
-populateWilayas();applyLanguage("en");
+populateWilayas();
+applyLanguage("en");
 </script>
 </body>
 </html>
