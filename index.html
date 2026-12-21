@@ -364,6 +364,8 @@ $("orderForm").addEventListener("submit",async event=>{
   if(files.length)uploadedPaths=await uploadReferenceImages(files);
 
   const data={
+   first_name:$("firstName").value.trim(),
+last_name:$("lastName").value.trim(),
    customer_name:`${$("firstName").value.trim()} ${$("lastName").value.trim()}`,
    phone:$("phone").value.trim(),
    phone2:$("phone2").value.trim()||null,
