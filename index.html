@@ -1,797 +1,262 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STUDIO IMPRESSION</title>
+<meta name="theme-color" content="#c995a5">
+<title>STUDIO IMPRESSION | Creative Printing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
-  --pink:#c995a5;
-  --pink-light:#f0dfe4;
-  --pink-dark:#a96f82;
-  --cream:#fff8f7;
-  --text:#503b43;
-  --white:#fff;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:'Poppins','Cairo',sans-serif;
-  background:var(--cream);
-  color:var(--text);
-  line-height:1.7;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-
-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(255,255,255,.97);
-  border-bottom:1px solid var(--pink);
-  padding:13px 6%;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap;
-}
-.logo{
-  font-size:21px;font-weight:700;
-  letter-spacing:1px;color:var(--pink-dark)
-}
-.logo span{
-  display:block;font-size:10px;letter-spacing:4px;
-  text-align:center;color:#88616f
-}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:var(--text);text-decoration:none;font-size:13px}
-nav a:hover{color:var(--pink-dark)}
-.header-actions{display:flex;gap:8px;align-items:center}
-.small-btn,.cart-btn{
-  border:1px solid var(--pink-dark);background:white;
-  color:var(--text);border-radius:30px;padding:8px 14px;font-size:12px
-}
-.cart-btn{background:var(--pink-dark);color:white}
-
-.hero{
-  min-height:410px;padding:75px 8%;
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  background:linear-gradient(135deg,#f2e1e5,#dfbdc8,#fff8f7);
-  position:relative;overflow:hidden;
-}
-.hero:before,.hero:after{
-  content:"✿";position:absolute;color:#b98294;
-  font-size:100px;opacity:.27
-}
-.hero:before{top:20px;left:6%}
-.hero:after{bottom:5px;right:7%}
-.hero-content{max-width:700px;position:relative;z-index:1}
-.hero h1{
-  font-size:clamp(30px,6vw,52px);
-  color:#89596b;line-height:1.25
-}
-.hero p{margin:18px auto;color:#684d58;max-width:550px}
-.main-btn{
-  display:inline-block;margin-top:15px;
-  background:var(--pink-dark);color:white;border:0;
-  border-radius:30px;padding:12px 27px;text-decoration:none
-}
-section{padding:65px 6%}
-.section-title{text-align:center;margin-bottom:30px}
-.section-title h2{font-size:27px;color:#89596b}
-.section-title p{font-size:13px;color:#80636d}
-.decor{color:#b98294;margin:8px}
-
-.category-list{
-  display:flex;justify-content:center;gap:10px;
-  flex-wrap:wrap;margin-bottom:30px
-}
-.category-btn{
-  border:1px solid var(--pink);
-  background:white;color:var(--text);
-  border-radius:25px;padding:9px 16px;font-size:12px
-}
-.category-btn.active,.category-btn:hover{
-  background:var(--pink-dark);color:white
-}
-.products-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:22px
-}
-.product-card{
-  background:white;border:1px solid #e8cbd4;
-  border-radius:15px;overflow:hidden;
-  box-shadow:0 5px 18px #8d647018;transition:.2s
-}
-.product-card:hover{transform:translateY(-4px)}
-.product-image{
-  height:220px;background:var(--pink-light);
-  display:flex;align-items:center;justify-content:center;overflow:hidden
-}
-.product-image img{width:100%;height:100%;object-fit:cover}
-.no-image{font-size:45px;color:#b98294}
-.product-info{padding:16px}
-.product-info h3{font-size:16px;color:#89596b}
-.product-info p{font-size:12px;color:#806b72;min-height:40px}
-.product-price{
-  font-size:13px;font-weight:600;color:#986176;margin:9px 0
-}
-.card-actions{display:flex;gap:8px}
-.card-actions button{
-  flex:1;border:0;border-radius:22px;padding:9px 7px;font-size:11px
-}
-.view-btn{background:var(--pink-light);color:#805568}
-.add-btn{background:var(--pink-dark);color:white}
-
-.about-box{
-  max-width:850px;margin:auto;text-align:center;
-  background:white;padding:35px;border-radius:18px;
-  border:1px solid var(--pink)
-}
-.about-box p{font-size:14px;color:#705861}
-.services-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:15px
-}
-.service{
-  background:white;border:1px solid var(--pink);
-  padding:20px;border-radius:14px;text-align:center;font-size:13px
-}
-.service span{display:block;font-size:27px;margin-bottom:8px}
-
-footer{
-  text-align:center;background:#e8cdd5;
-  padding:30px 15px;font-size:12px;color:#684d58
-}
-
-/* Product details */
-.modal{
-  display:none;position:fixed;inset:0;background:#33252bbd;
-  z-index:100;padding:15px;overflow-y:auto;
-  align-items:center;justify-content:center
-}
-.modal.show{display:flex}
-.modal-box{
-  background:white;width:min(650px,100%);
-  border-radius:18px;padding:22px;position:relative;
-  max-height:95vh;overflow-y:auto
-}
-.close{
-  position:absolute;right:15px;top:10px;
-  border:0;background:none;font-size:27px;color:#986176
-}
-.gallery-main{
-  width:100%;height:270px;object-fit:contain;
-  background:var(--pink-light);border-radius:12px
-}
-.gallery-thumbs{
-  display:flex;gap:8px;overflow-x:auto;margin:10px 0 18px
-}
-.gallery-thumbs img{
-  width:65px;height:65px;object-fit:cover;
-  border-radius:8px;border:2px solid transparent;cursor:pointer
-}
-.gallery-thumbs img.selected{border-color:var(--pink-dark)}
-.detail-title{color:#89596b;margin:10px 0}
-.field{margin:13px 0}
-.field label{
-  display:block;font-size:12px;margin-bottom:5px;color:#795762
-}
-.field input,.field select,.field textarea{
-  width:100%;padding:11px;border:1px solid #e5c7d0;
-  border-radius:9px;background:#fffdfd;color:var(--text)
-}
-.field textarea{min-height:80px;resize:vertical}
-.price-display{
-  padding:12px;background:var(--pink-light);
-  border-radius:10px;color:#89596b;font-weight:600;font-size:14px
-}
-.primary{
-  border:0;background:var(--pink-dark);color:white;
-  border-radius:25px;padding:11px 20px;width:100%;margin-top:10px
-}
-.primary:disabled{opacity:.6;cursor:wait}
-
-/* Cart and order */
-.cart-panel{
-  display:none;position:fixed;right:0;top:0;height:100%;
-  width:min(400px,100%);background:white;z-index:110;
-  padding:22px;box-shadow:0 0 0 100vmax #33252b66;overflow-y:auto
-}
-.cart-panel.show{display:block}
-.cart-head{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:20px
-}
-.cart-item{border-bottom:1px solid var(--pink);padding:12px 0;font-size:13px}
-.cart-item button{
-  border:0;background:none;color:#a96f82;margin-left:8px
-}
-.cart-total{font-weight:700;color:#89596b;margin:18px 0}
-#order{background:#f9edef}
-.order-box{
-  max-width:700px;margin:auto;background:white;
-  border:1px solid var(--pink);padding:25px;border-radius:16px
-}
-.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.notice{font-size:11px;color:#927780;margin-top:12px}
-#orderResult{overflow-wrap:anywhere}
-.success-message{
-  margin-top:20px;
-  padding:20px;
-  background:#f8edf0;
-  border:1px solid #e8cbd4;
-  border-radius:14px;
-  text-align:center;
-  color:#89596b;
-}
-.success-message h3{
-  font-size:19px;
-  margin-bottom:10px;
-}
-.success-message p{
-  font-size:14px;
-  margin:7px 0;
-}
-.success-message .arabic{
-  font-family:'Cairo',sans-serif;
-  font-size:16px;
-  font-weight:600;
-  margin-top:12px;
-}
-
-@media(max-width:650px){
-  header{justify-content:center}
-  nav{justify-content:center;gap:12px}
-  .hero{min-height:350px;padding:55px 6%}
-  section{padding:48px 5%}
-  .two-cols{grid-template-columns:1fr}
-  .product-image{height:190px}
-}
+:root{--pink:#c995a5;--pink-light:#f0dfe4;--pink-dark:#a96f82;--cream:#fff8f7;--text:#503b43;--white:#fff;--shadow:0 12px 35px #80546318}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--text);font-family:Poppins,Cairo,sans-serif}body[dir=rtl]{font-family:Cairo,Poppins,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.container{width:min(1120px,92%);margin:auto}.topbar{position:sticky;top:0;z-index:20;background:#fffaf9ed;backdrop-filter:blur(12px);box-shadow:0 3px 18px #503b4310}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:700;letter-spacing:1.2px;color:var(--text);text-decoration:none;font-size:1.02rem}.brand small{display:block;font-size:.62rem;letter-spacing:2.5px;color:var(--pink-dark);font-weight:500}.navlinks{display:flex;gap:22px;align-items:center}.navlinks a{color:var(--text);text-decoration:none;font-size:.88rem}.navlinks a:hover{color:var(--pink-dark)}.nav-actions{display:flex;align-items:center;gap:9px}.lang{border:1px solid #e8cdd5;background:white;border-radius:22px;padding:8px 10px;color:var(--text);max-width:125px}.cart-btn,.primary{border:0;border-radius:30px;background:var(--pink-dark);color:white;padding:11px 19px;font-weight:600;box-shadow:0 6px 15px #a96f8230}.cart-btn:hover,.primary:hover{background:#955c70}.menu-btn{display:none;border:0;background:none;font-size:1.5rem;color:var(--text)}
+.hero{background:linear-gradient(135deg,#f2e1e5,#dfbdc8,#fff8f7);padding:78px 0 85px;text-align:center}.ornament{font-size:1.8rem;color:var(--pink-dark);letter-spacing:10px}.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);margin:18px 0 12px;line-height:1.15}.hero p{max-width:620px;margin:0 auto 25px;line-height:1.8}.hero-note{margin-top:26px;color:#8e6371;font-style:italic}.section{padding:68px 0}.section-head{text-align:center;margin-bottom:35px}.section-head h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 8px}.section-head p{margin:0;color:#886b74}.decor{color:var(--pink-dark);letter-spacing:8px;margin-top:12px}.category-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}.chip{border:1px solid #e4c7d0;background:#fff;border-radius:25px;padding:9px 16px;color:var(--text)}.chip.active,.chip:hover{background:var(--pink-dark);color:#fff}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #f2e5e8;display:flex;flex-direction:column}.product-art{height:175px;display:grid;place-items:center;background:linear-gradient(135deg,#f5e5e9,#fff6f1);font-size:4rem;overflow:hidden}.product-art img{width:100%;height:100%;object-fit:cover}.product-info{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}.product-info h3{margin:0;font-size:1.05rem}.product-info p{margin:0;color:#866e75;font-size:.88rem;line-height:1.6}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}.price{font-size:.85rem;color:var(--pink-dark);font-weight:600}.small-btn{border:1px solid var(--pink-dark);background:white;color:var(--pink-dark);border-radius:22px;padding:8px 13px}.small-btn:hover{background:var(--pink-dark);color:#fff}.services{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.service{background:white;border-radius:18px;padding:24px 15px;text-align:center;box-shadow:var(--shadow);font-weight:600}.service span{display:block;font-size:2rem;margin-bottom:12px}.about-box{max-width:820px;margin:auto;text-align:center;background:#fff;border-radius:24px;padding:35px;box-shadow:var(--shadow);line-height:1.9}.about-box .signature{color:var(--pink-dark);font-style:italic;margin-top:18px}
+.order-section{background:#f8ecef}.order-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.panel{background:#fff;border-radius:20px;padding:25px;box-shadow:var(--shadow)}.panel h3{margin:0 0 18px}.cart-empty{color:#987f87;text-align:center;padding:30px 10px}.cart-line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #f0e3e7;padding:12px 0}.cart-line strong{display:block}.cart-line small{color:#8a7079}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid #e7cbd3;background:#fff;border-radius:50%;width:27px;height:27px;color:var(--pink-dark)}.remove{border:0;background:none;color:#a36b7d}.total-row{display:flex;justify-content:space-between;font-weight:700;padding-top:17px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:14px}.field.full{grid-column:1/-1}.field label{display:block;font-size:.86rem;font-weight:600;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #e6d3d9;border-radius:12px;background:#fffaf9;padding:12px;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink-dark);box-shadow:0 0 0 3px #c995a522}.field textarea{min-height:90px;resize:vertical}.hint{font-size:.76rem;color:#8a747b;margin-top:5px}.submit-btn{width:100%;padding:14px;margin-top:5px}.secure-note{text-align:center;font-size:.76rem;color:#8d737b;line-height:1.6;margin-top:12px}.status{display:none;margin:14px 0;padding:12px 14px;border-radius:12px;font-size:.88rem}.status.error{display:block;background:#fff0f0;color:#a43e48}.status.info{display:block;background:#f2eaf8;color:#69438b}
+footer{background:#e8cdd5;text-align:center;padding:32px 15px;color:#654b54}footer strong{letter-spacing:1.5px}footer p{margin:8px 0}.modal-backdrop,.thank-backdrop{display:none;position:fixed;inset:0;background:#30232a88;z-index:50;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show,.thank-backdrop.show{display:flex}.modal{background:#fffaf9;border-radius:22px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:26px;position:relative;box-shadow:0 25px 80px #24151c55}.close{position:absolute;top:12px;right:14px;border:0;background:#f4e4e8;color:#7b5260;width:35px;height:35px;border-radius:50%;font-size:1.2rem}.modal-art{height:190px;border-radius:16px;background:linear-gradient(135deg,#f5e5e9,#fff5ed);display:grid;place-items:center;font-size:4rem;margin:18px 0;overflow:hidden}.modal-art img{width:100%;height:100%;object-fit:contain}.modal h3{margin:0}.modal p{color:#846c74;line-height:1.6}.modal .field{margin-top:13px}
+.thank-card{width:min(560px,100%);background:linear-gradient(145deg,#fff8f7,#f6e2e8);border:3px solid #e8c2ce;border-radius:30px;padding:38px 28px;text-align:center;box-shadow:0 25px 90px #2c172344;position:relative;overflow:hidden}.thank-card:before,.thank-card:after{content:"✿";position:absolute;color:#d9a8b8;font-size:3rem;opacity:.6}.thank-card:before{top:8px;left:18px}.thank-card:after{bottom:8px;right:18px}.thank-icon{font-size:3rem}.thank-card h2{color:#a96f82;font-size:2rem;margin:10px 0}.thank-card p{line-height:1.8;margin:7px 0}.thank-card .primary{margin-top:20px;min-width:110px}.loading{opacity:.65;pointer-events:none}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fffaf9;padding:18px 5%;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu-btn{display:block}.products{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}.order-layout{grid-template-columns:1fr}}
+@media(max-width:540px){.nav{min-height:68px}.brand{font-size:.85rem}.brand small{font-size:.52rem}.nav-actions{gap:5px}.lang{max-width:95px;padding:7px 6px;font-size:.78rem}.cart-btn{padding:9px 12px;font-size:.8rem}.hero{padding:58px 0}.section{padding:50px 0}.products{grid-template-columns:1fr 1fr;gap:11px}.product-art{height:125px;font-size:3rem}.product-info{padding:12px}.product-info h3{font-size:.9rem}.product-info p{font-size:.78rem}.small-btn{padding:7px 9px;font-size:.75rem}.services{gap:10px}.service{padding:18px 9px;font-size:.84rem}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.thank-card{padding:32px 20px}.thank-card h2{font-size:1.6rem}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">STUDIO IMPRESSION <span>CREATIVE PRINTING</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#collections">Collections</a>
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#order">Order</a>
+<header class="topbar">
+ <div class="container nav">
+  <a class="brand" href="#home">STUDIO IMPRESSION<small>CREATIVE PRINTING</small></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home" data-i="home">Home</a><a href="#collections" data-i="collections">Collections</a><a href="#services" data-i="services">Services</a><a href="#about" data-i="about">About</a><a href="#order" data-i="order">Order</a>
   </nav>
-  <div class="header-actions">
-    <button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+  <div class="nav-actions">
+   <select class="lang" id="language" aria-label="Language">
+    <option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="tz">Tamaziɣt</option>
+   </select>
+   <button class="cart-btn" onclick="goToOrder()"><span data-i="cart">Cart</span> (<span id="cartCount">0</span>)</button>
+   <button class="menu-btn" onclick="document.getElementById('navlinks').classList.toggle('open')" aria-label="Menu">☰</button>
   </div>
+ </div>
 </header>
-
 <main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="decor">✿ ✧ ❀ ✧ ✿</div>
-    <h1>Make Every Idea Special</h1>
-    <p>Creative planners, personalized stationery and beautiful printing made with love.</p>
-    <a href="#collections" class="main-btn">Explore Our Collection</a>
-    <div class="decor">✧ Designed with love ✧</div>
+<section class="hero" id="home"><div class="container">
+ <div class="ornament">✿ ✧ ❀ ✧ ✿</div><h1 data-i="heroTitle">Make Every Idea Special</h1>
+ <p data-i="heroText">Creative planners, personalized stationery and beautiful printing made with love.</p>
+ <a class="primary" href="#collections" data-i="explore" style="display:inline-block;text-decoration:none">Explore Our Collection</a>
+ <div class="hero-note" data-i="designed">✧ Designed with love ✧</div>
+</div></section>
+<section class="section" id="collections"><div class="container">
+ <div class="section-head"><h2 data-i="collectionTitle">Our Collections</h2><p data-i="collectionSub">Find something beautiful for every moment</p><div class="decor">❀ ✧ ❀</div></div>
+ <div class="category-row" id="categories"></div><div class="products" id="products"></div>
+</div></section>
+<section class="section" id="services"><div class="container">
+ <div class="section-head"><h2 data-i="servicesTitle">Our Services</h2><p data-i="servicesSub">Everything you need, all in one place</p></div>
+ <div class="services">
+  <div class="service"><span>📒</span><span data-i="s1">Custom Planners</span></div><div class="service"><span>📚</span><span data-i="s2">Notebooks & Journals</span></div>
+  <div class="service"><span>🎨</span><span data-i="s3">Custom Designs</span></div><div class="service"><span>💌</span><span data-i="s4">Business Cards & Invitations</span></div>
+  <div class="service"><span>👕</span><span data-i="s5">T-Shirt Printing</span></div><div class="service"><span>🖨️</span><span data-i="s6">Printing & Copying</span></div>
+  <div class="service"><span>🏷️</span><span data-i="s7">Logos & Branding</span></div><div class="service"><span>🌸</span><span data-i="s8">Stickers & Sticky Notes</span></div>
+ </div>
+</div></section>
+<section class="section" id="about"><div class="container">
+ <div class="section-head"><h2 data-i="aboutTitle">About Studio Impression</h2></div>
+ <div class="about-box"><p data-i="aboutText">Welcome to STUDIO IMPRESSION, a creative space for planners, stationery and personalized printing. We turn your ideas into special creations, designed with care and attention to detail.</p><div class="signature" data-i="aboutSign">✿ ✧ Made especially for you ✧ ✿</div></div>
+</div></section>
+<section class="section order-section" id="order"><div class="container">
+ <div class="section-head"><h2 data-i="orderTitle">Complete Your Order</h2><p data-i="orderSub">Fill in your details after adding your products to the cart</p></div>
+ <div class="order-layout">
+  <div class="panel"><h3 data-i="yourCart">Your Cart</h3><div id="cartItems" class="cart-empty">Your cart is empty.</div><div class="total-row"><span data-i="total">Total of priced items</span><span id="cartTotal">0 DA</span></div></div>
+  <div class="panel"><h3 data-i="yourDetails">Your details</h3>
+   <form id="orderForm">
+    <div class="field-grid">
+     <div class="field"><label for="firstName" data-i="firstName">First name *</label><input id="firstName" name="firstName" required maxlength="80" autocomplete="given-name"></div>
+     <div class="field"><label for="lastName" data-i="lastName">Last name *</label><input id="lastName" name="lastName" required maxlength="80" autocomplete="family-name"></div>
+     <div class="field"><label for="phone" data-i="phone">Phone number *</label><input id="phone" name="phone" type="tel" required maxlength="30" autocomplete="tel"></div>
+     <div class="field"><label for="wilaya" data-i="wilaya">Wilaya *</label><select id="wilaya" name="wilaya" required><option value="" data-i="chooseWilaya">Choose your wilaya</option></select></div>
+     <div class="field full"><label for="address" data-i="address">Full address (optional)</label><input id="address" name="address" maxlength="250" autocomplete="street-address"></div>
+     <div class="field full"><label for="delivery" data-i="delivery">Delivery method *</label><select id="delivery" name="delivery" required><option value="" data-i="chooseDelivery">Choose delivery method</option><option value="Home delivery" data-i="homeDelivery">Home delivery</option><option value="Office / pickup point" data-i="pickup">Office / pickup point</option></select></div>
+     <div class="field full"><label for="notes" data-i="notes">Notes or special requests</label><textarea id="notes" name="notes" maxlength="1500"></textarea></div>
+     <div class="field full"><label for="referenceImages" data-i="reference">Reference images (optional)</label><input id="referenceImages" name="referenceImages" type="file" accept="image/jpeg,image/png,image/webp" multiple><div class="hint" data-i="imageHint">Optional: up to 10 images, JPEG / PNG / WEBP, 10 MB each.</div></div>
+    </div>
+    <div id="formStatus" class="status" role="status"></div>
+    <button class="primary submit-btn" id="submitBtn" type="submit" data-i="submit">Confirm My Order</button>
+    <div class="secure-note" data-i="secure">Your order will only be confirmed after it has been saved successfully.</div>
+   </form>
   </div>
-</section>
-
-<section id="collections">
-  <div class="section-title">
-    <h2>Our Collections</h2>
-    <p>Find something beautiful for every moment</p>
-    <div class="decor">❀ ✧ ❀</div>
-  </div>
-  <div class="category-list" id="categoryList"></div>
-  <div class="products-grid" id="productsGrid"></div>
-</section>
-
-<section id="services">
-  <div class="section-title">
-    <h2>Our Services</h2>
-    <p>Everything you need, all in one place</p>
-  </div>
-  <div class="services-grid">
-    <div class="service"><span>📒</span>Custom Planners</div>
-    <div class="service"><span>📚</span>Notebooks & Journals</div>
-    <div class="service"><span>🎨</span>Custom Designs</div>
-    <div class="service"><span>💌</span>Business Cards & Invitations</div>
-    <div class="service"><span>👕</span>T-Shirt Printing</div>
-    <div class="service"><span>🖨️</span>Printing & Copying</div>
-    <div class="service"><span>🏷️</span>Logos & Branding</div>
-    <div class="service"><span>🌸</span>Stickers & Sticky Notes</div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="section-title"><h2>About Studio Impression</h2></div>
-  <div class="about-box">
-    <p>Welcome to STUDIO IMPRESSION, a creative space for planners, stationery and personalized printing. We turn your ideas into special creations, designed with care and attention to detail.</p>
-    <div class="decor">✿ ✧ Made especially for you ✧ ✿</div>
-  </div>
-</section>
-
-<section id="order">
-  <div class="section-title">
-    <h2>Complete Your Order</h2>
-    <p>Fill in your details after adding your products to the cart</p>
-  </div>
-  <div class="order-box">
-    <div id="orderSummary">Your cart is empty.</div>
-    <form id="orderForm">
-      <div class="two-cols">
-        <div class="field">
-          <label>First name *</label>
-          <input id="firstName" required>
-        </div>
-        <div class="field">
-          <label>Last name *</label>
-          <input id="lastName" required>
-        </div>
-        <div class="field">
-          <label>Phone number *</label>
-          <input id="phone" type="tel" required>
-        </div>
-        <div class="field">
-          <label>Wilaya *</label>
-          <input id="wilaya" required>
-        </div>
-      </div>
-      <div class="field">
-        <label>Full address *</label>
-        <input id="address" required>
-      </div>
-      <div class="field">
-        <label>Delivery method</label>
-        <select id="delivery">
-          <option>Home delivery</option>
-          <option>Office / pickup point</option>
-          <option>I'll discuss delivery later</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Notes or special requests</label>
-        <textarea id="notes" placeholder="Write your preferences here..."></textarea>
-      </div>
-      <div class="field">
-        <label>Reference image (optional)</label>
-        <input id="referenceImage" type="file" accept="image/jpeg,image/png,image/webp">
-      </div>
-      <button class="primary" type="submit">Confirm My Order</button>
-      <p class="notice">Your order details will be sent securely to our order database. Reference image upload will be available soon.</p>
-    </form>
-    <div id="orderResult" aria-live="polite"></div>
-  </div>
-</section>
+ </div>
+</div></section>
 </main>
+<footer><strong>STUDIO IMPRESSION</strong><p data-i="footerLine">Creative Printing • Planners • Personalized Gifts</p><p data-i="madeLove">Made with love ✿</p></footer>
 
-<footer>
-  <div class="logo">STUDIO IMPRESSION</div>
-  <p>Creative Printing • Planners • Personalized Gifts</p>
-  <p>Made with love ✿</p>
-</footer>
-
-<div class="modal" id="productModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal()">×</button>
-    <img id="mainImage" class="gallery-main" alt="Product preview">
-    <div class="gallery-thumbs" id="galleryThumbs"></div>
-    <h3 class="detail-title" id="detailName"></h3>
-    <p id="detailDescription"></p>
-    <div class="field">
-      <label>Choose pages / quantity</label>
-      <select id="pageChoice" onchange="updateDetailPrice()"></select>
-    </div>
-    <div class="field">
-      <label>Quantity</label>
-      <input type="number" id="itemQuantity" min="1" value="1" onchange="updateDetailPrice()">
-    </div>
-    <div class="price-display" id="detailPrice"></div>
-    <button class="primary" onclick="addSelectedToCart()">Add to cart</button>
-  </div>
-</div>
-
-<div class="cart-panel" id="cartPanel">
-  <div class="cart-head">
-    <h3>Your Cart</h3>
-    <button class="close" onclick="closeCart()">×</button>
-  </div>
-  <div id="cartItems"></div>
-  <div class="cart-total" id="cartTotal"></div>
-  <button class="primary" onclick="goToOrder()">Continue to order</button>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div class="modal-backdrop" id="productModal" onclick="if(event.target===this)closeProduct()"><div class="modal">
+ <button class="close" onclick="closeProduct()">×</button><div class="modal-art" id="modalArt">📒</div><h3 id="modalName"></h3><p id="modalDescription"></p>
+ <div class="field"><label data-i="pageChoice" for="modalPages">Choose pages / units</label><select id="modalPages"></select></div>
+ <div class="field"><label data-i="quantity" for="modalQty">Quantity</label><input id="modalQty" type="number" min="1" max="99" value="1"></div>
+ <button class="primary submit-btn" onclick="addToCart()" data-i="addCart">Add to cart</button>
+</div></div>
+<div class="thank-backdrop" id="thankModal"><div class="thank-card">
+ <div class="thank-icon">💗 ✿</div><h2 data-i="thankTitle">Thank you!</h2><p data-i="thankVisit">Thank you for visiting STUDIO IMPRESSION.</p><p data-i="thankReceived">Your order has been received successfully.</p><p data-i="thankCall">We will contact you later to confirm your order.</p><button class="primary" onclick="closeThank()">OK</button>
+</div></div>
 
 <script>
-/* SUPABASE CONNECTION */
+/* Supabase public project settings */
 const SUPABASE_URL = "https://rppgadjsonemqyoubwmr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_KLZXELoyHHRZWUaHS3Q63w_V1Kpa-fy";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_KLZXELoyHHRZWUaHS3Q63w_V1Kpa-fy";
+const ORDER_BUCKET = "order-references";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-let supabaseClient = null;
-
-if(window.supabase && window.supabase.createClient){
-  supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-}
-
-/* PRODUCTS */
-const categories = [
-  "All","Planners","Monthly Budget","Notebooks & Journals",
-  "Stickers","Sticky Notes","Training Notebooks","Business Cards",
-  "Invitations","Logos & Branding","T-Shirt Printing",
-  "Printing & Copying","Custom Designs"
-];
-
+const translations = {
+en:{home:"Home",collections:"Collections",services:"Services",about:"About",order:"Order",cart:"Cart",heroTitle:"Make Every Idea Special",heroText:"Creative planners, personalized stationery and beautiful printing made with love.",explore:"Explore Our Collection",designed:"✧ Designed with love ✧",collectionTitle:"Our Collections",collectionSub:"Find something beautiful for every moment",servicesTitle:"Our Services",servicesSub:"Everything you need, all in one place",s1:"Custom Planners",s2:"Notebooks & Journals",s3:"Custom Designs",s4:"Business Cards & Invitations",s5:"T-Shirt Printing",s6:"Printing & Copying",s7:"Logos & Branding",s8:"Stickers & Sticky Notes",aboutTitle:"About Studio Impression",aboutText:"Welcome to STUDIO IMPRESSION, a creative space for planners, stationery and personalized printing. We turn your ideas into special creations, designed with care and attention to detail.",aboutSign:"✿ ✧ Made especially for you ✧ ✿",orderTitle:"Complete Your Order",orderSub:"Fill in your details after adding your products to the cart",yourCart:"Your Cart",yourDetails:"Your details",empty:"Your cart is empty.",total:"Total of priced items",firstName:"First name *",lastName:"Last name *",phone:"Phone number *",wilaya:"Wilaya *",chooseWilaya:"Choose your wilaya",address:"Full address (optional)",delivery:"Delivery method *",chooseDelivery:"Choose delivery method",homeDelivery:"Home delivery",pickup:"Office / pickup point",notes:"Notes or special requests",reference:"Reference images (optional)",imageHint:"Optional: up to 10 images, JPEG / PNG / WEBP, 10 MB each.",submit:"Confirm My Order",secure:"Your order will only be confirmed after it has been saved successfully.",footerLine:"Creative Printing • Planners • Personalized Gifts",madeLove:"Made with love ✿",pageChoice:"Choose pages / units",quantity:"Quantity",addCart:"Add to cart",priceRequest:"Price on request",view:"View",remove:"Remove",totalItems:"Items",thankTitle:"Thank you!",thankVisit:"Thank you for visiting STUDIO IMPRESSION.",thankReceived:"Your order has been received successfully.",thankCall:"We will contact you later to confirm your order.",errorCart:"Please add at least one product to your cart.",errorRequired:"Please complete all required fields.",errorConfig:"Order service is not configured. Please contact the studio.",errorUpload:"We could not upload your reference images. Your order was not submitted.",errorSave:"We could not save your order. Please try again.",errorLimit:"You can upload up to 10 images, maximum 10 MB each, in JPEG, PNG or WEBP format.",success:"Order saved successfully.",added:"Added to cart.",chooseCategory:"All",noProducts:"No products in this category yet.",sending:"Submitting your order…",saved:"Your order has been saved."},
+fr:{home:"Accueil",collections:"Collections",services:"Services",about:"À propos",order:"Commande",cart:"Panier",heroTitle:"Rendez chaque idée spéciale",heroText:"Agendas créatifs, papeterie personnalisée et belles impressions réalisées avec amour.",explore:"Découvrir la collection",designed:"✧ Créé avec amour ✧",collectionTitle:"Nos collections",collectionSub:"Trouvez quelque chose de beau pour chaque moment",servicesTitle:"Nos services",servicesSub:"Tout ce dont vous avez besoin au même endroit",s1:"Agendas personnalisés",s2:"Carnets & journaux",s3:"Créations personnalisées",s4:"Cartes de visite & invitations",s5:"Impression sur t-shirts",s6:"Impression & photocopie",s7:"Logos & identité visuelle",s8:"Autocollants & notes adhésives",aboutTitle:"À propos de Studio Impression",aboutText:"Bienvenue chez STUDIO IMPRESSION, un espace créatif dédié aux agendas, à la papeterie et à l'impression personnalisée. Nous transformons vos idées en créations uniques, avec soin et attention aux détails.",aboutSign:"✿ ✧ Créé spécialement pour vous ✧ ✿",orderTitle:"Finaliser votre commande",orderSub:"Remplissez vos coordonnées après avoir ajouté vos produits au panier",yourCart:"Votre panier",yourDetails:"Vos coordonnées",empty:"Votre panier est vide.",total:"Total des articles tarifés",firstName:"Prénom *",lastName:"Nom *",phone:"Numéro de téléphone *",wilaya:"Wilaya *",chooseWilaya:"Choisissez votre wilaya",address:"Adresse complète (facultatif)",delivery:"Mode de livraison *",chooseDelivery:"Choisir le mode de livraison",homeDelivery:"Livraison à domicile",pickup:"Bureau / point relais",notes:"Notes ou demandes particulières",reference:"Images de référence (facultatif)",imageHint:"Facultatif : 10 images maximum, JPEG / PNG / WEBP, 10 Mo chacune.",submit:"Confirmer ma commande",secure:"Votre commande sera confirmée uniquement après son enregistrement réussi.",footerLine:"Impression créative • Agendas • Cadeaux personnalisés",madeLove:"Fait avec amour ✿",pageChoice:"Choisir les pages / unités",quantity:"Quantité",addCart:"Ajouter au panier",priceRequest:"Prix sur demande",view:"Voir",remove:"Supprimer",totalItems:"Articles",thankTitle:"Merci !",thankVisit:"Merci d'avoir visité STUDIO IMPRESSION.",thankReceived:"Votre commande a bien été reçue.",thankCall:"Nous vous contacterons ultérieurement pour confirmer votre commande.",errorCart:"Veuillez ajouter au moins un produit à votre panier.",errorRequired:"Veuillez remplir tous les champs obligatoires.",errorConfig:"Le service de commande n'est pas configuré. Contactez le studio.",errorUpload:"Impossible de télécharger les images. La commande n'a pas été envoyée.",errorSave:"Impossible d'enregistrer la commande. Veuillez réessayer.",errorLimit:"Maximum 10 images, 10 Mo chacune, formats JPEG, PNG ou WEBP.",success:"Commande enregistrée avec succès.",added:"Ajouté au panier.",chooseCategory:"Tout",noProducts:"Aucun produit dans cette catégorie.",sending:"Envoi de la commande…",saved:"Votre commande a été enregistrée."},
+ar:{home:"الرئيسية",collections:"المجموعات",services:"الخدمات",about:"من نحن",order:"الطلب",cart:"السلة",heroTitle:"اجعلي كل فكرة مميزة",heroText:"مخططات إبداعية وقرطاسية مخصصة وطباعة جميلة بكل حب.",explore:"اكتشفي مجموعتنا",designed:"✧ صُمّم بكل حب ✧",collectionTitle:"مجموعاتنا",collectionSub:"اختاري شيئاً جميلاً لكل مناسبة",servicesTitle:"خدماتنا",servicesSub:"كل ما تحتاجينه في مكان واحد",s1:"مخططات مخصصة",s2:"دفاتر ومجلات",s3:"تصاميم خاصة",s4:"بطاقات أعمال ودعوات",s5:"الطباعة على القمصان",s6:"الطباعة والنسخ",s7:"الشعارات والهوية",s8:"ملصقات وأوراق لاصقة",aboutTitle:"عن Studio Impression",aboutText:"مرحباً بك في STUDIO IMPRESSION، فضاء إبداعي للمخططات والقرطاسية والطباعة المخصصة. نحول أفكارك إلى إبداعات مميزة نصممها بعناية واهتمام بالتفاصيل.",aboutSign:"✿ ✧ صُنع خصيصاً من أجلك ✧ ✿",orderTitle:"إتمام طلبك",orderSub:"املئي معلوماتك بعد إضافة المنتجات إلى السلة",yourCart:"سلتك",yourDetails:"معلوماتك",empty:"سلتك فارغة.",total:"مجموع المنتجات المسعّرة",firstName:"الاسم *",lastName:"اللقب *",phone:"رقم الهاتف *",wilaya:"الولاية *",chooseWilaya:"اختاري الولاية",address:"العنوان الكامل (اختياري)",delivery:"طريقة التوصيل *",chooseDelivery:"اختاري طريقة التوصيل",homeDelivery:"التوصيل إلى المنزل",pickup:"المكتب / نقطة الاستلام",notes:"ملاحظات أو طلبات خاصة",reference:"صور مرجعية (اختياري)",imageHint:"اختياري: حتى 10 صور، بصيغ JPEG أو PNG أو WEBP، بحجم 10 ميغابايت للصورة.",submit:"تأكيد الطلب",secure:"لن يتم تأكيد طلبك إلا بعد حفظه بنجاح.",footerLine:"طباعة إبداعية • مخططات • هدايا مخصصة",madeLove:"صُنع بكل حب ✿",pageChoice:"اختاري عدد الصفحات / الوحدات",quantity:"الكمية",addCart:"أضيفي إلى السلة",priceRequest:"السعر عند الطلب",view:"عرض",remove:"حذف",totalItems:"المنتجات",thankTitle:"شكراً لكِ!",thankVisit:"شكراً لزيارتكِ STUDIO IMPRESSION.",thankReceived:"تم استلام طلبكِ بنجاح.",thankCall:"سنتصل بكِ لاحقاً لتأكيد طلبكِ.",errorCart:"أضيفي منتجاً واحداً على الأقل إلى السلة.",errorRequired:"يرجى ملء جميع المعلومات الإلزامية.",errorConfig:"خدمة الطلب غير مهيأة. يرجى التواصل مع الاستوديو.",errorUpload:"تعذر رفع الصور المرجعية. لم يتم إرسال الطلب.",errorSave:"تعذر حفظ الطلب. حاولي مرة أخرى.",errorLimit:"الحد الأقصى 10 صور، 10 ميغابايت للصورة، بصيغ JPEG أو PNG أو WEBP.",success:"تم حفظ الطلب بنجاح.",added:"تمت الإضافة إلى السلة.",chooseCategory:"الكل",noProducts:"لا توجد منتجات في هذا التصنيف حالياً.",sending:"جارٍ إرسال الطلب…",saved:"تم حفظ طلبك."},
+tz:{home:"ⴰⵙⵏⵓⴱⴳ",collections:"ⵜⵉⵎⵙⵉⵙⵉⵏ",services:"ⵜⵉⵎⵙⴰⵢ",about:"ⵖⴼ ⵏⵏⵖ",order:"ⵜⴰⵍⴰⵢⵜ",cart:"ⵜⴰⵙⵏⵉⴷⵜ",heroTitle:"ⵙⵙⵓⵎⵔ ⴽⵓ ⵜⵉⴽⵜⵉ ⵜⴰⵎⵣⵉⵣⵜ",heroText:"ⵉⵎⵙⵙⵓⵔⴰ, ⵜⵉⵡⵓⵔⵉⵡⵉⵏ ⵏ ⵜⵙⵏⴰⵏⵜ ⴷ ⵜⵙⵙⵉⵖⵉⵏ ⵙ ⵜⴰⵢⵔⵉ.",explore:"ⵙⵙⴽⵏ ⵜⵉⵎⵙⵉⵙⵉⵏ",designed:"✧ ⵉⵜⵜⵓⵙⵏⵓⵍⴼⴰ ⵙ ⵜⴰⵢⵔⵉ ✧",collectionTitle:"ⵜⵉⵎⵙⵉⵙⵉⵏ ⵏⵏⵖ",collectionSub:"ⴰⴼ ⵜⴰⵖⴰⵡⵙⴰ ⵜⴰⵎⵣⵉⵣⵜ ⵉ ⴽⵓ ⵜⵉⵎⵙⴰⵍ",servicesTitle:"ⵜⵉⵎⵙⴰⵢ ⵏⵏⵖ",servicesSub:"ⴽⵓ ⴰⵢⵏ ⵜⵃⵡⴰⵊⴷ ⴷⴰ",s1:"ⵉⵎⵙⵙⵓⵔⴰ ⵙ ⵓⵙⵎⵉⵍ",s2:"ⵉⴷⵍⵉⵙⵏ ⴷ ⵉⵎⴰⴳⵔⴰⵡⵏ",s3:"ⵉⵙⵏⵓⵍⴼⴰ ⵉⵎⴰⵏⴰⵡⵏ",s4:"ⵜⵉⴽⴰⵔⴹⵉⵡⵉⵏ ⴷ ⵜⵉⵏⵓⴱⴳⵉⵏ",s5:"ⵜⵉⵙⵙⵉⵖⵜ ⵖⴼ ⵜⵉⵙⵍⵉⵜⵉⵏ",s6:"ⵜⵉⵙⵙⵉⵖⵜ ⴷ ⵓⵏⵖⴰⵍ",s7:"ⵉⵙⵎⴰⵡⵏ ⴷ ⵜⵎⵙⴰⵢⵜ",s8:"ⵉⵙⵙⵓⵔⴰⵏ ⴷ ⵜⵉⵡⵓⵔⵉⵡⵉⵏ",aboutTitle:"ⵖⴼ Studio Impression",aboutText:"ⴰⵏⵙⵓⴼ ⵖⵔ STUDIO IMPRESSION. ⴰⴷⴷⴰⵢ ⴰⵎⵙⵏⵓⵍⴼⵓ ⵉ ⵉⵎⵙⵙⵓⵔⴰ, ⵜⴰⵙⵏⴰⵏⵜ ⴷ ⵜⵙⵙⵉⵖⵉⵏ. ⵏⵙⵙⵏⵓⵍⴼⴰ ⵜⵉⴽⵜⵉⵡⵉⵏ ⵏⵏⵓⵏ ⵙ ⵜⵓⵙⵙⵏⴰ ⴷ ⵓⵙⵏⵓⵍⴼⵓ.",aboutSign:"✿ ✧ ⵉⵜⵜⵓⵙⵏⵓⵍⴼⴰ ⵉ ⴽⵎ ✧ ✿",orderTitle:"ⵙⵎⴷ ⵜⴰⵍⴰⵢⵜ ⵏⵏⵓⵏ",orderSub:"ⵙⵙⵏ ⵉⵙⴼⴽⴰ ⵏⵏⵓⵏ ⴷⴼⴼⵉⵔ ⵏ ⵓⵔⵏⵓ ⵏ ⵉⴼⴰⵢⵍⵓⵜⵏ",yourCart:"ⵜⴰⵙⵏⵉⴷⵜ ⵏⵏⵓⵏ",yourDetails:"ⵉⵙⴼⴽⴰ ⵏⵏⵓⵏ",empty:"ⵜⴰⵙⵏⵉⴷⵜ ⵜⵍⵍⴰ ⴷ ⵜⴰⵎⵓⵔⵜ.",total:"ⴰⵎⵓⵔ ⵏ ⵉⴼⴰⵢⵍⵓⵜⵏ ⵙ ⵓⵙⵙⵉⵔ",firstName:"ⵉⵙⵎ *",lastName:"ⵜⵓⵙⵎⵉⵜ *",phone:"ⵓⵟⵟⵓⵏ ⵏ ⵜⵉⵍⵉⴼⵓⵏ *",wilaya:"ⵜⴰⵡⵉⵍⴰⵢⵜ *",chooseWilaya:"ⴼⵔⵏ ⵜⴰⵡⵉⵍⴰⵢⵜ",address:"ⴰⵏⵙⴰ ⵓⵎⴷⵉ (ⵓⵔ ⵉⵃⵜⴰⵊ)",delivery:"ⴰⵎⴽ ⵏ ⵓⵙⵉⵡⴹ *",chooseDelivery:"ⴼⵔⵏ ⴰⵎⴽ ⵏ ⵓⵙⵉⵡⴹ",homeDelivery:"ⴰⵙⵉⵡⴹ ⵖⵔ ⵓⵅⵅⴰⵎ",pickup:"ⴰⵙⵓⴳⵔ / ⴰⵏⵙⴰ ⵏ ⵓⴳⴳⴰⵎ",notes:"ⵜⵉⵡⵉⵏ ⵏⵏⵉⴹⵏ",reference:"ⵜⵓⵙⵙⵓⵔⵉⵏ ⵏ ⵜⵎⵙⴽⵔⵉⵏ (ⵓⵔ ⵉⵃⵜⴰⵊ)",imageHint:"ⵓⵔ ⵉⵃⵜⴰⵊ: ⴰⵔ 10 ⵜⵓⵙⵙⵓⵔⵉⵏ, JPEG / PNG / WEBP, 10 MB ⴽⵓ ⵜⵓⵙⵙⵓⵔⵜ.",submit:"ⵙⵙⵏⵜⵎ ⵜⴰⵍⴰⵢⵜ",secure:"ⵓⵔ ⵜⵜⵓⵙⵙⵏⵜⵎ ⵜⴰⵍⴰⵢⵜ ⴰⵔ ⵜⵙⵙⵏⵖ ⵙ ⵓⵎⴷⴰⵏ.",footerLine:"ⵜⵉⵙⵙⵉⵖⵜ • ⵉⵎⵙⵙⵓⵔⴰ • ⵜⵉⴽⵛⵛⴰⵡⵉⵏ",madeLove:"ⵉⵜⵜⵓⵙⵏⵓⵍⴼⴰ ⵙ ⵜⴰⵢⵔⵉ ✿",pageChoice:"ⴼⵔⵏ ⵉⵙⵏⴰⵏ / ⵉⵎⴹⴰⵏ",quantity:"ⴰⵎⴹⴰⵏ",addCart:"ⵔⵏⵓ ⵖⵔ ⵜⴰⵙⵏⵉⴷⵜ",priceRequest:"ⴰⵙⵙⵉⵔ ⵙ ⵓⵙⵇⵙⵉ",view:"ⵙⵙⴽⵏ",remove:"ⴽⴽⵙ",totalItems:"ⵉⴼⴰⵢⵍⵓⵜⵏ",thankTitle:"ⵜⴰⵏⵎⵎⵉⵔⵜ!",thankVisit:"ⵜⴰⵏⵎⵎⵉⵔⵜ ⵎⴰ ⵜⵣⵔⵉⴷ STUDIO IMPRESSION.",thankReceived:"ⵜⴰⵍⴰⵢⵜ ⵏⵏⵓⵏ ⵜⵓⵙⵙⵏⵖ ⵙ ⵓⵎⴷⴰⵏ.",thankCall:"ⴰⴷ ⵏⵙⵙⵉⵡⵍ ⵢⵉⵡⵏ ⵉ ⵓⵙⵙⵏⵜⵎ ⵏ ⵜⴰⵍⴰⵢⵜ.",errorCart:"ⵔⵏⵓ ⵢⴰⵏ ⵓⴼⴰⵢⵍⵓ ⵖⵔ ⵜⴰⵙⵏⵉⴷⵜ.",errorRequired:"ⵙⵙⵏ ⴽⵓ ⵉⵙⴼⴽⴰ ⵉⵃⵜⴰⵊⵏ.",errorConfig:"ⴰⵎⵙⴰⵢ ⵏ ⵜⴰⵍⴰⵢⵜ ⵓⵔ ⵉⵜⵜⵓⵙⵏⵓⵍⴼⴰ ⴰⵔ ⵜⵙⵙⵉⵡⵍⵎ ⵙ ⵓⵙⵜⵓⴷⵢⵓ.",errorUpload:"ⵓⵔ ⵏⵣⵎⵉⵔ ⴰⴷ ⵏⵙⵙⴰⵡⴹ ⵜⵓⵙⵙⵓⵔⵉⵏ. ⵜⴰⵍⴰⵢⵜ ⵓⵔ ⵜⵜⵓⵙⵙⵏⵜⵎ.",errorSave:"ⵓⵔ ⵏⵣⵎⵉⵔ ⴰⴷ ⵏⵃⴼⴹ ⵜⴰⵍⴰⵢⵜ. ⵄⴰⵡⴷ ⵜⵉⵔⵎⵉⵜ.",errorLimit:"ⴰⵔ 10 ⵜⵓⵙⵙⵓⵔⵉⵏ, 10 MB, JPEG / PNG / WEBP.",success:"ⵜⴰⵍⴰⵢⵜ ⵜⵓⵃⴼⴹ ⵙ ⵓⵎⴷⴰⵏ.",added:"ⵉⵜⵜⵓⵔⵏⴰ ⵖⵔ ⵜⴰⵙⵏⵉⴷⵜ.",chooseCategory:"ⴽⵓ",noProducts:"ⵓⵔ ⵍⵍⵉⵏ ⵉⴼⴰⵢⵍⵓⵜⵏ ⴷⴰ.",sending:"ⴰⵙⵉⵣⴷ ⵏ ⵜⴰⵍⴰⵢⵜ…",saved:"ⵜⴰⵍⴰⵢⵜ ⵜⵓⵃⴼⴹ."}
+};
+const wilayas = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Algiers","Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine","Médéa","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt","Djanet","El M'Ghair","El Meniaa"];
 const products = [
-  {
-    id:1,category:"Planners",name:"Planner 2027",
-    description:"A planner to organize your days, goals and plans.",
-    images:["images/planner-2027-1.jpg","images/planner-2027-2.jpg","images/planner-2027-3.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[50,100,150,200]
-  },
-  {
-    id:2,category:"Planners",name:"Pregnancy Planner",
-    description:"A special planner to follow your pregnancy journey.",
-    images:["images/pregnancy-1.jpg","images/pregnancy-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[50,100,150]
-  },
-  {
-    id:3,category:"Planners",name:"Ramadan Planner",
-    description:"Organize worship, meals, goals and daily activities.",
-    images:["images/ramadan-1.jpg","images/ramadan-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[40,60,80,100]
-  },
-  {
-    id:4,category:"Planners",name:"Monthly Planner",
-    description:"Plan your month and keep track of important dates.",
-    images:["images/monthly-1.jpg","images/monthly-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[30,50,80]
-  },
-  {
-    id:5,category:"Planners",name:"Weekly & Daily Planner",
-    description:"Plan your tasks, appointments and everyday priorities.",
-    images:["images/weekly-daily-1.jpg","images/weekly-daily-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[50,100,150]
-  },
-  {
-    id:6,category:"Planners",name:"Study Planner",
-    description:"Organize lessons, revision, exams and study goals.",
-    images:["images/study-1.jpg","images/study-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[50,100,150]
-  },
-  {
-    id:7,category:"Planners",name:"Goal Planner",
-    description:"Set your goals and follow your progress.",
-    images:["images/goals-1.jpg","images/goals-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[40,80,120]
-  },
-  {
-    id:8,category:"Monthly Budget",name:"Monthly Budget Planner",
-    description:"Organize your salary, savings, home expenses and budget.",
-    images:["images/budget-1.jpg","images/budget-2.jpg","images/budget-3.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[30,50,80,100]
-  },
-  {
-    id:9,category:"Notebooks & Journals",name:"Personalized Notebook",
-    description:"A notebook with your preferred cover and design.",
-    images:["images/notebook-1.jpg","images/notebook-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[50,80,100,150,200]
-  },
-  {
-    id:10,category:"Stickers",name:"Sticker Collection",
-    description:"Floral, study, cute, motivational and custom stickers.",
-    images:["images/stickers-1.jpg","images/stickers-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[1,2,5,10]
-  },
-  {
-    id:11,category:"Sticky Notes",name:"Personalized Sticky Notes",
-    description:"Cute and practical sticky notes for your desk and planner.",
-    images:["images/sticky-1.jpg","images/sticky-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[1,2,5,10]
-  },
-  {
-    id:12,category:"Training Notebooks",name:"Training Notebook",
-    description:"Notebooks for teachers, supervisors and trainees.",
-    images:["images/training-1.jpg","images/training-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[50,100,150,200]
-  },
-  {
-    id:13,category:"Business Cards",name:"Business Cards",
-    description:"Professional business cards with your personal details.",
-    images:["images/business-card-1.jpg","images/business-card-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[50,100,200,500]
-  },
-  {
-    id:14,category:"Invitations",name:"Invitation Cards",
-    description:"Personalized invitations for your special occasions.",
-    images:["images/invitation-1.jpg","images/invitation-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[10,20,50,100]
-  },
-  {
-    id:15,category:"Logos & Branding",name:"Logo & Visual Identity",
-    description:"Custom logos and visual identity designs for your project.",
-    images:["images/logo-1.jpg","images/logo-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[1]
-  },
-  {
-    id:16,category:"T-Shirt Printing",name:"Custom T-Shirt Design",
-    description:"Personalized writing and designs printed on T-shirts.",
-    images:["images/tshirt-1.jpg","images/tshirt-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[1,2,5,10]
-  },
-  {
-    id:17,category:"Printing & Copying",name:"Printing & Copying",
-    description:"Print lessons, subjects, exams, files and documents.",
-    images:["images/printing-1.jpg","images/printing-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[1,10,20,50,100]
-  },
-  {
-    id:18,category:"Custom Designs",name:"Custom Design",
-    description:"Tell us your idea and we will discuss a design made for you.",
-    images:["images/custom-1.jpg","images/custom-2.jpg"],
-    pricePerPage:null,fixedPrice:null,pageOptions:[1]
-  }
+{id:1,name:"Planner 2027",cat:"Planners",icon:"📒",desc:"A planner to organize your days, goals and plans.",images:["images/planner-2027-1.jpg","images/planner-2027-2.jpg","images/planner-2027-3.jpg"],pageOptions:[50,100,150,200]},
+{id:2,name:"Pregnancy Planner",cat:"Planners",icon:"🤰",desc:"A special planner to follow your pregnancy journey.",images:["images/pregnancy-1.jpg","images/pregnancy-2.jpg"],pageOptions:[50,100,150]},
+{id:3,name:"Ramadan Planner",cat:"Planners",icon:"🌙",desc:"Organize worship, meals, goals and daily activities.",images:["images/ramadan-1.jpg","images/ramadan-2.jpg"],pageOptions:[40,60,80,100]},
+{id:4,name:"Monthly Planner",cat:"Planners",icon:"🗓️",desc:"Plan your month and keep track of important dates.",images:["images/monthly-1.jpg","images/monthly-2.jpg"],pageOptions:[30,50,80]},
+{id:5,name:"Weekly & Daily Planner",cat:"Planners",icon:"📝",desc:"Plan your tasks, appointments and everyday priorities.",images:["images/weekly-daily-1.jpg","images/weekly-daily-2.jpg"],pageOptions:[50,100,150]},
+{id:6,name:"Study Planner",cat:"Planners",icon:"🎓",desc:"Organize lessons, revision, exams and study goals.",images:["images/study-1.jpg","images/study-2.jpg"],pageOptions:[50,100,150]},
+{id:7,name:"Goal Planner",cat:"Planners",icon:"🎯",desc:"Set your goals and follow your progress.",images:["images/goals-1.jpg","images/goals-2.jpg"],pageOptions:[40,80,120]},
+{id:8,name:"Monthly Budget Planner",cat:"Monthly Budget",icon:"💰",desc:"Organize your salary, savings, home expenses and budget.",images:["images/budget-1.jpg","images/budget-2.jpg","images/budget-3.jpg"],pageOptions:[30,50,80,100]},
+{id:9,name:"Personalized Notebook",cat:"Notebooks & Journals",icon:"📓",desc:"A notebook with your preferred cover and design.",images:["images/notebook-1.jpg","images/notebook-2.jpg"],pageOptions:[50,80,100,150,200]},
+{id:10,name:"Sticker Collection",cat:"Stickers",icon:"🌸",desc:"Floral, study, cute, motivational and custom stickers.",images:["images/stickers-1.jpg","images/stickers-2.jpg"],pageOptions:[1,2,5,10]},
+{id:11,name:"Personalized Sticky Notes",cat:"Sticky Notes",icon:"📌",desc:"Cute and practical sticky notes for your desk and planner.",images:["images/sticky-1.jpg","images/sticky-2.jpg"],pageOptions:[1,2,5,10]},
+{id:12,name:"Training Notebook",cat:"Training Notebooks",icon:"📚",desc:"Notebooks for teachers, supervisors and trainees.",images:["images/training-1.jpg","images/training-2.jpg"],pageOptions:[50,100,150,200]},
+{id:13,name:"Business Cards",cat:"Business Cards",icon:"💌",desc:"Professional business cards with your personal details.",images:["images/business-card-1.jpg","images/business-card-2.jpg"],pageOptions:[50,100,200,500]},
+{id:14,name:"Invitation Cards",cat:"Invitations",icon:"💐",desc:"Personalized invitations for your special occasions.",images:["images/invitation-1.jpg","images/invitation-2.jpg"],pageOptions:[10,20,50,100]},
+{id:15,name:"Logo & Visual Identity",cat:"Logos & Branding",icon:"🏷️",desc:"Custom logos and visual identity designs for your project.",images:["images/logo-1.jpg","images/logo-2.jpg"],pageOptions:[1]},
+{id:16,name:"Custom T-Shirt Design",cat:"T-Shirt Printing",icon:"👕",desc:"Personalized writing and designs printed on T-shirts.",images:["images/tshirt-1.jpg","images/tshirt-2.jpg"],pageOptions:[1,2,5,10]},
+{id:17,name:"Printing & Copying",cat:"Printing & Copying",icon:"🖨️",desc:"Print lessons, subjects, exams, files and documents.",images:["images/printing-1.jpg","images/printing-2.jpg"],pageOptions:[1,10,20,50,100]},
+{id:18,name:"Custom Design",cat:"Custom Designs",icon:"🎨",desc:"Tell us your idea and we will discuss a design made for you.",images:["images/custom-1.jpg","images/custom-2.jpg"],pageOptions:[1]}
 ];
-
-let selectedProduct=null;
-let selectedImageIndex=0;
-let cart=[];
-
-function money(value){
-  return Number(value).toLocaleString("fr-DZ")+" DA";
+let currentLang="en",cart=[],activeProduct=null,activeCategory="All";
+const $=id=>document.getElementById(id);
+function t(key){return translations[currentLang][key]||translations.en[key]||key}
+function applyLanguage(lang){
+ currentLang=lang;document.documentElement.lang=lang==="tz"?"zgh":lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.body.dir=document.documentElement.dir;
+ document.querySelectorAll("[data-i]").forEach(el=>{const key=el.dataset.i;if(translations[lang][key])el.textContent=translations[lang][key]});
+ $("language").value=lang;renderCategories();renderProducts();renderCart();
 }
-
+function categoryLabel(cat){
+ const map={
+  "Planners":{en:"Planners",fr:"Agendas",ar:"المخططات",tz:"ⵉⵎⵙⵙⵓⵔⴰ"},
+  "Monthly Budget":{en:"Monthly Budget",fr:"Budget mensuel",ar:"الميزانية الشهرية",tz:"ⴰⵙⵙⵓⵔ ⵏ ⵡⴰⵢⵢⵓⵔ"},
+  "Notebooks & Journals":{en:"Notebooks & Journals",fr:"Carnets & journaux",ar:"الدفاتر والمجلات",tz:"ⵉⴷⵍⵉⵙⵏ"},
+  "Stickers":{en:"Stickers",fr:"Autocollants",ar:"ملصقات",tz:"ⵉⵙⵙⵓⵔⴰⵏ"},
+  "Sticky Notes":{en:"Sticky Notes",fr:"Notes adhésives",ar:"أوراق لاصقة",tz:"ⵜⵉⵡⵔⵉⵡⵉⵏ"},
+  "Training Notebooks":{en:"Training Notebooks",fr:"Carnets de formation",ar:"دفاتر التكوين",tz:"ⵉⴷⵍⵉⵙⵏ"},
+  "Business Cards":{en:"Business Cards",fr:"Cartes de visite",ar:"بطاقات الأعمال",tz:"ⵜⵉⴽⴰⵔⴹⵉⵡⵉⵏ"},
+  "Invitations":{en:"Invitations",fr:"Invitations",ar:"بطاقات الدعوة",tz:"ⵜⵉⵏⵓⵔⴰ"},
+  "Logos & Branding":{en:"Logos & Branding",fr:"Logos & identité",ar:"الشعارات والهوية",tz:"ⵉⵍⵓⴳⵓⵜⵏ"},
+  "T-Shirt Printing":{en:"T-Shirt Printing",fr:"Impression sur t-shirts",ar:"الطباعة على القمصان",tz:"ⵜⵉⵙⵙⵉⵖⵜ ⵖⴼ ⵜⵉⵛⵉⵔⵜ"},
+  "Printing & Copying":{en:"Printing & Copying",fr:"Impression & photocopie",ar:"الطباعة والنسخ",tz:"ⵜⵉⵙⵙⵉⵖⵜ"},
+  "Custom Designs":{en:"Custom Designs",fr:"Créations personnalisées",ar:"تصاميم خاصة",tz:"ⵉⵙⵏⵓⵍⴼⴰ"}
+ };
+ return map[cat]?.[currentLang]||cat
+}
 function renderCategories(){
-  const container=document.getElementById("categoryList");
-  container.innerHTML="";
-  categories.forEach((cat,index)=>{
-    const button=document.createElement("button");
-    button.className="category-btn"+(index===0?" active":"");
-    button.textContent=cat;
-    button.onclick=()=>filterCategory(cat,button);
-    container.appendChild(button);
-  });
+ const cats=["All",...new Set(products.map(p=>p.cat))];
+ $("categories").innerHTML=cats.map(c=>`<button class="chip ${activeCategory===c?"active":""}" onclick="setCategory('${c.replace(/'/g,"\\\\'")}')">${c==="All"?t("chooseCategory"):categoryLabel(c)}</button>`).join("")
 }
-
-function renderProducts(list=products){
-  const grid=document.getElementById("productsGrid");
-  grid.innerHTML="";
-  list.forEach(product=>{
-    const card=document.createElement("article");
-    card.className="product-card";
-    const firstImage=product.images?.[0]||"";
-    card.innerHTML=`
-      <div class="product-image">
-        ${firstImage?`<img src="${firstImage}" alt="${product.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:""}
-        <span class="no-image" style="${firstImage?'display:none':''}">✿</span>
-      </div>
-      <div class="product-info">
-        <h3>${product.name}</h3>
-        <p>${product.description}</p>
-        <div class="product-price">${product.fixedPrice!==null?money(product.fixedPrice):"Price on request"}</div>
-        <div class="card-actions">
-          <button class="view-btn" onclick="openProduct(${product.id})">View details</button>
-          <button class="add-btn" onclick="openProduct(${product.id})">Choose</button>
-        </div>
-      </div>`;
-    grid.appendChild(card);
-  });
+function renderProducts(){
+ const list=products.filter(p=>activeCategory==="All"||p.cat===activeCategory);
+ $("products").innerHTML=list.map(p=>{
+  const image=p.images?.[0];
+  return `<article class="product-card">
+   <div class="product-art">${image?`<img src="${image}" alt="${p.name}" onerror="this.remove();this.parentElement.insertAdjacentHTML('beforeend','<span>${p.icon}</span>')">`:`<span>${p.icon}</span>`}</div>
+   <div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p>
+   <div class="product-bottom"><span class="price">${t("priceRequest")}</span><button class="small-btn" onclick="openProduct(${p.id})">${t("view")}</button></div></div></article>`
+ }).join("")||`<p>${t("noProducts")}</p>`
 }
-
-function filterCategory(category,button){
-  document.querySelectorAll(".category-btn").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  renderProducts(category==="All"?products:products.filter(p=>p.category===category));
-}
-
+function setCategory(c){activeCategory=c;renderCategories();renderProducts()}
 function openProduct(id){
-  selectedProduct=products.find(p=>p.id===id);
-  if(!selectedProduct)return;
-  selectedImageIndex=0;
-  document.getElementById("detailName").textContent=selectedProduct.name;
-  document.getElementById("detailDescription").textContent=selectedProduct.description;
-  const options=document.getElementById("pageChoice");
-  options.innerHTML="";
-  (selectedProduct.pageOptions||[1]).forEach(n=>{
-    const option=document.createElement("option");
-    option.value=n;
-    option.textContent=n+" pages / units";
-    options.appendChild(option);
-  });
-  document.getElementById("itemQuantity").value=1;
-  renderGallery();
-  updateDetailPrice();
-  document.getElementById("productModal").classList.add("show");
+ activeProduct=products.find(p=>p.id===id);
+ if(!activeProduct)return;
+ $("modalArt").innerHTML=activeProduct.images?.[0]
+  ? `<img src="${activeProduct.images[0]}" alt="${activeProduct.name}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','${activeProduct.icon}')">`
+  : activeProduct.icon;
+ $("modalName").textContent=activeProduct.name;
+ $("modalDescription").textContent=activeProduct.desc;
+ $("modalQty").value=1;
+ $("modalPages").innerHTML=(activeProduct.pageOptions||[1]).map(n=>`<option value="${n}">${n} pages / units</option>`).join("");
+ $("productModal").classList.add("show")
 }
-
-function renderGallery(){
-  const images=selectedProduct.images||[];
-  const main=document.getElementById("mainImage");
-  const thumbs=document.getElementById("galleryThumbs");
-  thumbs.innerHTML="";
-  if(images.length){
-    main.src=images[selectedImageIndex];
-    main.style.display="block";
-    main.onerror=()=>{main.style.display="none";};
-    images.forEach((src,index)=>{
-      const img=document.createElement("img");
-      img.src=src;
-      img.alt="Product photo "+(index+1);
-      if(index===selectedImageIndex)img.classList.add("selected");
-      img.onclick=()=>{selectedImageIndex=index;renderGallery();};
-      thumbs.appendChild(img);
-    });
-  }else{
-    main.style.display="none";
-  }
+function closeProduct(){$("productModal").classList.remove("show")}
+function addToCart(){
+ if(!activeProduct)return;
+ const qty=Math.max(1,Math.min(99,parseInt($("modalQty").value)||1));
+ const amount=Number($("modalPages").value||1);
+ const found=cart.find(x=>x.id===activeProduct.id&&x.amount===amount);
+ if(found)found.qty=Math.min(99,found.qty+qty);
+ else cart.push({...activeProduct,amount,qty});
+ closeProduct();renderCart();showStatus(t("added"),"info")
 }
-
-function getSelectedPrice(){
-  const amount=Number(document.getElementById("pageChoice").value||1);
-  const quantity=Math.max(1,Number(document.getElementById("itemQuantity").value||1));
-  let unitPrice=null;
-  if(selectedProduct.pricePerPage!==null){
-    unitPrice=selectedProduct.pricePerPage*amount;
-  }else if(selectedProduct.fixedPrice!==null){
-    unitPrice=selectedProduct.fixedPrice;
-  }
-  return {amount,quantity,unitPrice,total:unitPrice===null?null:unitPrice*quantity};
+function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);renderCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);renderCart()}
+function renderCart(){
+ $("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);
+ if(!cart.length){$("cartItems").className="cart-empty";$("cartItems").textContent=t("empty");$("cartTotal").textContent="0 DA";return}
+ $("cartItems").className="";$("cartItems").innerHTML=cart.map(x=>`<div class="cart-line"><div><strong>${x.icon} ${x.name}</strong><small>${x.amount} pages / units · ${t("priceRequest")}</small></div><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${x.id},1)">+</button><button class="remove" onclick="removeItem(${x.id})">×</button></div></div>`).join("");
+ $("cartTotal").textContent="Price on request";
 }
-
-function updateDetailPrice(){
-  if(!selectedProduct)return;
-  const price=getSelectedPrice();
-  document.getElementById("detailPrice").textContent=
-    price.total===null?"Price will be confirmed after discussing your request.":
-    "Total: "+money(price.total);
+function goToOrder(){document.getElementById("order").scrollIntoView({behavior:"smooth"});$("navlinks").classList.remove("open")}
+function showStatus(msg,type){const s=$("formStatus");s.textContent=msg;s.className="status "+type}
+function clearStatus(){$("formStatus").textContent="";$("formStatus").className="status"}
+function closeThank(){$("thankModal").classList.remove("show")}
+function validateFiles(files){
+ if(files.length>10)return false;
+ return files.every(f=>["image/jpeg","image/png","image/webp"].includes(f.type)&&f.size<=10*1024*1024);
 }
-
-function addSelectedToCart(){
-  if(!selectedProduct)return;
-  const price=getSelectedPrice();
-  cart.push({
-    id:Date.now()+Math.random(),
-    productId:selectedProduct.id,
-    name:selectedProduct.name,
-    amount:price.amount,
-    quantity:price.quantity,
-    total:price.total
-  });
-  updateCart();
-  closeModal();
-  alert("Added to your cart!");
+async function uploadReferenceImages(files){
+ const paths=[];
+ for(const file of files){
+  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+  const path=`orders/${crypto.randomUUID()}.${ext}`;
+  const {error}=await supabaseClient.storage.from(ORDER_BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+  if(error){if(paths.length)await supabaseClient.storage.from(ORDER_BUCKET).remove(paths);throw error}
+  paths.push(path);
+ }
+ return paths;
 }
-
-function updateCart(){
-  document.getElementById("cartCount").textContent=cart.length;
-  const items=document.getElementById("cartItems");
-  items.innerHTML="";
-  cart.forEach(item=>{
-    const div=document.createElement("div");
-    div.className="cart-item";
-    div.innerHTML=`
-      <strong>${item.name}</strong><br>
-      ${item.amount} pages / units × ${item.quantity}
-      <br>${item.total===null?"Price on request":money(item.total)}
-      <button onclick="removeCartItem('${item.id}')">Remove</button>`;
-    items.appendChild(div);
-  });
-  const knownTotal=cart.reduce((sum,item)=>sum+(item.total||0),0);
-  const hasUnknown=cart.some(item=>item.total===null);
-  document.getElementById("cartTotal").textContent=
-    "Total: "+money(knownTotal)+(hasUnknown?" + items priced on request":"");
-  document.getElementById("orderSummary").innerHTML=cart.length?
-    "<strong>Items in your order: "+cart.length+"</strong><br>"+
-    cart.map(i=>`${i.name} — ${i.amount} × ${i.quantity} — ${i.total===null?"Price on request":money(i.total)}`).join("<br>"):
-    "Your cart is empty.";
-}
-
-function removeCartItem(id){
-  cart=cart.filter(item=>String(item.id)!==String(id));
-  updateCart();
-}
-function openCart(){document.getElementById("cartPanel").classList.add("show");}
-function closeCart(){document.getElementById("cartPanel").classList.remove("show");}
-function closeModal(){document.getElementById("productModal").classList.remove("show");}
-function goToOrder(){
-  closeCart();
-  document.getElementById("order").scrollIntoView({behavior:"smooth"});
-}
-
-/* SEND ORDER TO SUPABASE */
-document.getElementById("orderForm").addEventListener("submit",async function(event){
-  event.preventDefault();
-
-  if(cart.length===0){
-    alert("Please add at least one product to your cart first.");
-    return;
-  }
-
-  if(!supabaseClient){
-    alert("Connection error: Supabase could not load. Please refresh the page and try again.");
-    return;
-  }
-
-  const submitButton=this.querySelector('button[type="submit"]');
-  const result=document.getElementById("orderResult");
-  const file=document.getElementById("referenceImage").files[0];
-
-  if(file && file.size>10*1024*1024){
-    alert("The reference image must be smaller than 10 MB.");
-    return;
-  }
-
-  submitButton.disabled=true;
-  submitButton.textContent="Sending...";
-  result.textContent="Sending your order...";
-
-  const total=cart.reduce((sum,item)=>sum+(item.total||0),0);
-
-  const orderData={
-    customer_name:
-      document.getElementById("firstName").value.trim()+" "+
-      document.getElementById("lastName").value.trim(),
-
-    phone:document.getElementById("phone").value.trim(),
-    wilaya:document.getElementById("wilaya").value.trim(),
-    address:document.getElementById("address").value.trim(),
-    delivery_method:document.getElementById("delivery").value,
-    notes:document.getElementById("notes").value.trim(),
-    reference_image_name:file?file.name:null,
-
-    items:cart.map(item=>({
-      product_id:item.productId,
-      name:item.name,
-      amount:item.amount,
-      quantity:item.quantity,
-      total:item.total
-    })),
-
-    total:total,
-    status:"new"
+$("orderForm").addEventListener("submit",async event=>{
+ event.preventDefault();clearStatus();
+ if(!cart.length){showStatus(t("errorCart"),"error");return}
+ const form=event.currentTarget;
+ if(!form.reportValidity()){showStatus(t("errorRequired"),"error");return}
+ const files=Array.from($("referenceImages").files||[]);
+ if(!validateFiles(files)){showStatus(t("errorLimit"),"error");return}
+ if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY||!ORDER_BUCKET){showStatus(t("errorConfig"),"error");return}
+ const btn=$("submitBtn");btn.classList.add("loading");btn.disabled=true;btn.textContent=t("sending");
+ let uploadedPaths=[];
+ try{
+  if(files.length)uploadedPaths=await uploadReferenceImages(files);
+  const data={
+   customer_name:`${$("firstName").value.trim()} ${$("lastName").value.trim()}`,
+   phone:$("phone").value.trim(),
+   wilaya:$("wilaya").value,
+   address:$("address").value.trim()||null,
+   delivery_method:$("delivery").value,
+   notes:$("notes").value.trim()||null,
+   items:cart.map(x=>({id:x.id,name:x.name,category:x.cat,pages_or_units:x.amount,quantity:x.qty,price:null})),
+   total:0,
+   reference_image_paths:uploadedPaths,
+   status:"new"
   };
-
-  try{
-    const {error}=await supabaseClient
-      .from("orders")
-      .insert([orderData]);
-
-    if(error)throw error;
-
-    result.innerHTML=`
-      <div class="success-message">
-        <h3>❤️ Your order has been received!</h3>
-        <p>Thank you for choosing STUDIO IMPRESSION.</p>
-        <p>We will contact you soon to confirm your order and discuss the details.</p>
-        <p class="arabic" dir="rtl">
-          سيتم الاتصال بكم قريباً لتأكيد طلبكم.
-          شكراً لثقتكم بنا ❤️
-        </p>
-      </div>`;
-
-    cart=[];
-    updateCart();
-    document.getElementById("orderForm").reset();
-
-  }catch(error){
-    console.error("Supabase order error:",error);
-    result.textContent=
-      "We could not send your order. Please try again. Error: "+
-      (error.message||"Unknown error");
-  }finally{
-    submitButton.disabled=false;
-    submitButton.textContent="Confirm My Order";
-  }
+  const {error}=await supabaseClient.from("orders").insert([data]);
+  if(error)throw error;
+  cart=[];renderCart();form.reset();clearStatus();$("thankModal").classList.add("show");
+ }catch(error){
+  console.error("Order submission error:",error);
+  if(uploadedPaths.length)await supabaseClient.storage.from(ORDER_BUCKET).remove(uploadedPaths);
+  const message=error?.message||"";
+  showStatus(message.toLowerCase().includes("storage")||message.toLowerCase().includes("bucket")?t("errorUpload"):t("errorSave"),"error");
+ }finally{
+  btn.classList.remove("loading");btn.disabled=false;btn.textContent=t("submit");
+ }
 });
-
-renderCategories();
-renderProducts();
-updateCart();
+function populateWilayas(){const select=$("wilaya");wilayas.forEach(w=>{const option=document.createElement("option");option.value=w;option.textContent=w;select.appendChild(option)})}
+$("language").addEventListener("change",e=>applyLanguage(e.target.value));
+populateWilayas();applyLanguage("en");
 </script>
 </body>
 </html>
