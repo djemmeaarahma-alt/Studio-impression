@@ -190,6 +190,7 @@ footer{
   border:0;background:var(--pink-dark);color:white;
   border-radius:25px;padding:11px 20px;width:100%;margin-top:10px
 }
+.primary:disabled{opacity:.6;cursor:wait}
 
 /* Cart and order */
 .cart-panel{
@@ -214,6 +215,7 @@ footer{
 }
 .two-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .notice{font-size:11px;color:#927780;margin-top:12px}
+#orderResult{overflow-wrap:anywhere}
 
 @media(max-width:650px){
   header{justify-content:center}
@@ -332,12 +334,12 @@ footer{
       </div>
       <div class="field">
         <label>Reference image (optional)</label>
-        <input id="referenceImage" type="file" accept="image/*">
+        <input id="referenceImage" type="file" accept="image/jpeg,image/png,image/webp">
       </div>
-      <button class="primary" type="submit">Prepare My Order</button>
-      <p class="notice">Your order summary will be prepared for you to copy and send. This page does not send orders automatically.</p>
+      <button class="primary" type="submit">Send My Order</button>
+      <p class="notice">Your order details will be sent securely to our order database. Reference image upload will be available soon.</p>
     </form>
-    <div id="orderResult"></div>
+    <div id="orderResult" aria-live="polite"></div>
   </div>
 </section>
 </main>
@@ -378,8 +380,20 @@ footer{
   <button class="primary" onclick="goToOrder()">Continue to order</button>
 </div>
 
+<!-- Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-/* EDIT YOUR PHOTOS AND PRICES HERE */
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://rppgadjsonemqyoubwmr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KLZXELoyHHRZWUaHS3Q63w_V1Kpa-fy";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* PRODUCTS */
 
 const categories = [
   "All","Planners","Monthly Budget","Notebooks & Journals",
@@ -616,9 +630,12 @@ function addSelectedToCart(){
   if(!selectedProduct)return;
   const price=getSelectedPrice();
   cart.push({
-    id:Date.now(),productId:selectedProduct.id,
-    name:selectedProduct.name,amount:price.amount,
-    quantity:price.quantity,total:price.total
+    id:Date.now()+Math.random(),
+    productId:selectedProduct.id,
+    name:selectedProduct.name,
+    amount:price.amount,
+    quantity:price.quantity,
+    total:price.total
   });
   updateCart();
   closeModal();
@@ -636,7 +653,7 @@ function updateCart(){
       <strong>${item.name}</strong><br>
       ${item.amount} pages / units × ${item.quantity}
       <br>${item.total===null?"Price on request":money(item.total)}
-      <button onclick="removeCartItem(${item.id})">Remove</button>`;
+      <button onclick="removeCartItem('${item.id}')">Remove</button>`;
     items.appendChild(div);
   });
   const knownTotal=cart.reduce((sum,item)=>sum+(item.total||0),0);
@@ -650,7 +667,7 @@ function updateCart(){
 }
 
 function removeCartItem(id){
-  cart=cart.filter(item=>item.id!==id);
+  cart=cart.filter(item=>String(item.id)!==String(id));
   updateCart();
 }
 function openCart(){document.getElementById("cartPanel").classList.add("show");}
@@ -661,45 +678,85 @@ function goToOrder(){
   document.getElementById("order").scrollIntoView({behavior:"smooth"});
 }
 
+/* SEND ORDER TO SUPABASE */
 document.getElementById("orderForm").addEventListener("submit",async function(event){
   event.preventDefault();
+
   if(cart.length===0){
     alert("Please add at least one product to your cart first.");
     return;
   }
 
+  const submitButton=this.querySelector('button[type="submit"]');
+  const result=document.getElementById("orderResult");
   const file=document.getElementById("referenceImage").files[0];
+
+  if(file && file.size>10*1024*1024){
+    alert("The reference image must be smaller than 10 MB.");
+    return;
+  }
+
+  submitButton.disabled=true;
+  submitButton.textContent="Sending...";
+  result.textContent="";
+
   const total=cart.reduce((sum,item)=>sum+(item.total||0),0);
-  const hasUnknown=cart.some(item=>item.total===null);
 
-  const orderText=
-`STUDIO IMPRESSION - NEW ORDER
+  const orderData={
+    customer_name:
+      document.getElementById("firstName").value.trim()+" "+
+      document.getElementById("lastName").value.trim(),
 
-Name: ${document.getElementById("firstName").value} ${document.getElementById("lastName").value}
-Phone: ${document.getElementById("phone").value}
-Wilaya: ${document.getElementById("wilaya").value}
-Address: ${document.getElementById("address").value}
-Delivery: ${document.getElementById("delivery").value}
+    phone:document.getElementById("phone").value.trim(),
+    wilaya:document.getElementById("wilaya").value.trim(),
+    address:document.getElementById("address").value.trim(),
+    delivery_method:document.getElementById("delivery").value,
+    notes:document.getElementById("notes").value.trim(),
+    reference_image_name:file?file.name:null,
 
-ORDER ITEMS:
-${cart.map((item,index)=>`${index+1}. ${item.name} | ${item.amount} pages/units | Quantity: ${item.quantity} | ${item.total===null?"Price on request":money(item.total)}`).join("\n")}
+    items:cart.map(item=>({
+      product_id:item.productId,
+      name:item.name,
+      amount:item.amount,
+      quantity:item.quantity,
+      total:item.total
+    })),
 
-Total of priced items: ${money(total)}${hasUnknown?" (some items need price confirmation)":""}
-
-Notes: ${document.getElementById("notes").value}
-Reference image selected: ${file?file.name:"No"}`;
+    total:total,
+    status:"new"
+  };
 
   try{
-    await navigator.clipboard.writeText(orderText);
-    document.getElementById("orderResult").innerHTML=
-      `<p style="margin-top:15px;color:#89596b;font-weight:600">Order summary copied! Paste it into your message to Studio Impression.</p>
-      <textarea style="width:100%;min-height:180px;margin-top:10px;padding:10px;border:1px solid #e5c7d0;border-radius:8px"></textarea>`;
-    document.querySelector("#orderResult textarea").value=orderText;
+    const {data,error}=await supabaseClient
+      .from("orders")
+      .insert([orderData])
+      .select("id")
+      .single();
+
+    if(error)throw error;
+
+    result.innerHTML=`
+      <p style="margin-top:15px;color:#89596b;font-weight:600">
+        Your order has been sent successfully!
+      </p>
+      <p style="color:#89596b">Order number: ${data.id}</p>
+      <p style="font-size:12px;margin-top:8px">
+        Thank you for choosing STUDIO IMPRESSION.
+      </p>`;
+
+    cart=[];
+    updateCart();
+    document.getElementById("orderForm").reset();
+
   }catch(error){
-    document.getElementById("orderResult").innerHTML=
-      `<p style="margin-top:15px;color:#89596b">Copy the order details below and send them to us:</p>
-      <textarea style="width:100%;min-height:180px;margin-top:10px;padding:10px;border:1px solid #e5c7d0;border-radius:8px"></textarea>`;
-    document.querySelector("#orderResult textarea").value=orderText;
+    console.error("Supabase order error:",error);
+    result.innerHTML=`
+      <p style="margin-top:15px;color:#a33;font-weight:600">
+        We could not send your order. Please try again later.
+      </p>`;
+  }finally{
+    submitButton.disabled=false;
+    submitButton.textContent="Send My Order";
   }
 });
 
