@@ -216,6 +216,29 @@ footer{
 .two-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .notice{font-size:11px;color:#927780;margin-top:12px}
 #orderResult{overflow-wrap:anywhere}
+.success-message{
+  margin-top:20px;
+  padding:20px;
+  background:#f8edf0;
+  border:1px solid #e8cbd4;
+  border-radius:14px;
+  text-align:center;
+  color:#89596b;
+}
+.success-message h3{
+  font-size:19px;
+  margin-bottom:10px;
+}
+.success-message p{
+  font-size:14px;
+  margin:7px 0;
+}
+.success-message .arabic{
+  font-family:'Cairo',sans-serif;
+  font-size:16px;
+  font-weight:600;
+  margin-top:12px;
+}
 
 @media(max-width:650px){
   header{justify-content:center}
@@ -336,7 +359,7 @@ footer{
         <label>Reference image (optional)</label>
         <input id="referenceImage" type="file" accept="image/jpeg,image/png,image/webp">
       </div>
-      <button class="primary" type="submit">Send My Order</button>
+      <button class="primary" type="submit">Confirm My Order</button>
       <p class="notice">Your order details will be sent securely to our order database. Reference image upload will be available soon.</p>
     </form>
     <div id="orderResult" aria-live="polite"></div>
@@ -380,7 +403,6 @@ footer{
   <button class="primary" onclick="goToOrder()">Continue to order</button>
 </div>
 
-<!-- Supabase library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -388,13 +410,16 @@ footer{
 const SUPABASE_URL = "https://rppgadjsonemqyoubwmr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_KLZXELoyHHRZWUaHS3Q63w_V1Kpa-fy";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+let supabaseClient = null;
+
+if(window.supabase && window.supabase.createClient){
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+}
 
 /* PRODUCTS */
-
 const categories = [
   "All","Planners","Monthly Budget","Notebooks & Journals",
   "Stickers","Sticky Notes","Training Notebooks","Business Cards",
@@ -687,6 +712,11 @@ document.getElementById("orderForm").addEventListener("submit",async function(ev
     return;
   }
 
+  if(!supabaseClient){
+    alert("Connection error: Supabase could not load. Please refresh the page and try again.");
+    return;
+  }
+
   const submitButton=this.querySelector('button[type="submit"]');
   const result=document.getElementById("orderResult");
   const file=document.getElementById("referenceImage").files[0];
@@ -698,7 +728,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(ev
 
   submitButton.disabled=true;
   submitButton.textContent="Sending...";
-  result.textContent="";
+  result.textContent="Sending your order...";
 
   const total=cart.reduce((sum,item)=>sum+(item.total||0),0);
 
@@ -727,22 +757,22 @@ document.getElementById("orderForm").addEventListener("submit",async function(ev
   };
 
   try{
-    const {data,error}=await supabaseClient
+    const {error}=await supabaseClient
       .from("orders")
-      .insert([orderData])
-      .select("id")
-      .single();
+      .insert([orderData]);
 
     if(error)throw error;
 
     result.innerHTML=`
-      <p style="margin-top:15px;color:#89596b;font-weight:600">
-        Your order has been sent successfully!
-      </p>
-      <p style="color:#89596b">Order number: ${data.id}</p>
-      <p style="font-size:12px;margin-top:8px">
-        Thank you for choosing STUDIO IMPRESSION.
-      </p>`;
+      <div class="success-message">
+        <h3>❤️ Your order has been received!</h3>
+        <p>Thank you for choosing STUDIO IMPRESSION.</p>
+        <p>We will contact you soon to confirm your order and discuss the details.</p>
+        <p class="arabic" dir="rtl">
+          سيتم الاتصال بكم قريباً لتأكيد طلبكم.
+          شكراً لثقتكم بنا ❤️
+        </p>
+      </div>`;
 
     cart=[];
     updateCart();
@@ -750,13 +780,12 @@ document.getElementById("orderForm").addEventListener("submit",async function(ev
 
   }catch(error){
     console.error("Supabase order error:",error);
-    result.innerHTML=`
-      <p style="margin-top:15px;color:#a33;font-weight:600">
-        We could not send your order. Please try again later.
-      </p>`;
+    result.textContent=
+      "We could not send your order. Please try again. Error: "+
+      (error.message||"Unknown error");
   }finally{
     submitButton.disabled=false;
-    submitButton.textContent="Send My Order";
+    submitButton.textContent="Confirm My Order";
   }
 });
 
