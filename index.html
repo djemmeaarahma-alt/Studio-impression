@@ -138,7 +138,7 @@ footer p{font-size:11px;color:#999;margin-top:12px}
    <div class="product-info"><h3>Coloring Book</h3><p>اكتشفي صفحات التلوين واختاري تصميمك المفضل.</p><button class="order-button" onclick="openColoringBook()">اكتشفي المجموعة</button></div>
   </article>
   <article class="product">
-   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" alt="Writing on clothes"></div>
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" alt="Writing on clothes" onerror="this.outerHTML='&lt;div class=\"planner-image-error\"&gt;عذراً، هذه الخدمة ليست متوفرة في المتجر الآن.&lt;/div&gt;'"></div>
    <div class="product-info"><h3>Writing on Clothes</h3><p>كتابة وتخصيص الملابس بعبارات وتصاميم مميزة.</p><button class="order-button" onclick="openClothes()">اكتشفي المجموعة</button></div>
   </article>
   <article class="product"><div class="product-image">05</div><div class="product-info"><h3>ملصقات مخصصة</h3><p>ملصقات تحمل اسمك وهويتك الخاصة.</p><button class="order-button" onclick="openOrder('ملصقات مخصصة')">اطلبي الآن</button></div></article>
@@ -275,7 +275,7 @@ function openClothes(){
  const grid=document.getElementById("clothesGrid");
  grid.innerHTML=clothesImages.map((file,index)=>`
   <div class="coloring-item">
-   <img src="${clothesBase+file}" alt="Writing on clothes ${index+1}" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div class=\"planner-image-error\">عذراً، هذا المنتج غير متوفر حالياً في المتجر.</div>')">
+   <img src="${clothesBase+file}" alt="Writing on clothes ${index+1}" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div class=\"planner-image-error\">عذراً، هذه الخدمة ليست متوفرة في المتجر الآن.</div>')">
    <strong>السعر حسب الطلب</strong>
    <button class="order-button" onclick="openOrder('Writing on Clothes - Design ${index+1} (السعر حسب الطلب)')">اطلبي هذا التصميم</button>
   </div>`).join("");
