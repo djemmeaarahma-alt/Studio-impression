@@ -1,878 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STUDIO IMPRESSION | طباعة وإبداع</title>
+<style>
+:root{--pink:#e8b9c8;--pink2:#f8e9ee;--ink:#352b30;--muted:#786d72;--white:#fff;--line:#eadde2}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:#fffdfd;border-bottom:1px solid var(--line);padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:1px;font-size:18px}.brand span{color:#bd8197}
+nav{display:flex;gap:16px;flex-wrap:wrap}a{color:inherit;text-decoration:none}nav a{font-size:13px;color:var(--muted)}
+.cartbtn,.btn{border:0;border-radius:22px;padding:10px 17px;background:var(--ink);color:white;cursor:pointer;font-weight:700}
+.hero{padding:55px 7%;text-align:center;background:linear-gradient(135deg,#fff,#faedf1)}
+.hero .eyebrow{color:#ae7189;font-size:13px;letter-spacing:2px}.hero h1{font-size:clamp(28px,6vw,48px);margin:8px 0}.hero p{max-width:650px;margin:0 auto 22px;color:var(--muted)}
+section{padding:38px 5%;max-width:1200px;margin:auto}.sectionhead{text-align:center;margin-bottom:24px}.sectionhead h2{margin:0;font-size:26px}.sectionhead p{color:var(--muted);margin:4px}
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 24px}.filter{border:1px solid var(--line);background:white;border-radius:20px;padding:8px 14px;cursor:pointer}.filter.active{background:var(--pink2);border-color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:17px}
+.card{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:white;box-shadow:0 5px 20px #54303a0b}
+.card img{width:100%;height:190px;object-fit:cover;background:var(--pink2);display:block}
+.cardbody{padding:13px}.card h3{margin:0 0 5px;font-size:16px}.desc{color:var(--muted);font-size:12px;min-height:38px}.price{font-weight:800;color:#a45f79;margin:8px 0}.card .btn{width:100%;background:#bd8197}
+.note{background:var(--pink2);padding:16px;border-radius:14px;color:#59444d;text-align:center;margin:22px auto;max-width:850px}
+.about{background:#fff8fa;border-radius:18px;padding:25px;text-align:center}
+footer{text-align:center;background:#332a2f;color:#fff;padding:25px 12px;margin-top:30px;font-size:13px}
+.modalback{display:none;position:fixed;inset:0;background:#20171bb8;z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal{background:#fff;border-radius:18px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.modal h2{margin-top:0}.close{float:left;border:0;background:#f5e7ec;border-radius:50%;width:34px;height:34px;cursor:pointer}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:5px 0 12px;font:inherit}
+.cartline{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:9px 0}
+.small{font-size:12px;color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:600px){header{padding:10px 4%}nav{display:none}.hero{padding:40px 5%}.card img{height:170px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#"><span>STUDIO</span> IMPRESSION</a>
+ <nav><a href="#products">المنتجات</a><a href="#about">من نحن</a><a href="#contact">الطلب</a></nav>
+ <button class="cartbtn" onclick="openCart()">السلة (<span id="cartCount">0</span>)</button>
+</header>
+<div class="hero">
+ <div class="eyebrow">PRINT • CREATE • INSPIRE</div>
+ <h1>لمستكِ الخاصة تبدأ من هنا</h1>
+ <p>تصاميم ودفاتر ومنتجات مطبوعة بعناية. اختاري التصميم المناسب، أضيفيه إلى السلة، وأرسلي طلبك.</p>
+ <a class="btn" href="#products">اكتشفي المنتجات</a>
+</div>
+<section id="products">
+ <div class="sectionhead"><h2>منتجاتنا</h2><p>اختاري الفئة وشوفي التصاميم المتاحة</p></div>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="productGrid"></div>
+ <div class="note">الأسعار بالدينار الجزائري (دج). بعض المنتجات التي لا يظهر لها سعر تُسعّر حسب الطلب.</div>
+</section>
+<section id="about"><div class="about"><h2>STUDIO IMPRESSION</h2><p>مساحة للإبداع والطباعة، نهتم بالتفاصيل لنحوّل أفكارك إلى منتجات ملموسة.</p></div></section>
+<section id="contact"><div class="sectionhead"><h2>إتمام الطلب</h2><p>أضيفي المنتجات إلى السلة ثم أرسلي تفاصيلك.</p></div>
+ <div class="about"><p>يمكنكِ تجهيز الطلب من السلة ونسخ تفاصيله لإرسالها عبر رسائل إنستغرام.</p><button class="btn" onclick="openCart()">افتحي السلة</button></div>
+</section>
+<footer>© 2026 STUDIO IMPRESSION — جميع الحقوق محفوظة</footer>
+
+<div class="modalback" id="cartModal" onclick="if(event.target===this)closeCart()">
+ <div class="modal"><button class="close" onclick="closeCart()">×</button><h2>سلة الطلبات</h2><div id="cartItems"></div><p id="cartTotal"></p>
+ <label>الاسم</label><input id="custName" placeholder="اسمك">
+ <label>الولاية / البلدية</label><input id="custPlace" placeholder="مثال: تلمسان">
+ <label>ملاحظات إضافية</label><textarea id="custNote" rows="3" placeholder="الكمية أو تفاصيل التصميم..."></textarea>
+ <button class="btn" onclick="copyOrder()">نسخ تفاصيل الطلب</button><p class="small">بعد النسخ، الصقي التفاصيل في رسالة إنستغرام لإرسالها.</p>
+ </div>
+</div>
 <script>
-const SUPABASE_URL = "https://rppgadjsonemqyoubwmr.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_KLZXELoyHHRZWUaHS3Q63w_V1Kpa-fy";
-const ORDER_BUCKET = "order-references";
-const ADMIN_PIN = "1234";
-const STORE_KEY = "studio_impression_tree_v2";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-
-const BASE = "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
-
-const wilayas = [
-"Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar",
-"Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Algiers",
-"Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma",
-"Constantine","Médéa","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh",
-"Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued",
-"Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent",
-"Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès",
-"In Salah","In Guezzam","Touggourt","Djanet","El M'Ghair","El Meniaa"
+const BASE="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+const img=(p)=>BASE+p;
+const products=[
+{cat:"دفاتر ومخططات",name:"Calendar",price:"600 دج",desc:"تقويم ومخطط سنوي",images:["calendar/d1c6b52deda02a92b588bc551bc93162.jpg","calendar/9a5bd85a258bd7dc4d4eeabfdcde2804.jpg","calendar/937d6020ab507c90872afe6fd8acecdf.jpg","calendar/8abe51f9d11bcb6edc72fb1ff647f38b.jpg","calendar/805039dc720743793c6569b46f297197.jpg","calendar/6c04fdcbb15c771708c31c266e6521d7.jpg","calendar/594bfe92893f2542340e3953f2a48b14.jpg","calendar/54e99a7760eafdfd86b223cb3a3815c9.jpg","calendar/528663746b5a2cfba5a0e5389fc70292.jpg","calendar/47879f3515b3f2507752a802b215604f.jpg"]},
+{cat:"دفاتر ومخططات",name:"To do list",price:"250 دج",desc:"دفتر تنظيم المهام — 35 صفحة",images:["To%20do%20list/044cbfbe0681029c10b44559af3057fb.jpg","To%20do%20list/7661e16299f8513d82f19cd7a2616c63%20(1).jpg","To%20do%20list/86d2b3d981055b4f45bca0f9a9248e0b.jpg","To%20do%20list/ab974e14e341632e0934aee42d1a1f56.jpg","To%20do%20list/b313db89020ec07a226b7a499229f485%20(1).jpg","To%20do%20list/f6654972d7ca7e3f89b7d6e26ad80cd4.jpg","To%20do%20list/IMG-20261219-WA0071(1).jpg"]},
+{cat:"دفاتر ومخططات",name:"Notebook design",price:"ابتداءً من 500 دج",desc:"100 صفحة 500 دج • 150 صفحة 750 دج • 200 صفحة 800 دج • 250 صفحة 1100 دج",images:["Notebook%20design/f1ab39fea07b12673323215f880c03fc.jpg","Notebook%20design/8844a7fe6ba23ae62711eed7e5ecfebb.jpg","Notebook%20design/6e26a8d386fc8f4b025601ff24c859d1.jpg","Notebook%20design/4f5eae3c66943e51fad9f6f70da3a6db.jpg","Notebook%20design/4ad44d11936dcc95e8f5c9ad5c0ab523%20(1).jpg","Notebook%20design/1b4329fe42eab2a1567115bc6b355cc5%20(1).jpg"]},
+{cat:"دفاتر ومخططات",name:"دفاتر الأساتذة والمشرفين",price:"حسب عدد الصفحات",desc:"اختاري عدد الصفحات والتصميم المناسب",images:["1797606403444.jpg","1797606581187.jpg","1797606414392.jpg","image_3274018.jpg"]},
+{cat:"دفاتر ومخططات",name:"Mes recettes",price:"350 دج",desc:"دفتر وصفات",images:["Mes%20recettes/e90be68000a4f780ee90a92fcfc5cb26.jpg","Mes%20recettes/0c838f99f00f9de1fb2b0cb4590cf174.jpg"]},
+{cat:"دفاتر ومخططات",name:"Study",price:"حسب التصميم",desc:"منتجات وأدوات لتنظيم الدراسة",images:["Study/image_d1e9b7a4.jpg","Study/image_bc5895d0%20(1).jpg","Study/image_af612148.jpg","Study/image_2d79499d.jpg","Study/image_1f9c9bd7.jpg","Study/image_17b36f84.jpg"]},
+{cat:"دفاتر ومخططات",name:"Planner grossesse",price:"السعر عند الطلب",desc:"مخطط خاص بفترة الحمل",images:["Pour%20la%20grossesse/Planner/0aec59f658cf6c40239985e7fe5433a6.webp","Pour%20la%20grossesse/Planner/15c3351529f9b861051e62672d58d303.webp","Pour%20la%20grossesse/Planner/397de063f89cb3c04cdfc85e1e937cf5.webp","Pour%20la%20grossesse/Planner/542466c2d07f170f604e93428e4a60de.webp"]},
+{cat:"دفاتر ومخططات",name:"Ramadan",price:"حسب التصميم",desc:"منتجات ومخططات رمضان",images:["Ramadan/image_e64e0fb1.jpg","Ramadan/image_d742ae17.jpg","Ramadan/image_d0678cc0.jpg","Ramadan/image_a29a288a.jpg","Ramadan/image_7f9b84fb.jpg","Ramadan/image_2a521381.jpg","Ramadan/image_21d765f3.jpg","Ramadan/image_19e97ac2.jpg"]},
+{cat:"ملصقات وبطاقات",name:"Logo",price:"15 دج",desc:"طباعة اللوغو — الوحدة",images:["Logo%20&%20Cart%20Visite/Logo/image_784ee9ba.jpg","Logo%20&%20Cart%20Visite/Logo/image_68bc9d13.jpg","Logo%20&%20Cart%20Visite/Logo/eb7ff33614553731d1755018f1f8c9d6.jpg","Logo%20&%20Cart%20Visite/Logo/beb4aa81e3ec0a665131ce27b9196df4.jpg","Logo%20&%20Cart%20Visite/Logo/1ad2ed920eff08321ac5e94bc7f5e410.jpg"]},
+{cat:"ملصقات وبطاقات",name:"Carte visite",price:"30 دج للوحدة، و25 دج ابتداءً من 50",desc:"بطاقات زيارة — السعر حسب الكمية",images:["Logo%20&%20Cart%20Visite/Carte%20visite/Screenshot_2026-12-17-09-45-17-25_1c337646f29875672b5a61192b9010f9.jpg","Logo%20&%20Cart%20Visite/Carte%20visite/image_79f191bc.jpg","Logo%20&%20Cart%20Visite/Carte%20visite/design_21x27cm_one_copy.png"]},
+{cat:"ملصقات وبطاقات",name:"Sticky Note",price:"350 دج",desc:"مجموعة من 50 قطعة",images:["Sticky%20Note/f06d0ad64037187599acaa81e4143ee9.jpg","Sticky%20Note/ef28d983194e97a747e6aebb23e43a7b.jpg","Sticky%20Note/c76b35946da083b3ad5cbfb553949244.jpg","Sticky%20Note/8abe51f9d11bcb6edc72fb1ff647f38b.jpg"]},
+{cat:"ملصقات وبطاقات",name:"Coloring book",price:"250 دج / آخر نموذج 350 دج",desc:"دفتر تلوين",images:["coloring%20book/bb0878f913076d29d5f43aeb124d6e9e.jpg","coloring%20book/9b53d9ee8a47f0c8ca2daf7590c7cb52.jpg","coloring%20book/7e5a3fa93d151c2001f3f431d806c328.jpg","coloring%20book/624eeb531d75bbe1e5fb3c1f15d55998.jpg","coloring%20book/281699227804cc02fa9d968e0e0800f3.jpg","coloring%20book/065682c61bd7e3abfcc5d3f4e75ac1be.jpg"]},
+{cat:"خدمات خاصة",name:"Writing on glass",price:"السعر عند الطلب",desc:"الكتابة والتخصيص على الزجاج",images:["Writing%20on%20glass/image_c2fd50aa.jpg","Writing%20on%20glass/e70d334281d22c3225d486e8f894adca.jpg","Writing%20on%20glass/d796db3f1f398aec4555eae795da15c1.jpg","Writing%20on%20glass/3e044fb27f30b68e6c1d72bfc0d2ba22.jpg","Writing%20on%20glass/0a4f396a356ac6d9764fb25097a91c93.jpg"]},
+{cat:"خدمات خاصة",name:"Writing on clothes",price:"السعر عند الطلب",desc:"الكتابة والتخصيص على الملابس",images:["Writing%20on%20clothes/d572dc3f978854b5f71a4beece619317.jpg","Writing%20on%20clothes/e330e184662947805986165e996c5d16.jpg","Writing%20on%20clothes/2016f47588fda22974ca1cc28a881edb.jpg","Writing%20on%20clothes/061aa3ae5e4d03d8021ab896dbc18165.jpg"]},
+{cat:"خدمات خاصة",name:"Water bottle label",price:"20 دج",desc:"ملصق قارورة الماء — الوحدة",images:[]},
+{cat:"خدمات خاصة",name:"Chocolate wrapper",price:"10 دج",desc:"غلاف شوكولاتة — يرجى تأكيد السعر حسب الكمية",images:[]}
 ];
-
-const designOptions = [
-  "Floral",
-  "Minimal",
-  "Pink aesthetic",
-  "Cute / Kawaii",
-  "Elegant",
-  "Custom design / My own idea"
-];
-
-const url = path => BASE + path;
-
-const folders = [
-  {id:"root",title:"All Collections",parent:null,icon:"📁"},
-  {id:"glass",title:"Writing on glass",parent:"root",icon:"🥛"},
-  {id:"clothes",title:"Writing on clothes",parent:"root",icon:"👕"},
-  {id:"coloring",title:"Coloring book",parent:"root",icon:"🎨"},
-  {id:"recipes",title:"Mes recettes",parent:"root",icon:"🍰"},
-  {id:"pregnancy",title:"Pour la grossesse",parent:"root",icon:"🤰"},
-  {id:"pregnancy_planner",title:"Planner",parent:"pregnancy",icon:"📒"},
-  {id:"calendar",title:"Calendar",parent:"root",icon:"📅"},
-  {id:"todo",title:"To do list",parent:"root",icon:"📝"},
-  {id:"sticky",title:"Sticky Note",parent:"root",icon:"📌"},
-  {id:"study",title:"Study",parent:"root",icon:"📚"},
-  {id:"logos",title:"Logo & Carte Visite",parent:"root",icon:"💼"},
-  {id:"logo",title:"Logo",parent:"logos",icon:"✨"},
-  {id:"cards",title:"Carte visite",parent:"logos",icon:"💌"},
-  {id:"cardslogo",title:"Carte visite & logo",parent:"logos",icon:"💼"},
-  {id:"notebooks",title:"Notebook design",parent:"root",icon:"📓"},
-  {id:"teachers",title:"Professors' and supervisors' notebooks",parent:"root",icon:"👩‍🏫"},
-  {id:"ramadan",title:"Ramadan",parent:"root",icon:"🌙"}
-];
-
-const items = [];
-let nextId = 1;
-
-function addItem(folder,name,images,options={}) {
-  items.push({
-    id:nextId++,
-    folder,
-    name,
-    icon:options.icon || "📒",
-    desc:options.desc || "",
-    images,
-    pageOptions:options.pageOptions || [1],
-    priceByAmount:options.priceByAmount || {},
-    unitPrice:options.unitPrice,
-    quantityPrices:options.quantityPrices || null,
-    noPrice:options.noPrice || false,
-    priceLabel:options.priceLabel || ""
-  });
-}
-
-/* 1 — WRITING ON GLASS: بلا سعر */
-addItem("glass","Writing on glass",[
- url("Writing%20on%20glass/image_c2fd50aa.jpg"),
- url("Writing%20on%20glass/e70d334281d22c3225d486e8f894adca.jpg"),
- url("Writing%20on%20glass/d796db3f1f398aec4555eae795da15c1.jpg"),
- url("Writing%20on%20glass/3e044fb27f30b68e6c1d72bfc0d2ba22.jpg"),
- url("Writing%20on%20glass/0a4f396a356ac6d9764fb25097a91c93.jpg")
-],{noPrice:true,icon:"🥛"});
-
-/* 2 — WRITING ON CLOTHES: بلا سعر */
-addItem("clothes","Writing on clothes",[
- url("Writing%20on%20clothes/d572dc3f978854b5f71a4beece619317.jpg"),
- url("Writing%20on%20clothes/e330e184662947805986165e996c5d16.jpg"),
- url("Writing%20on%20clothes/2016f47588fda22974ca1cc28a881edb.jpg"),
- url("Writing%20on%20clothes/061aa3ae5e4d03d8021ab896dbc18165.jpg")
-],{noPrice:true,icon:"👕"});
-
-/* 3 — COLORING BOOK */
-addItem("coloring","Coloring book — Model 1",[
- url("coloring%20book/bb0878f913076d29d5f43aeb124d6e9e.jpg")
-],{unitPrice:250,icon:"🎨"});
-
-addItem("coloring","Coloring book — Model 2",[
- url("coloring%20book/9b53d9ee8a47f0c8ca2daf7590c7cb52.jpg")
-],{unitPrice:250,icon:"🎨"});
-
-addItem("coloring","Coloring book — Model 3",[
- url("coloring%20book/7e5a3fa93d151c2001f3f431d806c328.jpg")
-],{unitPrice:250,icon:"🎨"});
-
-addItem("coloring","Coloring book — Model 4",[
- url("coloring%20book/624eeb531d75bbe1e5fb3c1f15d55998.jpg")
-],{unitPrice:250,icon:"🎨"});
-
-addItem("coloring","Coloring book — Model 5",[
- url("coloring%20book/281699227804cc02fa9d968e0e0800f3.jpg")
-],{unitPrice:250,icon:"🎨"});
-
-addItem("coloring","Coloring book — Model 6",[
- url("coloring%20book/065682c61bd7e3abfcc5d3f4e75ac1be.jpg")
-],{unitPrice:350,icon:"🎨"});
-
-/* 4 — MES RECETTES */
-addItem("recipes","Mes recettes",[
- url("Mes%20recettes/e90be68000a4f780ee90a92fcfc5cb26.jpg"),
- url("Mes%20recettes/0c838f99f00f9de1fb2b0cb4590cf174.jpg")
-],{unitPrice:350,icon:"🍰"});
-
-/* 5 — PREGNANCY PLANNER: بلا سعر */
-addItem("pregnancy_planner","Pregnancy Planner",[
- url("Pour%20la%20grossesse/Planner/0aec59f658cf6c40239985e7fe5433a6.webp"),
- url("Pour%20la%20grossesse/Planner/15c3351529f9b861051e62672d58d303.webp"),
- url("Pour%20la%20grossesse/Planner/397de063f89cb3c04cdfc85e1e937cf5.webp"),
- url("Pour%20la%20grossesse/Planner/542466c2d07f170f604e93428e4a60de.webp"),
- url("Pour%20la%20grossesse/Planner/7f93fbaed012d1d2bdaef6bac24452b6.webp"),
- url("Pour%20la%20grossesse/Planner/82eeaf816a0c7c5f5cd2d6761356b21d.webp"),
- url("Pour%20la%20grossesse/Planner/8c1da746e4b27ce45f908ddaae2c29e8.webp"),
- url("Pour%20la%20grossesse/Planner/9185acaf7f6ec1aa59442688d450164f.webp"),
- url("Pour%20la%20grossesse/Planner/b2e9020b135d6e0957e8c79011d8d50a.webp"),
- url("Pour%20la%20grossesse/Planner/f10dcc279e35a50458c600c8671bf499.webp")
-],{noPrice:true,icon:"🤰"});
-
-/* 6 — CALENDAR: 600 DA */
-addItem("calendar","Calendar — Model 1",[
- url("calendar/d1c6b52deda02a92b588bc551bc93162.jpg")
-],{unitPrice:600,icon:"📅"});
-
-addItem("calendar","Calendar — Model 2",[
- url("calendar/9a5bd85a258bd7dc4d4eeabfdcde2804.jpg")
-],{unitPrice:600,icon:"📅"});
-
-addItem("calendar","Calendar — Model 3",[
- url("calendar/937d6020ab507c90872afe6fd8acecdf.jpg")
-],{unitPrice:600,icon:"📅"});
-
-addItem("calendar","Calendar — Model 4",[
- url("calendar/8abe51f9d11bcb6edc72fb1ff647f38b.jpg")
-],{unitPrice:600,icon:"📅"});
-
-addItem("calendar","Calendar — Model 5",[
- url("calendar/805039dc720743793c6569b46f297197.jpg")
-],{unitPrice:600,icon:"📅"});
-
-addItem("calendar","Calendar — Model 6",[
- url("calendar/6c04fdcbb15c771708c31c266e6521d7.jpg")
-],{unitPrice:600,icon:"📅"});
-
-addItem("calendar","Calendar — Model 7",[
- url("calendar/594bfe92893f2542340e3953f2a48b14.jpg")
-],{unitPrice:600,icon:"📅"});
-
-addItem("calendar","Calendar — Model 8",[
- url("calendar/54e99a7760eafdfd86b223cb3a3815c9.jpg")
-],{unitPrice:600,icon:"📅"});
-
-addItem("calendar","Calendar — Model 9",[
- url("calendar/528663746b5a2cfba5a0e5389fc70292.jpg")
-],{unitPrice:600,icon:"📅"});
-
-addItem("calendar","Calendar — Model 10",[
- url("calendar/47879f3515b3f2507752a802b215604f.jpg")
-],{unitPrice:600,icon:"📅"});
-
-/* 7 — TO DO LIST: 250 DA / 35 pages */
-[
- "044cbfbe0681029c10b44559af3057fb.jpg",
- "7661e16299f8513d82f19cd7a2616c63%20(1).jpg",
- "86d2b3d981055b4f45bca0f9a9248e0b.jpg",
- "ab974e14e341632e0934aee42d1a1f56.jpg",
- "b313db89020ec07a226b7a499229f485%20(1).jpg",
- "f6654972d7ca7e3f89b7d6e26ad80cd4.jpg",
- "IMG-20261219-WA0071(1).jpg"
-].forEach((img,i)=>addItem("todo",`To do list — Model ${i+1}`,[
- url("To%20do%20list/"+img)
-],{pageOptions:[35],priceByAmount:{35:250},icon:"📝"}));
-
-/* 8 — STICKY NOTE: 350 DA / 50 pieces */
-[
- "f06d0ad64037187599acaa81e4143ee9.jpg",
- "ef28d983194e97a747e6aebb23e43a7b.jpg",
- "c76b35946da083b3ad5cbfb553949244.jpg",
- "8abe51f9d11bcb6edc72fb1ff647f38b.jpg",
- "47879f3515b3f2507752a802b215604f.jpg"
-].forEach((img,i)=>addItem("sticky",`Sticky Note — Model ${i+1}`,[
- url("Sticky%20Note/"+img)
-],{pageOptions:[50],priceByAmount:{50:350},icon:"📌"}));
-
-/* 9 — STUDY */
-const studyItems = [
- ["image_d1e9b7a4.jpg","Study Notebook — 35 pages",400,35],
- ["image_bc5895d0%20(1).jpg","Study Sheet",50,1],
- ["image_af612148.jpg","Study Notebook — 30 pages",500,30],
- ["image_2d79499d.jpg","Study Model 4",250,1],
- ["image_1f9c9bd7.jpg","Study Model 5",400,1],
- ["image_17b36f84.jpg","Study Model 6",350,1]
-];
-
-studyItems.forEach(([img,name,price,pages])=>{
- addItem("study",name,[url("Study/"+img)],{
-  pageOptions:[pages],
-  priceByAmount:{[pages]:price},
-  icon:"📚"
- });
-});
-
-/* 10 — LOGOS */
-[
- "image_784ee9ba.jpg",
- "image_68bc9d13.jpg",
- "eb7ff33614553731d1755018f1f8c9d6.jpg",
- "beb4aa81e3ec0a665131ce27b9196df4.jpg",
- "1ad2ed920eff08321ac5e94bc7f5e410.jpg"
-].forEach((img,i)=>addItem("logo",`Logo — Model ${i+1}`,[
- url("Logo%20&%20Cart%20Visite/Logo/"+img)
-],{unitPrice:15,icon:"✨"}));
-
-/* 11 — BUSINESS CARDS */
-[
- "Screenshot_2026-12-17-09-45-17-25_1c337646f29875672b5a61192b9010f9.jpg",
- "image_79f191bc.jpg",
- "design_21x27cm_one_copy.png"
-].forEach((img,i)=>addItem("cards",`Business Card — Model ${i+1}`,[
- url("Logo%20&%20Cart%20Visite/Carte%20visite/"+img)
-],{
- pageOptions:[1,10,20,30,40,50,60,70,80,90,100],
- quantityPrices:{small:30,large:25,threshold:50},
- icon:"💌"
-}));
-
-/* 12 — CARTE VISITE & LOGO */
-[
- "Screenshot_2026-12-21-19-30-26-68_96b26121e545231a3c569311a54cda96.jpg",
- "fbe9fe2794aecc4c620804dd64ae085e.jpg",
- "e05d84beb721d251a6bfea0db22c781f.jpg",
- "d3812c1462cca53fdc4780dca22b0b07.jpg",
- "c82ed3cf3faab69ef56e6638a16b2d5e%20(1).jpg",
- "45a606b4e63b299cd9165bd2f80dc056.jpg",
- "292086de620bd4ce93ef9297c864ebac.jpg",
- "11b775439a9f3dbb3b7c7ee66350d597.jpg"
-].forEach((img,i)=>addItem("cardslogo",`Carte visite & Logo — Model ${i+1}`,[
- url("Logo%20&%20Cart%20Visite/Carte%20visite%20&logo/"+img)
-],{
- pageOptions:[1,10,20,30,40,50,60,70,80,90,100],
- quantityPrices:{small:30,large:25,threshold:50},
- icon:"💼"
-}));
-
-/* 13 — NOTEBOOK DESIGN */
-const notebookImages = [
- "f1ab39fea07b12673323215f880c03fc.jpg",
- "8844a7fe6ba23ae62711eed7e5ecfebb.jpg",
- "6e26a8d386fc8f4b025601ff24c859d1.jpg",
- "4f5eae3c66943e51fad9f6f70da3a6db.jpg",
- "4ad44d11936dcc95e8f5c9ad5c0ab523%20(1).jpg",
- "1b4329fe42eab2a1567115bc6b355cc5%20(1).jpg"
-];
-
-notebookImages.forEach((img,i)=>addItem("notebooks",`Notebook Design — Model ${i+1}`,[
- url("Notebook%20design/"+img)
-],{
- pageOptions:[100,150,200,250],
- priceByAmount:{100:500,150:750,200:800,250:1100},
- icon:"📓"
-}));
-
-/* 14 — PROFESSORS & SUPERVISORS */
-[
- "1797606403444.jpg",
- "1797606581187.jpg",
- "1797606414392.jpg",
- "image_3274018.jpg"
-].forEach((img,i)=>addItem("teachers",`Teachers' Notebook — Model ${i+1}`,[
- url(img)
-],{
- pageOptions:[100,150,200,250],
- priceByAmount:{100:500,150:750,200:800,250:1100},
- icon:"👩‍🏫"
-}));
-
-/* Extra printing services */
-addItem("root","Water Bottle Labels",[],{
- unitPrice:20,
- icon:"🍼",
- desc:"Personalized water bottle labels — 20 DA each."
-});
-
-addItem("root","Chocolate Wrappers",[],{
- unitPrice:10,
- quantityPrices:{small:10,large:15,threshold:30},
- icon:"🍫",
- desc:"Chocolate wrappers — quantity pricing."
-});
-
-/* 15 — RAMADAN */
-[
- ["image_e64e0fb1.jpg",450],
- ["image_d742ae17.jpg",700],
- ["image_d0678cc0.jpg",500],
- ["image_a29a288a.jpg",150],
- ["image_7f9b84fb.jpg",350],
- ["image_2a521381.jpg",200],
- ["image_21d765f3.jpg",300],
- ["image_19e97ac2.jpg",500]
-].forEach(([img,price],i)=>addItem("ramadan",`Ramadan — Model ${i+1}`,[
- url("Ramadan/"+img)
-],{unitPrice:price,icon:"🌙"}));
-
-/* Build folder data */
-const defaultTree = {};
-folders.forEach(f=>{
- defaultTree[f.id]={
-  ...f,
-  bgColor:"#fff8f7",
-  bgImage:""
- };
-});
-
-/* Folder covers */
-const folderCovers = {
- glass:"image_c2fd50aa.jpg",
- clothes:"2016f47588fda22974ca1cc28a881edb.jpg",
- coloring:"0502729202911e12c629d2bbac1ab39c.jpg",
- recipes:"e2499cf1f5a11f1b6e336c16ba9e57d1.jpg",
- pregnancy:"2b08337fffd8352764e826a6ea685706.jpg",
- pregnancy_planner:"Pour%20la%20grossesse/8c1da746e4b27ce45f908ddaae2c29e8.webp",
- calendar:"e63e4c226d906f5dd4546b0ae513d04e.jpg",
- todo:"image_17b36f84.jpg",
- sticky:"c76b35946da083b3ad5cbfb553949244.jpg",
- study:"image_57776cfb.jpg",
- logos:"fbe9fe2794aecc4c620804dd64ae085e.jpg",
- logo:"Logo%20&%20Cart%20Visite/image_784ee9ba.jpg",
- cards:"Logo%20&%20Cart%20Visite/image_79f191bc.jpg",
- cardslogo:"Logo%20&%20Cart%20Visite/c82ed3cf3faab69ef56e6638a16b2d5e%20(1).jpg",
- notebooks:"7160af88029092ffd8e8e5a9c1839f83.jpg",
- ramadan:"image_d2149d9d.jpg"
-};
-
-Object.entries(folderCovers).forEach(([id,path])=>{
- if(defaultTree[id]) defaultTree[id].bgImage=url(path);
-});
-
-const defaultItems = items;
-
-function loadStore(){
- try{
-  const raw=localStorage.getItem(STORE_KEY);
-  if(!raw) return {folders:{...defaultTree},items:[...defaultItems]};
-  const d=JSON.parse(raw);
-  return {
-   folders:{...defaultTree,...(d.folders||{})},
-   items:Array.isArray(d.items)?d.items:[...defaultItems]
-  };
- }catch{
-  return {folders:{...defaultTree},items:[...defaultItems]};
- }
-}
-
-let store=loadStore();
-let currentFolder="root";
 let cart=[];
-let activeItem=null;
-let adminUnlocked=false;
-
-const $=id=>document.getElementById(id);
-
-function saveStore(){
- localStorage.setItem(STORE_KEY,JSON.stringify(store));
+const categories=["الكل",...new Set(products.map(p=>p.cat))];
+let active="الكل";
+function renderFilters(){document.getElementById("filters").innerHTML=categories.map(c=>`<button class="filter ${c===active?"active":""}" onclick="setCat('${c}')">${c}</button>`).join("")}
+function setCat(c){active=c;renderFilters();renderProducts()}
+function renderProducts(){
+ const list=products.filter(p=>active==="الكل"||p.cat===active);
+ document.getElementById("productGrid").innerHTML=list.map(p=>{let i=products.indexOf(p);return `<article class="card">${p.images.length?`<img loading="lazy" src="${img(p.images[0])}" alt="${p.name}" onerror="this.style.display='none'">`:`<div style="height:190px;background:linear-gradient(135deg,#f8e9ee,#fff);display:grid;place-items:center;color:#bd8197;font-size:38px">✦</div>`}<div class="cardbody"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${p.price}</div><button class="btn" onclick="addToCart(${i})">أضيفي إلى السلة</button></div></article>`}).join("");
 }
-
-function getPath(folderId){
- const path=[];
- let cur=folderId;
- while(cur&&store.folders[cur]){
-  path.unshift(store.folders[cur]);
-  cur=store.folders[cur].parent;
- }
- return path;
-}
-
-function getItemPrice(item,amount){
- amount=Number(amount)||1;
-
- if(item.noPrice) return null;
-
- if(item.quantityPrices){
-  const q=item.quantityPrices;
-  return amount>q.threshold?q.large:q.small;
- }
-
- if(item.unitPrice!==undefined){
-  return item.unitPrice;
- }
-
- const v=item.priceByAmount?.[amount];
- return Number.isFinite(Number(v))?Number(v):null;
-}
-
-function formatPrice(v){
- return v===null?"Price not specified":`${Number(v).toLocaleString("fr-DZ")} DA`;
-}
-
-function itemPriceLabel(item){
- if(item.noPrice) return "Price not specified";
- if(item.quantityPrices) return `${item.quantityPrices.small} DA / unit`;
- if(item.unitPrice!==undefined) return `${item.unitPrice} DA / unit`;
- const vals=Object.values(item.priceByAmount||{});
- return vals.length?`${Math.min(...vals)} DA`:"Price not specified";
-}
-
-function renderFolderView(){
- const f=store.folders[currentFolder]||store.folders.root;
- const stage=$("folderStage");
-
- stage.style.setProperty("--folder-bg",f.bgColor||"#fff8f7");
- stage.style.setProperty("--folder-img",f.bgImage?`url('${f.bgImage}')`:"none");
-
- const path=getPath(currentFolder);
-
- $("breadcrumb").innerHTML=path.map((p,i)=>
-  `<button class="crumb ${i===path.length-1?"active":""}" onclick="openFolder('${p.id}')">${p.icon||"📁"} ${p.title}</button>`
- ).join("<span>/</span>");
-
- const subs=Object.values(store.folders).filter(x=>x.parent===currentFolder);
-
- $("subfoldersGrid").innerHTML=subs.map(sf=>{
-  const cover=sf.bgImage
-   ?`background-image:url('${sf.bgImage}')`
-   :`background:${sf.bgColor||"#f5e5e9"}`;
-
-  const count=store.items.filter(it=>it.folder===sf.id).length;
-  const subCount=Object.values(store.folders).filter(x=>x.parent===sf.id).length;
-
-  return `<button class="folder-card" type="button" onclick="openFolder('${sf.id}')">
-   <div class="folder-cover" style="${cover}">${sf.bgImage?"":(sf.icon||"📁")}</div>
-   <div class="folder-body">
-    <strong>${sf.title}</strong>
-    <small>${subCount} subfolders · ${count} items</small>
-   </div>
-  </button>`;
- }).join("");
-
- const list=store.items.filter(it=>it.folder===currentFolder);
-
- $("products").innerHTML=list.map(it=>{
-  const img=it.images?.[0];
-  const rows=Object.entries(it.priceByAmount||{}).map(([pg,pr])=>
-   `<tr><td>${pg} pages / units</td><td><strong>${Number(pr).toLocaleString("fr-DZ")} DA</strong></td></tr>`
-  ).join("");
-
-  let extra="";
-  if(it.quantityPrices){
-   extra=`<p>${it.quantityPrices.small} DA each · More than ${it.quantityPrices.threshold}: ${it.quantityPrices.large} DA each</p>`;
-  }else if(it.unitPrice!==undefined){
-   extra=`<p>${it.unitPrice} DA / unit</p>`;
-  }else if(it.noPrice){
-   extra=`<p>Price not specified</p>`;
-  }
-
-  return `<article class="product-card">
-   <div class="product-art">
-    ${img?`<img src="${img}" alt="${it.name}" onerror="this.style.display='none'">`:`<span>${it.icon||"📒"}</span>`}
-   </div>
-   <div class="product-info">
-    <h3>${it.name}</h3>
-    <p>${it.desc||""}</p>
-    ${rows?`<table class="price-mini-table"><tbody>${rows}</tbody></table>`:""}
-    ${extra}
-    <div class="product-bottom">
-     <span class="price">${itemPriceLabel(it)}</span>
-     <button class="small-btn" onclick="openItem(${it.id})">View</button>
-    </div>
-   </div>
-  </article>`;
- }).join("");
-}
-
-function openFolder(id){
- if(!store.folders[id])return;
- currentFolder=id;
- renderFolderView();
-}
-
-function openItem(id){
- activeItem=store.items.find(x=>x.id===id);
- if(!activeItem)return;
-
- $("modalArt").innerHTML=activeItem.images?.[0]
-  ?`<img src="${activeItem.images[0]}" alt="${activeItem.name}">`
-  :(activeItem.icon||"📒");
-
- $("modalThumbs").innerHTML=(activeItem.images||[]).map((src,i)=>
-  `<button type="button" onclick="showThumb(${i})"><img src="${src}" alt="photo ${i+1}"></button>`
- ).join("");
-
- $("modalName").textContent=activeItem.name;
- $("modalDescription").textContent=activeItem.desc||"";
-
- let options=activeItem.pageOptions||[1];
-
- if(activeItem.quantityPrices){
-  options=[1,10,20,30,40,50,60,70,80,90,100];
- }
-
- $("modalPages").innerHTML=options.map(n=>
-  `<option value="${n}">${n} ${activeItem.quantityPrices||activeItem.unitPrice!==undefined?"units":"pages"}</option>`
- ).join("");
-
- $("modalPages").onchange=updateModalPrice;
- updateModalPrice();
-
- $("modalDesign").innerHTML=designOptions.map(d=>
-  `<option value="${d}">${d}</option>`
- ).join("");
-
- $("modalCustomDesign").value="";
- $("modalQty").value=1;
- $("productModal").classList.add("show");
-}
-
-function showThumb(i){
- if(activeItem?.images?.[i]){
-  $("modalArt").innerHTML=`<img src="${activeItem.images[i]}" alt="${activeItem.name}">`;
- }
-}
-
-function updateModalPrice(){
- if(!activeItem)return;
- const amount=Number($("modalPages").value||1);
- const price=getItemPrice(activeItem,amount);
-
- let message=formatPrice(price);
-
- if(activeItem.quantityPrices){
-  message=`${price} DA per unit · Total depends on quantity`;
- }
-
- $("modalPricePreview").textContent=message;
-}
-
-function closeProduct(){
- $("productModal").classList.remove("show");
-}
-
-function addToCart(){
- if(!activeItem)return;
-
- const qty=Math.max(1,Math.min(99,parseInt($("modalQty").value)||1));
- const amount=Number($("modalPages").value||1);
- const design=$("modalDesign").value;
- const details=$("modalCustomDesign").value.trim();
-
- const unitPrice=getItemPrice(activeItem,amount);
-
- const found=cart.find(x=>
-  x.id===activeItem.id&&
-  x.pages===amount&&
-  x.design===design&&
-  x.details===details
- );
-
- if(found){
-  found.qty=Math.min(99,found.qty+qty);
- }else{
-  cart.push({
-   ...activeItem,
-   pages:amount,
-   qty,
-   design,
-   details,
-   price:unitPrice
-  });
- }
-
- closeProduct();
- renderCart();
-}
-
-function changeQty(i,d){
- const x=cart[i];
- if(!x)return;
- x.qty+=d;
- if(x.qty<=0)cart.splice(i,1);
- renderCart();
-}
-
-function removeItem(i){
- cart.splice(i,1);
- renderCart();
-}
-
-function getCartLinePrice(x){
- if(x.price===null)return null;
- return x.price*x.qty;
-}
-
+function addToCart(i){cart.push(i);document.getElementById("cartCount").textContent=cart.length}
+function openCart(){renderCart();document.getElementById("cartModal").style.display="flex"}
+function closeCart(){document.getElementById("cartModal").style.display="none"}
 function renderCart(){
- $("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);
-
- if(!cart.length){
-  $("cartItems").className="cart-empty";
-  $("cartItems").textContent="Your cart is empty.";
-  $("cartTotal").textContent="0 DA";
-  return;
- }
-
- $("cartItems").className="";
-
- $("cartItems").innerHTML=cart.map((x,i)=>{
-  const total=getCartLinePrice(x);
-  return `<div class="cart-line">
-   <div>
-    <strong>${x.icon||"📒"} ${x.name}</strong>
-    <small>
-     ${x.pages} pages / units · ${x.design}
-     ${x.details?"· "+x.details:""}
-     · ${formatPrice(x.price)}
-     ${total===null?"":" · Total: "+formatPrice(total)}
-    </small>
-   </div>
-   <div class="qty">
-    <button onclick="changeQty(${i},-1)">−</button>
-    <span>${x.qty}</span>
-    <button onclick="changeQty(${i},1)">+</button>
-    <button class="remove" onclick="removeItem(${i})">×</button>
-   </div>
-  </div>`;
- }).join("");
-
- const allPriced=cart.every(x=>x.price!==null);
- const total=cart.reduce((s,x)=>s+(x.price===null?0:x.price*x.qty),0);
-
- $("cartTotal").textContent=allPriced
-  ?`${total.toLocaleString("fr-DZ")} DA`
-  :"Some items have no listed price";
+ let el=document.getElementById("cartItems");
+ if(!cart.length){el.innerHTML='<div class="empty">السلة فارغة حاليًا</div>';document.getElementById("cartTotal").textContent="";return}
+ el.innerHTML=cart.map((i,n)=>`<div class="cartline"><span>${products[i].name} — ${products[i].price}</span><button onclick="removeItem(${n})">حذف</button></div>`).join("");
+ document.getElementById("cartTotal").textContent=`عدد المنتجات: ${cart.length} (السعر النهائي يؤكد بعد تحديد الكميات والتفاصيل)`;
 }
-
-function goToOrder(){
- $("order").scrollIntoView({behavior:"smooth"});
- $("navlinks").classList.remove("open");
+function removeItem(n){cart.splice(n,1);document.getElementById("cartCount").textContent=cart.length;renderCart()}
+async function copyOrder(){
+ if(!cart.length){alert("السلة فارغة");return}
+ let names=cart.map(i=>"• "+products[i].name+" — "+products[i].price).join("\n");
+ let msg="طلب جديد من STUDIO IMPRESSION\nالاسم: "+document.getElementById("custName").value+"\nالمنطقة: "+document.getElementById("custPlace").value+"\nالمنتجات:\n"+names+"\nملاحظات: "+document.getElementById("custNote").value;
+ try{await navigator.clipboard.writeText(msg);alert("تم نسخ الطلب. الصقيه في رسالة إنستغرام.");}catch(e){prompt("انسخي تفاصيل الطلب:",msg)}
 }
-
-function closeThank(){
- $("thankModal").classList.remove("show");
-}
-
-/* ADMIN */
-function openAdmin(){
- if(prompt("Enter admin PIN:")!==ADMIN_PIN)return alert("Wrong PIN");
- adminUnlocked=true;
- $("adminPanel").classList.add("show");
- renderAdmin();
- $("adminPanel").scrollIntoView({behavior:"smooth"});
-}
-
-function closeAdmin(){
- $("adminPanel").classList.remove("show");
-}
-
-function renderAdmin(){
- if(!adminUnlocked)return;
-
- const opts=Object.values(store.folders).map(f=>
-  `<option value="${f.id}">${f.title} (${f.id})</option>`
- ).join("");
-
- $("admParentFolder").innerHTML=opts;
- $("admItemFolder").innerHTML=opts;
-
- $("adminItemsTbody").innerHTML=store.items.map((it,i)=>
-  `<tr>
-   <td>${it.folder}</td>
-   <td>${it.name}</td>
-   <td>${JSON.stringify(it.priceByAmount||{})}</td>
-   <td>${(it.images||[]).length}</td>
-   <td><button class="small-btn" onclick="adminDelItem(${i})">Delete</button></td>
-  </tr>`
- ).join("");
-}
-
-function adminSaveFolder(){
- const parent=$("admParentFolder").value;
- const title=$("admNewFolderName").value.trim();
- const bgColor=$("admFolderColor").value;
- const bgImage=$("admFolderImage").value.trim();
-
- if(title){
-  const id=title.toLowerCase().replace(/[^a-z0-9]+/g,"_")+"_"+Date.now().toString().slice(-3);
-  store.folders[id]={id,title,parent,bgColor,bgImage,icon:"📁"};
-  currentFolder=id;
- }else if(store.folders[parent]){
-  store.folders[parent].bgColor=bgColor;
-  store.folders[parent].bgImage=bgImage;
- }
-
- saveStore();
- renderFolderView();
- renderAdmin();
- $("admNewFolderName").value="";
- alert("Saved");
-}
-
-function adminAddItem(){
- const folder=$("admItemFolder").value;
- const name=$("admItemName").value.trim();
- if(!name)return alert("Name required");
-
- const pageOptions=($("admItemPages").value||"1")
-  .split(",").map(n=>Number(n.trim())).filter(n=>n>0);
-
- const priceByAmount={};
-
- ($("admItemPrices").value||"").split(",").forEach(pair=>{
-  const [k,v]=pair.split(":").map(s=>s?.trim());
-  const nk=Number(k),nv=Number(v);
-  if(nk>0&&nv>=0)priceByAmount[nk]=nv;
- });
-
- const images=($("admItemImages").value||"")
-  .split(",").map(s=>s.trim()).filter(Boolean);
-
- store.items.push({
-  id:Date.now(),
-  folder,
-  name,
-  icon:"📒",
-  desc:"",
-  images,
-  pageOptions:pageOptions.length?pageOptions:[1],
-  priceByAmount
- });
-
- saveStore();
- renderFolderView();
- renderAdmin();
-
- ["admItemName","admItemPages","admItemPrices","admItemImages"]
-  .forEach(id=>$(id).value="");
-}
-
-function adminDelItem(i){
- store.items.splice(i,1);
- saveStore();
- renderFolderView();
- renderAdmin();
-}
-
-function exportStore(){
- const b=new Blob([JSON.stringify(store,null,2)],{type:"application/json"});
- const a=document.createElement("a");
- a.href=URL.createObjectURL(b);
- a.download="studio-impression-folders.json";
- a.click();
-}
-
-function resetStore(){
- if(!confirm("Reset all products and folders to the original default list?"))return;
- localStorage.removeItem(STORE_KEY);
- store={folders:{...defaultTree},items:[...defaultItems]};
- currentFolder="root";
- renderFolderView();
- renderAdmin();
-}
-
-/* ORDER SUBMIT */
-$("orderForm").addEventListener("submit",async e=>{
- e.preventDefault();
-
- if(!cart.length)return alert("Cart is empty");
-
- const email=$("email").value.trim();
- const phone2=$("phone2").value.trim();
-
- if(!phone2&&!email){
-  alert("Please enter a second phone number or an email address.");
-  return;
- }
-
- const btn=$("submitBtn");
- btn.disabled=true;
- btn.classList.add("loading");
-
- try{
-  const files=Array.from($("referenceImages").files||[]);
-  const paths=[];
-
-  for(const f of files){
-   const ext=f.type==="image/png"?"png":f.type==="image/webp"?"webp":"jpg";
-   const p=`orders/${crypto.randomUUID()}.${ext}`;
-
-   const {error}=await supabaseClient.storage
-    .from(ORDER_BUCKET)
-    .upload(p,f,{contentType:f.type,upsert:false});
-
-   if(error)throw error;
-   paths.push(p);
-  }
-
-  const allPriced=cart.every(x=>x.price!==null);
-
-  const payload={
-   first_name:$("firstName").value.trim(),
-   last_name:$("lastName").value.trim(),
-   customer_name:`${$("firstName").value.trim()} ${$("lastName").value.trim()}`,
-   phone:$("phone").value.trim(),
-   phone2:phone2||null,
-   wilaya:$("wilaya").value,
-   address:$("address").value.trim()||null,
-   delivery_method:$("delivery").value,
-   notes:[
-    $("notes").value.trim(),
-    email?`Email: ${email}`:""
-   ].filter(Boolean).join("\n")||null,
-
-   items:cart.map(x=>({
-    id:x.id,
-    name:x.name,
-    folder:x.folder,
-    pages:x.pages,
-    qty:x.qty,
-    design:x.design,
-    details:x.details||null,
-    unit_price:x.price,
-    line_total:x.price===null?null:x.price*x.qty
-   })),
-
-   total:allPriced
-    ?cart.reduce((s,x)=>s+x.price*x.qty,0)
-    :0,
-
-   reference_image_paths:paths,
-   status:"new"
-  };
-
-  const {error}=await supabaseClient.from("orders").insert([payload]);
-  if(error)throw error;
-
-  cart=[];
-  renderCart();
-  e.target.reset();
-  $("thankModal").classList.add("show");
-
- }catch(err){
-  alert("ERROR: "+(err?.message||"Check your Supabase settings"));
- }finally{
-  btn.disabled=false;
-  btn.classList.remove("loading");
- }
-});
-
-/* WILAYAS */
-wilayas.forEach(w=>{
- const o=document.createElement("option");
- o.value=w;
- o.textContent=w;
- $("wilaya").appendChild(o);
-});
-
-/* START */
-renderFolderView();
-renderCart();
+renderFilters();renderProducts();
 </script>
+</body></html>
