@@ -148,8 +148,12 @@ footer p{font-size:11px;color:#999;margin-top:12px}
    <div class="product-info"><h3>Logo &amp; Carte Visite</h3><p>شعارات وبطاقات زيارة بتصاميم أنيقة لهويتك.</p><button class="order-button" onclick="openLogoVisite()">اكتشفي المجموعة</button></div>
   </article>
   <article class="product">
-   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_17b36f84.jpg" alt="To do list" loading="eager" onerror='this.outerHTML="&lt;div class=planner-image-error&gt;عذراً، هذا المنتج غير متوفر حالياً في المتجر.&lt;/div&gt;"'></div>
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_17b36f84.jpg" alt="To do list" loading="eager" onerror='this.style.display="none"'></div>
    <div class="product-info"><h3>To Do List</h3><p>كراس لتنظيم مهامك اليومية — 35 صفحة.</p><p class="product-price">250 دج للكراس</p><button class="order-button" onclick="openTodoList()">اكتشفي المجموعة</button></div>
+  </article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/e63e4c226d906f5dd4546b0ae513d04e.jpg" alt="Calendar" loading="eager" onerror='this.style.display="none"'></div>
+   <div class="product-info"><h3>Calendar</h3><p>تقويم بتصاميم متنوعة لتنظيم أيامك.</p><p class="product-price">320 دج</p><button class="order-button" onclick="openCalendar()">اكتشفي المجموعة</button></div>
   </article>
  </div>
 </section>
@@ -188,6 +192,14 @@ footer p{font-size:11px;color:#999;margin-top:12px}
   <div class="coloring-top"><h2>To Do List</h2><button class="coloring-close" onclick="closeTodoList()">إغلاق ✕</button></div>
   <p class="planner-note">كراس To Do List يحتوي على 35 صفحة — السعر: 250 دج.</p>
   <div class="coloring-grid" id="todoGrid"></div>
+ </div>
+</div>
+
+<div class="coloring-modal" id="calendarModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>Calendar</h2><button class="coloring-close" onclick="closeCalendar()">إغلاق ✕</button></div>
+  <p class="planner-note">السعر: 320 دج.</p>
+  <div class="coloring-grid" id="calendarGrid"></div>
  </div>
 </div>
 
@@ -312,7 +324,7 @@ function openTodoList(){
  const grid=document.getElementById("todoGrid");
  grid.innerHTML=todoImages.map((file,index)=>`
   <div class="coloring-item">
-   <img src="${todoBase+file}" alt="To Do List design ${index+1}" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div class=\"planner-image-error\">عذراً، هذا المنتج غير متوفر حالياً في المتجر.</div>')">
+   <img src="${todoBase+file}" alt="To Do List design ${index+1}" loading="eager" decoding="async" onerror="this.style.display='none'">
    <strong>250 دج</strong>
    <p class="planner-note">35 صفحة</p>
    <button class="order-button" onclick="openOrder('To Do List - 35 صفحة - 250 دج - تصميم ${index+1}')">اطلبي هذا الكراس</button>
@@ -321,6 +333,32 @@ function openTodoList(){
 }
 function closeTodoList(){document.getElementById("todoModal").style.display="none"}
 document.getElementById("todoModal").addEventListener("click",function(e){if(e.target===this)closeTodoList()});
+
+const calendarBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+const calendarImages=[
+ "calendar/d1c6b52deda02a92b588bc551bc93162.jpg",
+ "calendar/9a5bd85a258bd7dc4d4eeabfdcde2804.jpg",
+ "calendar/937d6020ab507c90872afe6fd8acecdf.jpg",
+ "calendar/8abe51f9d11bcb6edc72fb1ff647f38b.jpg",
+ "calendar/805039dc720743793c6569b46f297197.jpg",
+ "calendar/6c04fdcbb15c771708c31c266e6521d7.jpg",
+ "calendar/594bfe92893f2542340e3953f2a48b14.jpg",
+ "calendar/54e99a7760eafdfd86b223cb3a3815c9.jpg",
+ "calendar/528663746b5a2cfba5a0e5389fc70292.jpg",
+ "calendar/47879f3515b3f2507752a802b215604f.jpg"
+];
+function openCalendar(){
+ const grid=document.getElementById("calendarGrid");
+ grid.innerHTML=calendarImages.map((file,index)=>`
+  <div class="coloring-item">
+   <img src="${calendarBase+file}" alt="Calendar design ${index+1}" loading="eager" decoding="async" onerror="this.style.display='none'">
+   <strong>320 دج</strong>
+   <button class="order-button" onclick="openOrder('Calendar - 320 دج - تصميم ${index+1}')">اطلبي هذا التصميم</button>
+  </div>`).join("");
+ document.getElementById("calendarModal").style.display="flex";
+}
+function closeCalendar(){document.getElementById("calendarModal").style.display="none"}
+document.getElementById("calendarModal").addEventListener("click",function(e){if(e.target===this)closeCalendar()});
 
 const lvBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
 const lvGroups={
@@ -351,7 +389,7 @@ function showLogoVisiteHome(){
 }
 function showLogoVisiteGallery(key){
  const item=lvGroups[key];
- document.getElementById("logoVisiteContent").innerHTML=`<button class="planner-back" onclick="showLogoVisiteHome()">رجوع</button><h3 style="margin-top:15px">${item.title}</h3><p class="planner-note">${item.price}</p><div class="coloring-grid">${item.images.map((file,i)=>`<div class="coloring-item"><img src="${lvBase+file}" alt="${item.title} ${i+1}" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div class=\"planner-image-error\">عذراً، هذا المنتج غير متوفر حالياً في المتجر.</div>')"><strong>${item.price}</strong><button class="order-button" onclick="openOrder('${item.title} - تصميم ${i+1} - ${item.price}')">اطلبي هذا التصميم</button></div>`).join("")}</div>`;
+ document.getElementById("logoVisiteContent").innerHTML=`<button class="planner-back" onclick="showLogoVisiteHome()">رجوع</button><h3 style="margin-top:15px">${item.title}</h3><p class="planner-note">${item.price}</p><div class="coloring-grid">${item.images.map((file,i)=>`<div class="coloring-item"><img src="${lvBase+file}" alt="${item.title} ${i+1}" loading="eager" decoding="async" onerror="this.style.display='none'"><strong>${item.price}</strong><button class="order-button" onclick="openOrder('${item.title} - تصميم ${i+1} - ${item.price}')">اطلبي هذا التصميم</button></div>`).join("")}</div>`;
 }
 document.getElementById("logoVisiteModal").addEventListener("click",function(e){if(e.target===this)closeLogoVisite()});
 
@@ -417,7 +455,7 @@ function showPlannerType(type){
  plannerSelected={title:data.title,price:0,pages:"",custom:false};
  plannerCustomImage=null;
  document.getElementById("plannerTitle").textContent=data.title;
- const images=data.images.map((src,index)=>`<div class="planner-image-wrap"><img src="${plannerImage(src)}" alt="${data.title} - ${index+1}" loading="eager" decoding="async" onerror="this.parentElement.innerHTML='&lt;div class=planner-image-error&gt;عذراً، هذا المنتج غير متوفر حالياً في المتجر.&lt;/div&gt;'"></div>`).join("");
+ const images=data.images.map((src,index)=>`<div class="planner-image-wrap"><img src="${plannerImage(src)}" alt="${data.title} - ${index+1}" loading="eager" decoding="async" onerror="this.style.display='none'"></div>`).join("");
  const options=Object.keys(data.prices).map(pages=>`<option value="${pages}">${pages} صفحة</option>`).join("");
  const backAction=(type==="normal"||type==="super")?"showVictorian()":"showPlannerHome()";
  document.getElementById("plannerContent").innerHTML=`
