@@ -103,6 +103,7 @@ footer p{font-size:11px;color:#999;margin-top:12px}
 @media(max-width:750px){header{flex-direction:column;gap:15px}nav{gap:13px;justify-content:center}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr}section{padding:60px 6%}.product-image{height:240px}}
 @media(max-width:500px){.planner-grid,.planner-gallery{grid-template-columns:1fr}.planner-card img{height:220px}}
 @media(max-width:380px){.categories{grid-template-columns:1fr}}
+.product-price{font-weight:700;color:#b56f89;margin:8px 0;}
 </style>
 </head>
 <body>
@@ -138,13 +139,17 @@ footer p{font-size:11px;color:#999;margin-top:12px}
    <div class="product-info"><h3>Coloring Book</h3><p>اكتشفي صفحات التلوين واختاري تصميمك المفضل.</p><button class="order-button" onclick="openColoringBook()">اكتشفي المجموعة</button></div>
   </article>
   <article class="product">
-   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" alt="Writing on clothes" onerror="this.outerHTML='&lt;div class=\"planner-image-error\"&gt;عذراً، هذه الخدمة ليست متوفرة في المتجر الآن.&lt;/div&gt;'"></div>
+   <div class="product-image"><div class="planner-image-error">عذراً، هذه الخدمة ليست متوفرة في المتجر الآن.</div></div>
    <div class="product-info"><h3>Writing on Clothes</h3><p>كتابة وتخصيص الملابس بعبارات وتصاميم مميزة.</p><button class="order-button" onclick="openClothes()">اكتشفي المجموعة</button></div>
   </article>
   <article class="product"><div class="product-image">05</div><div class="product-info"><h3>ملصقات مخصصة</h3><p>ملصقات تحمل اسمك وهويتك الخاصة.</p><button class="order-button" onclick="openOrder('ملصقات مخصصة')">اطلبي الآن</button></div></article>
   <article class="product">
    <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" alt="Logo and Carte Visite"></div>
    <div class="product-info"><h3>Logo &amp; Carte Visite</h3><p>شعارات وبطاقات زيارة بتصاميم أنيقة لهويتك.</p><button class="order-button" onclick="openLogoVisite()">اكتشفي المجموعة</button></div>
+  </article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_17b36f84.jpg" alt="To do list" loading="eager" onerror='this.outerHTML="&lt;div class=planner-image-error&gt;عذراً، هذا المنتج غير متوفر حالياً في المتجر.&lt;/div&gt;"'></div>
+   <div class="product-info"><h3>To Do List</h3><p>كراس لتنظيم مهامك اليومية — 35 صفحة.</p><p class="product-price">250 دج للكراس</p><button class="order-button" onclick="openTodoList()">اكتشفي المجموعة</button></div>
   </article>
  </div>
 </section>
@@ -177,6 +182,14 @@ footer p{font-size:11px;color:#999;margin-top:12px}
  </div>
 </div>
 
+
+<div class="coloring-modal" id="todoModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>To Do List</h2><button class="coloring-close" onclick="closeTodoList()">إغلاق ✕</button></div>
+  <p class="planner-note">كراس To Do List يحتوي على 35 صفحة — السعر: 250 دج.</p>
+  <div class="coloring-grid" id="todoGrid"></div>
+ </div>
+</div>
 
 <div class="coloring-modal" id="logoVisiteModal">
  <div class="coloring-box">
@@ -285,6 +298,30 @@ function closeClothes(){document.getElementById("clothesModal").style.display="n
 document.getElementById("clothesModal").addEventListener("click",function(e){if(e.target===this)closeClothes()});
 
 
+const todoBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+const todoImages=[
+ "To%20do%20list/044cbfbe0681029c10b44559af3057fb.jpg",
+ "To%20do%20list/7661e16299f8513d82f19cd7a2616c63%20(1).jpg",
+ "To%20do%20list/86d2b3d981055b4f45bca0f9a9248e0b.jpg",
+ "To%20do%20list/ab974e14e341632e0934aee42d1a1f56.jpg",
+ "To%20do%20list/b313db89020ec07a226b7a499229f485%20(1).jpg",
+ "To%20do%20list/f6654972d7ca7e3f89b7d6e26ad80cd4.jpg",
+ "To%20do%20list/IMG-20261219-WA0071(1).jpg"
+];
+function openTodoList(){
+ const grid=document.getElementById("todoGrid");
+ grid.innerHTML=todoImages.map((file,index)=>`
+  <div class="coloring-item">
+   <img src="${todoBase+file}" alt="To Do List design ${index+1}" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div class=\"planner-image-error\">عذراً، هذا المنتج غير متوفر حالياً في المتجر.</div>')">
+   <strong>250 دج</strong>
+   <p class="planner-note">35 صفحة</p>
+   <button class="order-button" onclick="openOrder('To Do List - 35 صفحة - 250 دج - تصميم ${index+1}')">اطلبي هذا الكراس</button>
+  </div>`).join("");
+ document.getElementById("todoModal").style.display="flex";
+}
+function closeTodoList(){document.getElementById("todoModal").style.display="none"}
+document.getElementById("todoModal").addEventListener("click",function(e){if(e.target===this)closeTodoList()});
+
 const lvBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
 const lvGroups={
  logo:{title:"Logo",cover:"Logo%20%26%20Cart%20Visite/image_784ee9ba.jpg",price:"15 دج للوحدة",images:[
@@ -294,7 +331,6 @@ const lvGroups={
   "Logo%20%26%20Cart%20Visite/Logo/beb4aa81e3ec0a665131ce27b9196df4.jpg",
   "Logo%20%26%20Cart%20Visite/Logo/1ad2ed920eff08321ac5e94bc7f5e410.jpg"]},
  carte:{title:"Carte visite",cover:"Logo%20%26%20Cart%20Visite/image_79f191bc.jpg",price:"30 دج للوحدة | عند طلب أكثر من 50 نسخة: 20 دج للوحدة",images:[
-  "Logo%20%26%20Cart%20Visite/Carte%20visite/Screenshot_2026-12-17-09-45-17-25_1c337646f29875672b5a61192b9010f9.jpg",
   "Logo%20%26%20Cart%20Visite/Carte%20visite/image_79f191bc.jpg",
   "Logo%20%26%20Cart%20Visite/Carte%20visite/design_21x27cm_one_copy.png"]},
  combo:{title:"Carte visite & Logo",cover:"Logo%20%26%20Cart%20Visite/c82ed3cf3faab69ef56e6638a16b2d5e%20(1).jpg",price:"السعر حسب الطلب",images:[
