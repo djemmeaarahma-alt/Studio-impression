@@ -152,8 +152,12 @@ footer p{font-size:11px;color:#999;margin-top:12px}
    <div class="product-info"><h3>To Do List</h3><p>كراس لتنظيم مهامك اليومية — 35 صفحة.</p><p class="product-price">250 دج للكراس</p><button class="order-button" onclick="openTodoList()">اكتشفي المجموعة</button></div>
   </article>
   <article class="product">
-   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/e63e4c226d906f5dd4546b0ae513d04e.jpg" alt="Calendar" loading="eager" onerror='this.style.display="none"'></div>
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/e63e4c226d906f5dd4546b0ae513d04e.jpg" alt="Calendar" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Calendar</div>"'></div>
    <div class="product-info"><h3>Calendar</h3><p>تقويم بتصاميم متنوعة لتنظيم أيامك.</p><p class="product-price">320 دج</p><button class="order-button" onclick="openCalendar()">اكتشفي المجموعة</button></div>
+  </article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_57776cfb.jpg" alt="Study" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Study</div>"'></div>
+   <div class="product-info"><h3>Study</h3><p>دفاتر وأدوات تساعدك على تنظيم الدراسة.</p><button class="order-button" onclick="openStudy()">اكتشفي المجموعة</button></div>
   </article>
  </div>
 </section>
@@ -200,6 +204,14 @@ footer p{font-size:11px;color:#999;margin-top:12px}
   <div class="coloring-top"><h2>Calendar</h2><button class="coloring-close" onclick="closeCalendar()">إغلاق ✕</button></div>
   <p class="planner-note">السعر: 320 دج.</p>
   <div class="coloring-grid" id="calendarGrid"></div>
+ </div>
+</div>
+
+<div class="coloring-modal" id="studyModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>Study</h2><button class="coloring-close" onclick="closeStudy()">إغلاق ✕</button></div>
+  <p class="planner-note">اختاري التصميم والسعر المناسب لك.</p>
+  <div class="coloring-grid" id="studyGrid"></div>
  </div>
 </div>
 
@@ -349,16 +361,43 @@ const calendarImages=[
 ];
 function openCalendar(){
  const grid=document.getElementById("calendarGrid");
- grid.innerHTML=calendarImages.map((file,index)=>`
-  <div class="coloring-item">
-   <img src="${calendarBase+file}" alt="Calendar design ${index+1}" loading="eager" decoding="async" onerror="this.style.display='none'">
-   <strong>320 دج</strong>
-   <button class="order-button" onclick="openOrder('Calendar - 320 دج - تصميم ${index+1}')">اطلبي هذا التصميم</button>
-  </div>`).join("");
+ grid.innerHTML=calendarImages.map((file,index)=>{
+  const price=index===calendarImages.length-1?400:320;
+  return `<div class="coloring-item">
+   <img src="${calendarBase+file}" alt="Calendar design ${index+1}" loading="eager" decoding="async" onerror="this.outerHTML='<div class=\"planner-image-error\">تعذر عرض الصورة</div>'">
+   <strong>${price} دج</strong>
+   <button class="order-button" onclick="openOrder('Calendar - ${price} دج - تصميم ${index+1}')">اطلبي هذا التصميم</button>
+  </div>`;
+ }).join("");
  document.getElementById("calendarModal").style.display="flex";
 }
 function closeCalendar(){document.getElementById("calendarModal").style.display="none"}
 document.getElementById("calendarModal").addEventListener("click",function(e){if(e.target===this)closeCalendar()});
+
+const studyBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+const studyItems=[
+ {file:"Study/image_d1e9b7a4.jpg",price:400,detail:"35 صفحة"},
+ {file:"Study/image_bc5895d0%20(1).jpg",price:50,detail:"للوحدة"},
+ {file:"Study/image_af612148.jpg",price:500,detail:"30 صفحة"},
+ {file:"Study/image_2d79499d.jpg",price:250,detail:""},
+ {file:"Study/image_1f9c9bd7.jpg",price:400,detail:""},
+ {file:"Study/image_17b36f84.jpg",price:null,detail:""}
+];
+function openStudy(){
+ const grid=document.getElementById("studyGrid");
+ grid.innerHTML=studyItems.map((item,index)=>{
+  const priceLabel=item.price===null?"السعر حسب الطلب":`${item.price} دج${item.detail?" — "+item.detail:""}`;
+  const orderLabel=item.price===null?"Study - التصميم 6 - السعر حسب الطلب":`Study - ${item.price} دج - تصميم ${index+1}${item.detail?" - "+item.detail:""}`;
+  return `<div class="coloring-item">
+   <img src="${studyBase+item.file}" alt="Study design ${index+1}" loading="eager" decoding="async" onerror="this.outerHTML='<div class=\"planner-image-error\">تعذر عرض الصورة</div>'">
+   <strong>${priceLabel}</strong>
+   <button class="order-button" onclick="openOrder('${orderLabel}')">اطلبي هذا التصميم</button>
+  </div>`;
+ }).join("");
+ document.getElementById("studyModal").style.display="flex";
+}
+function closeStudy(){document.getElementById("studyModal").style.display="none"}
+document.getElementById("studyModal").addEventListener("click",function(e){if(e.target===this)closeStudy()});
 
 const lvBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
 const lvGroups={
