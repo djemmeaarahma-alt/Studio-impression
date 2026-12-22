@@ -77,6 +77,9 @@ footer p{font-size:11px;color:#999;margin-top:12px}
 .planner-card h3{font-size:15px;margin-top:10px}
 .planner-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
 .planner-gallery img{width:100%;height:220px;object-fit:cover;border:1px solid #eee8ea;border-radius:5px;cursor:zoom-in}
+.planner-image-wrap{min-width:0;min-height:180px}
+.planner-image-wrap img{display:block}
+.planner-image-error{min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;background:var(--pink-light);border:1px dashed var(--pink-dark);color:#96717c;font-size:13px;line-height:2;border-radius:5px}
 .planner-price-area{margin-top:20px;padding:18px;background:var(--pink-light);text-align:center}
 .planner-price-area select{width:100%;padding:12px;border:1px solid #e6d4da;background:white;font-family:inherit;margin:10px 0}
 .planner-price{font-size:23px;color:var(--pink-dark);font-weight:700}
@@ -85,6 +88,18 @@ footer p{font-size:11px;color:#999;margin-top:12px}
 .custom-upload input{width:100%;margin-top:12px}
 .custom-preview{width:100%;max-height:250px;object-fit:contain;margin-top:12px;display:none}
 .planner-order{display:block;width:100%;border:0;background:var(--pink-dark);color:white;padding:13px;margin-top:18px;font-family:inherit;cursor:pointer}
+
+.coloring-modal{display:none;position:fixed;inset:0;z-index:95;background:#292629bb;padding:15px;align-items:center;justify-content:center}
+.coloring-box{background:#fff;width:100%;max-width:850px;max-height:92vh;overflow-y:auto;padding:22px;border-radius:10px}
+.coloring-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.coloring-top h2{font-size:21px}
+.coloring-close{border:0;background:var(--pink-light);color:var(--pink-dark);padding:9px 14px;cursor:pointer;font-family:inherit}
+.coloring-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.coloring-item{border:1px solid #eee8ea;padding:10px;text-align:center}
+.coloring-item img{width:100%;height:230px;object-fit:contain;background:var(--pink-light);display:block}
+.coloring-item strong{display:block;color:var(--pink-dark);font-size:19px;margin-top:8px}
+@media(max-width:500px){.coloring-grid{grid-template-columns:1fr}.coloring-item img{height:260px}}
+
 @media(max-width:750px){header{flex-direction:column;gap:15px}nav{gap:13px;justify-content:center}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr}section{padding:60px 6%}.product-image{height:240px}}
 @media(max-width:500px){.planner-grid,.planner-gallery{grid-template-columns:1fr}.planner-card img{height:220px}}
 @media(max-width:380px){.categories{grid-template-columns:1fr}}
@@ -118,7 +133,11 @@ footer p{font-size:11px;color:#999;margin-top:12px}
  <div class="products">
   <article class="product"><div class="product-image">01</div><div class="product-info"><h3>دفاتر أنيقة</h3><p>دفاتر بتصاميم مميزة للدراسة والتنظيم.</p><button class="order-button" onclick="openOrder('دفاتر أنيقة')">اطلبي الآن</button></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg" alt="Planner 2027"></div><div class="product-info"><h3>Planner 2027</h3><p>خططي لعامك واجمعي أجمل ذكرياتك.</p><button class="order-button" onclick="openPlanner()">اكتشفي المجموعة</button></div></article>
-  <article class="product"><div class="product-image">03</div><div class="product-info"><h3>ملصقات مخصصة</h3><p>ملصقات تحمل اسمك وهويتك الخاصة.</p><button class="order-button" onclick="openOrder('ملصقات مخصصة')">اطلبي الآن</button></div></article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/0502729202911e12c629d2bbac1ab39c.jpg" alt="Coloring Book"></div>
+   <div class="product-info"><h3>Coloring Book</h3><p>اكتشفي صفحات التلوين واختاري تصميمك المفضل.</p><button class="order-button" onclick="openColoringBook()">اكتشفي المجموعة</button></div>
+  </article>
+  <article class="product"><div class="product-image">04</div><div class="product-info"><h3>ملصقات مخصصة</h3><p>ملصقات تحمل اسمك وهويتك الخاصة.</p><button class="order-button" onclick="openOrder('ملصقات مخصصة')">اطلبي الآن</button></div></article>
  </div>
 </section>
 <section class="about" id="about"><h2>STUDIO IMPRESSION</h2><div class="underline"></div><p>نؤمن أن كل فكرة تستحق أن ترى النور. لذلك نجمع بين الإبداع والدقة لنقدم تصاميم ومنتجات مطبوعة تحمل لمسة خاصة.</p></section>
@@ -133,6 +152,13 @@ footer p{font-size:11px;color:#999;margin-top:12px}
  <div class="planner-top"><h2 id="plannerTitle">Planner 2027</h2><button class="planner-close" onclick="closePlanner()">إغلاق ✕</button></div>
  <div id="plannerContent"></div>
 </div></div>
+
+<div class="coloring-modal" id="coloringModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>Coloring Book</h2><button class="coloring-close" onclick="closeColoringBook()">إغلاق ✕</button></div>
+  <div class="coloring-grid" id="coloringGrid"></div>
+ </div>
+</div>
 
 <div class="order-modal" id="orderModal"><div class="order-box">
  <h2>تأكيد طلبك</h2><p class="form-intro">املئي معلوماتك لإرسال طلبك عبر WhatsApp</p>
@@ -181,6 +207,28 @@ document.getElementById("orderForm").addEventListener("submit",function(e){
  window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
 });
 
+const coloringBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+const coloringPages=[
+ {file:"coloring%20book/bb0878f913076d29d5f43aeb124d6e9e.jpg",price:250},
+ {file:"coloring%20book/9b53d9ee8a47f0c8ca2daf7590c7cb52.jpg",price:250},
+ {file:"coloring%20book/7e5a3fa93d151c2001f3f431d806c328.jpg",price:250},
+ {file:"coloring%20book/624eeb531d75bbe1e5fb3c1f15d55998.jpg",price:250},
+ {file:"coloring%20book/281699227804cc02fa9d968e0e0800f3.jpg",price:250},
+ {file:"coloring%20book/065682c61bd7e3abfcc5d3f4e75ac1be.jpg",price:350}
+];
+function openColoringBook(){
+ const grid=document.getElementById("coloringGrid");
+ grid.innerHTML=coloringPages.map((item,index)=>`
+  <div class="coloring-item">
+   <img src="${coloringBase+item.file}" alt="Coloring Book ${index+1}" loading="lazy" onerror="this.style.display='none'">
+   <strong>${item.price} دج</strong>
+   <button class="order-button" onclick="openOrder('Coloring Book - ${item.price} دج')">اطلبي هذه الصفحة</button>
+  </div>`).join("");
+ document.getElementById("coloringModal").style.display="flex";
+}
+function closeColoringBook(){document.getElementById("coloringModal").style.display="none"}
+document.getElementById("coloringModal").addEventListener("click",function(e){if(e.target===this)closeColoringBook()});
+
 const plannerBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
 let plannerSelected=null;
 let plannerCustomImage=null;
@@ -227,7 +275,7 @@ function showPlannerHome(){
  document.getElementById("plannerContent").innerHTML=html;
 }
 function plannerFolder(title,cover,action){
- return `<div class="planner-card" onclick="${action}"><img src="${plannerImage(cover)}" alt="${title}" loading="lazy"><h3>${title}</h3></div>`;
+ return `<div class="planner-card" onclick="${action}"><img src="${plannerImage(cover)}" alt="${title}" loading="eager"><h3>${title}</h3></div>`;
 }
 function showVictorian(){
  document.getElementById("plannerTitle").textContent="Victorian Planner";
@@ -243,7 +291,7 @@ function showPlannerType(type){
  plannerSelected={title:data.title,price:0,pages:"",custom:false};
  plannerCustomImage=null;
  document.getElementById("plannerTitle").textContent=data.title;
- const images=data.images.map(src=>`<img src="${plannerImage(src)}" alt="${data.title}" loading="lazy" onerror="this.style.display='none'">`).join("");
+ const images=data.images.map((src,index)=>`<div class="planner-image-wrap"><img src="${plannerImage(src)}" alt="${data.title} - ${index+1}" loading="eager" decoding="async" onerror="this.parentElement.innerHTML='&lt;div class=planner-image-error&gt;تعذر تحميل هذه الصورة. تحققي من رابطها في Supabase.&lt;/div&gt;'"></div>`).join("");
  const options=Object.keys(data.prices).map(pages=>`<option value="${pages}">${pages} صفحة</option>`).join("");
  const backAction=(type==="normal"||type==="super")?"showVictorian()":"showPlannerHome()";
  document.getElementById("plannerContent").innerHTML=`
