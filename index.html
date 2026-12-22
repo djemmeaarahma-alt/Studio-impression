@@ -79,7 +79,7 @@ footer p{font-size:11px;color:#999;margin-top:12px}
 .planner-gallery img{width:100%;height:220px;object-fit:cover;border:1px solid #eee8ea;border-radius:5px;cursor:zoom-in}
 .planner-image-wrap{min-width:0;min-height:180px}
 .planner-image-wrap img{display:block}
-.planner-image-error{min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;background:var(--pink-light);border:1px dashed var(--pink-dark);color:#96717c;font-size:13px;line-height:2;border-radius:5px}
+.planner-image-error{min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;background:linear-gradient(145deg,#fffafd,#f8edf1);border:1px solid #e9d5da;color:#9b7580;font-size:14px;font-weight:600;line-height:2;border-radius:10px}
 .planner-price-area{margin-top:20px;padding:18px;background:var(--pink-light);text-align:center}
 .planner-price-area select{width:100%;padding:12px;border:1px solid #e6d4da;background:white;font-family:inherit;margin:10px 0}
 .planner-price{font-size:23px;color:var(--pink-dark);font-weight:700}
@@ -142,6 +142,10 @@ footer p{font-size:11px;color:#999;margin-top:12px}
    <div class="product-info"><h3>Writing on Clothes</h3><p>كتابة وتخصيص الملابس بعبارات وتصاميم مميزة.</p><button class="order-button" onclick="openClothes()">اكتشفي المجموعة</button></div>
   </article>
   <article class="product"><div class="product-image">05</div><div class="product-info"><h3>ملصقات مخصصة</h3><p>ملصقات تحمل اسمك وهويتك الخاصة.</p><button class="order-button" onclick="openOrder('ملصقات مخصصة')">اطلبي الآن</button></div></article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" alt="Logo and Carte Visite"></div>
+   <div class="product-info"><h3>Logo &amp; Carte Visite</h3><p>شعارات وبطاقات زيارة بتصاميم أنيقة لهويتك.</p><button class="order-button" onclick="openLogoVisite()">اكتشفي المجموعة</button></div>
+  </article>
  </div>
 </section>
 <section class="about" id="about"><h2>STUDIO IMPRESSION</h2><div class="underline"></div><p>نؤمن أن كل فكرة تستحق أن ترى النور. لذلك نجمع بين الإبداع والدقة لنقدم تصاميم ومنتجات مطبوعة تحمل لمسة خاصة.</p></section>
@@ -170,6 +174,14 @@ footer p{font-size:11px;color:#999;margin-top:12px}
   <div class="coloring-top"><h2>Writing on Clothes</h2><button class="coloring-close" onclick="closeClothes()">إغلاق ✕</button></div>
   <p class="planner-note">اختاري التصميم الذي يعجبك، والسعر يحدد حسب الطلب.</p>
   <div class="coloring-grid" id="clothesGrid"></div>
+ </div>
+</div>
+
+
+<div class="coloring-modal" id="logoVisiteModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>Logo &amp; Carte Visite</h2><button class="coloring-close" onclick="closeLogoVisite()">إغلاق ✕</button></div>
+  <div id="logoVisiteContent"></div>
  </div>
 </div>
 
@@ -206,6 +218,14 @@ document.getElementById("orderForm").addEventListener("submit",function(e){
  const quantity=document.getElementById("quantity").value;
  const details=document.getElementById("orderDetails").value.trim();
  if(!name||!phone||!wilaya||!city||Number(quantity)<1){alert("يرجى ملء جميع المعلومات المطلوبة.");return}
+ let priceInfo="يحدد حسب الطلب";
+ const qty=Number(quantity);
+ if(product.startsWith("Carte visite -")){
+   const unitPrice=qty>50?20:30;
+   priceInfo=`${unitPrice} دج للوحدة، المجموع: ${unitPrice*qty} دج`;
+ }else if(product.startsWith("Logo -")){
+   priceInfo=`15 دج للوحدة، المجموع: ${15*qty} دج`;
+ }
  const message=`طلب جديد - STUDIO IMPRESSION
 
 المنتج: ${product}
@@ -214,6 +234,7 @@ document.getElementById("orderForm").addEventListener("submit",function(e){
 الولاية: ${wilaya}
 البلدية: ${city}
 الكمية: ${quantity}
+السعر التقديري: ${priceInfo}
 تفاصيل إضافية: ${details||"لا يوجد"}
 
 شكراً لثقتكم بنا.`;
@@ -254,7 +275,7 @@ function openClothes(){
  const grid=document.getElementById("clothesGrid");
  grid.innerHTML=clothesImages.map((file,index)=>`
   <div class="coloring-item">
-   <img src="${clothesBase+file}" alt="Writing on clothes ${index+1}" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div class=\"planner-image-error\">تعذر تحميل الصورة. تحققي من رابط Supabase.</div>')">
+   <img src="${clothesBase+file}" alt="Writing on clothes ${index+1}" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div class=\"planner-image-error\">عذراً، هذا المنتج غير متوفر حالياً في المتجر.</div>')">
    <strong>السعر حسب الطلب</strong>
    <button class="order-button" onclick="openOrder('Writing on Clothes - Design ${index+1} (السعر حسب الطلب)')">اطلبي هذا التصميم</button>
   </div>`).join("");
@@ -262,6 +283,41 @@ function openClothes(){
 }
 function closeClothes(){document.getElementById("clothesModal").style.display="none"}
 document.getElementById("clothesModal").addEventListener("click",function(e){if(e.target===this)closeClothes()});
+
+
+const lvBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+const lvGroups={
+ logo:{title:"Logo",cover:"Logo%20%26%20Cart%20Visite/image_784ee9ba.jpg",price:"15 دج للوحدة",images:[
+  "Logo%20%26%20Cart%20Visite/Logo/image_784ee9ba.jpg",
+  "Logo%20%26%20Cart%20Visite/Logo/image_68bc9d13.jpg",
+  "Logo%20%26%20Cart%20Visite/Logo/eb7ff33614553731d1755018f1f8c9d6.jpg",
+  "Logo%20%26%20Cart%20Visite/Logo/beb4aa81e3ec0a665131ce27b9196df4.jpg",
+  "Logo%20%26%20Cart%20Visite/Logo/1ad2ed920eff08321ac5e94bc7f5e410.jpg"]},
+ carte:{title:"Carte visite",cover:"Logo%20%26%20Cart%20Visite/image_79f191bc.jpg",price:"30 دج للوحدة | عند طلب أكثر من 50 نسخة: 20 دج للوحدة",images:[
+  "Logo%20%26%20Cart%20Visite/Carte%20visite/Screenshot_2026-12-17-09-45-17-25_1c337646f29875672b5a61192b9010f9.jpg",
+  "Logo%20%26%20Cart%20Visite/Carte%20visite/image_79f191bc.jpg",
+  "Logo%20%26%20Cart%20Visite/Carte%20visite/design_21x27cm_one_copy.png"]},
+ combo:{title:"Carte visite & Logo",cover:"Logo%20%26%20Cart%20Visite/c82ed3cf3faab69ef56e6638a16b2d5e%20(1).jpg",price:"السعر حسب الطلب",images:[
+  "Logo%20%26%20Cart%20Visite/Carte%20visite%20%26logo/Screenshot_2026-12-21-19-30-26-68_96b26121e545231a3c569311a54cda96.jpg",
+  "Logo%20%26%20Cart%20Visite/Carte%20visite%20%26logo/fbe9fe2794aecc4c620804dd64ae085e.jpg",
+  "Logo%20%26%20Cart%20Visite/Carte%20visite%20%26logo/e05d84beb721d251a6bfea0db22c781f.jpg",
+  "Logo%20%26%20Cart%20Visite/Carte%20visite%20%26logo/d3812c1462cca53fdc4780dca22b0b07.jpg",
+  "Logo%20%26%20Cart%20Visite/Carte%20visite%20%26logo/c82ed3cf3faab69ef56e6638a16b2d5e%20(1).jpg",
+  "Logo%20%26%20Cart%20Visite/Carte%20visite%20%26logo/45a606b4e63b299cd9165bd2f80dc056.jpg",
+  "Logo%20%26%20Cart%20Visite/Carte%20visite%20%26logo/292086de620bd4ce93ef9297c864ebac.jpg",
+  "Logo%20%26%20Cart%20Visite/Carte%20visite%20%26logo/11b775439a9f3dbb3b7c7ee66350d597.jpg"]}
+};
+function openLogoVisite(){showLogoVisiteHome();document.getElementById("logoVisiteModal").style.display="flex"}
+function closeLogoVisite(){document.getElementById("logoVisiteModal").style.display="none"}
+function showLogoVisiteHome(){
+ const content=document.getElementById("logoVisiteContent");
+ content.innerHTML=`<div class="planner-grid">${Object.entries(lvGroups).map(([key,item])=>`<div class="planner-card" onclick="showLogoVisiteGallery('${key}')"><img src="${lvBase+item.cover}" alt="${item.title}" loading="eager"><h3>${item.title}</h3><p>${item.price}</p></div>`).join("")}</div>`;
+}
+function showLogoVisiteGallery(key){
+ const item=lvGroups[key];
+ document.getElementById("logoVisiteContent").innerHTML=`<button class="planner-back" onclick="showLogoVisiteHome()">رجوع</button><h3 style="margin-top:15px">${item.title}</h3><p class="planner-note">${item.price}</p><div class="coloring-grid">${item.images.map((file,i)=>`<div class="coloring-item"><img src="${lvBase+file}" alt="${item.title} ${i+1}" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div class=\"planner-image-error\">عذراً، هذا المنتج غير متوفر حالياً في المتجر.</div>')"><strong>${item.price}</strong><button class="order-button" onclick="openOrder('${item.title} - تصميم ${i+1} - ${item.price}')">اطلبي هذا التصميم</button></div>`).join("")}</div>`;
+}
+document.getElementById("logoVisiteModal").addEventListener("click",function(e){if(e.target===this)closeLogoVisite()});
 
 const plannerBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
 let plannerSelected=null;
@@ -325,7 +381,7 @@ function showPlannerType(type){
  plannerSelected={title:data.title,price:0,pages:"",custom:false};
  plannerCustomImage=null;
  document.getElementById("plannerTitle").textContent=data.title;
- const images=data.images.map((src,index)=>`<div class="planner-image-wrap"><img src="${plannerImage(src)}" alt="${data.title} - ${index+1}" loading="eager" decoding="async" onerror="this.parentElement.innerHTML='&lt;div class=planner-image-error&gt;تعذر تحميل هذه الصورة. تحققي من رابطها في Supabase.&lt;/div&gt;'"></div>`).join("");
+ const images=data.images.map((src,index)=>`<div class="planner-image-wrap"><img src="${plannerImage(src)}" alt="${data.title} - ${index+1}" loading="eager" decoding="async" onerror="this.parentElement.innerHTML='&lt;div class=planner-image-error&gt;عذراً، هذا المنتج غير متوفر حالياً في المتجر.&lt;/div&gt;'"></div>`).join("");
  const options=Object.keys(data.prices).map(pages=>`<option value="${pages}">${pages} صفحة</option>`).join("");
  const backAction=(type==="normal"||type==="super")?"showVictorian()":"showPlannerHome()";
  document.getElementById("plannerContent").innerHTML=`
