@@ -165,6 +165,22 @@ footer p{font-size:11px;color:#999;margin-top:12px}
    <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2b08337fffd8352764e826a6ea685706.jpg" alt="Pour la grossesse" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Pour la grossesse</div>"'></div>
    <div class="product-info"><h3>Pour la grossesse</h3><p>مجموعة خاصة بفترة الحمل، بتصاميم لتنظيم ومتابعة هذه المرحلة.</p><button class="order-button" onclick="openPregnancy()">اكتشفي المجموعة</button></div>
   </article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/7160af88029092ffd8e8e5a9c1839f83.jpg" alt="Notebook design" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Notebook design</div>"'></div>
+   <div class="product-info"><h3>Notebook Design</h3><p>دفاتر بتصاميم متنوعة، اختاري الغلاف وعدد الصفحات.</p><p class="product-price">ابتداءً من 500 دج</p><button class="order-button" onclick="openNotebookDesign()">اكتشفي المجموعة</button></div>
+  </article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_d2149d9d.jpg" alt="Ramadan" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Ramadan</div>"'></div>
+   <div class="product-info"><h3>Ramadan</h3><p>مجموعة رمضانية بتصاميم متنوعة وأفكار مميزة.</p><p class="product-price">ابتداءً من 150 دج</p><button class="order-button" onclick="openRamadan()">اكتشفي المجموعة</button></div>
+  </article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/e2499cf1f5a11f1b6e336c16ba9e57d1.jpg" alt="Mes recettes" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Mes recettes</div>"'></div>
+   <div class="product-info"><h3>Mes recettes</h3><p>دفتر خاص لتجميع وصفاتك المفضلة وتنظيمها.</p><p class="product-price">350 دج</p><button class="order-button" onclick="openRecipes()">اكتشفي المجموعة</button></div>
+  </article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/1797606403444.jpg" alt="Professors and supervisors notebooks" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Professors &amp; Supervisors</div>"'></div>
+   <div class="product-info"><h3>Professors’ &amp; Supervisors’ Notebooks</h3><p>دفاتر مخصصة للأساتذة والمشرفين بتصاميم أنيقة.</p><p class="product-price">للطلب والاستفسار راسلونا عبر صفحاتنا.</p><button class="order-button" onclick="openProfessorNotebooks()">اكتشفي التصاميم</button></div>
+  </article>
  </div>
 </section>
 <section class="about" id="about"><h2>STUDIO IMPRESSION</h2><div class="underline"></div><p>نؤمن أن كل فكرة تستحق أن ترى النور. لذلك نجمع بين الإبداع والدقة لنقدم تصاميم ومنتجات مطبوعة تحمل لمسة خاصة.</p></section>
@@ -228,6 +244,43 @@ footer p{font-size:11px;color:#999;margin-top:12px}
   <p class="planner-note">Planner — تصاميم مجموعة الحمل.</p>
   <img class="pregnancy-planner-cover" src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Pour%20la%20grossesse/8c1da746e4b27ce45f908ddaae2c29e8.webp" alt="Planner cover" loading="eager" onerror="this.style.display='none'">
   <div class="coloring-grid" id="pregnancyGrid"></div>
+ </div>
+</div>
+
+<div class="coloring-modal" id="notebookDesignModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>Notebook Design</h2><button class="coloring-close" onclick="closeNotebookDesign()">إغلاق ✕</button></div>
+  <p class="planner-note">اختاري الغلاف والتصميم، ثم حددي عدد الصفحات. الأسعار موضحة أسفل الصور.</p>
+  <h3>الأغلفة</h3><div class="coloring-grid" id="notebookCoversGrid"></div>
+  <h3>التصاميم الداخلية</h3><div class="coloring-grid" id="notebookInsideGrid"></div>
+  <p class="planner-note"><strong>الأسعار:</strong> 100 صفحة: 500 دج — 150 صفحة: 750 دج — 200 صفحة: 800 دج — 250 صفحة: 1100 دج.</p>
+ </div>
+</div>
+
+<div class="coloring-modal" id="ramadanModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>Ramadan</h2><button class="coloring-close" onclick="closeRamadan()">إغلاق ✕</button></div>
+  <p class="planner-note">اختاري التصميم الرمضاني المناسب لك.</p>
+  <div class="coloring-grid" id="ramadanGrid"></div>
+ </div>
+</div>
+
+
+
+<div class="coloring-modal" id="recipesModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>Mes recettes</h2><button class="coloring-close" onclick="closeRecipes()">إغلاق ✕</button></div>
+  <p class="planner-note">دفتر وصفاتك — السعر: 350 دج.</p>
+  <div class="coloring-grid" id="recipesGrid"></div>
+ </div>
+</div>
+
+<div class="coloring-modal" id="professorNotebooksModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>Professors’ &amp; Supervisors’ Notebooks</h2><button class="coloring-close" onclick="closeProfessorNotebooks()">إغلاق ✕</button></div>
+  <p class="planner-note">دفاتر مخصصة للأساتذة والمشرفين. لاختيار التصميم أو طلب دفتر، راسلونا عبر صفحاتنا التالية:</p>
+  <div class="coloring-grid" id="professorNotebooksGrid"></div>
+  <div class="contact-card"><p><strong>Facebook:</strong> Tlemcen impression</p><p><strong>Instagram:</strong> S.impression</p></div>
  </div>
 </div>
 
@@ -437,10 +490,66 @@ function openPregnancy(){
    <strong>Planner — تصميم ${index+1}</strong>
    <button class="order-button" onclick="openOrder('Pour la grossesse - Planner - تصميم ${index+1}')">استفسري واطلبي</button>
   </div>`).join("");
- document.getElementById("pregnancyModal").style.display="flex";
+ const modal=document.getElementById("pregnancyModal");
+ modal.style.display="flex";
+ modal.style.zIndex="9999";
+ modal.scrollTop=0;
+ document.body.style.overflow="hidden";
 }
-function closePregnancy(){document.getElementById("pregnancyModal").style.display="none"}
+function closePregnancy(){document.getElementById("pregnancyModal").style.display="none";document.body.style.overflow=""}
 document.getElementById("pregnancyModal").addEventListener("click",function(e){if(e.target===this)closePregnancy()});
+
+
+const notebookBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+const notebookCovers=[
+ "7160af88029092ffd8e8e5a9c1839f83.jpg",
+ "328efb115b5980119afd37f505d138ce%20(1).jpg",
+ "4f5eae3c66943e51fad9f6f70da3a6db.jpg",
+ "6d1b6e31c3b47659f16e531f494767ad.jpg"
+];
+const notebookInside=[
+ "Notebook%20design/f1ab39fea07b12673323215f880c03fc.jpg",
+ "Notebook%20design/8844a7fe6ba23ae62711eed7e5ecfebb.jpg",
+ "Notebook%20design/6e26a8d386fc8f4b025601ff24c859d1.jpg",
+ "Notebook%20design/4f5eae3c66943e51fad9f6f70da3a6db.jpg",
+ "Notebook%20design/4ad44d11936dcc95e8f5c9ad5c0ab523%20(1).jpg",
+ "Notebook%20design/1b4329fe42eab2a1567115bc6b355cc5%20(1).jpg"
+];
+const notebookPrices=[{pages:100,price:500},{pages:150,price:750},{pages:200,price:800},{pages:250,price:1100}];
+function openNotebookDesign(){
+ const covers=document.getElementById("notebookCoversGrid");
+ covers.innerHTML=notebookCovers.map((file,index)=>`<div class="coloring-item"><img src="${notebookBase+file}" alt="Notebook cover ${index+1}" loading="eager" decoding="async" onerror="this.outerHTML='<div class=\"planner-image-error\">تعذر عرض الصورة</div>'"><strong>غلاف ${index+1}</strong><button class="order-button" onclick="openOrder('Notebook Design - اختيار الغلاف ${index+1} - يرجى تأكيد عدد الصفحات')">اختاري هذا الغلاف</button></div>`).join("");
+ const inside=document.getElementById("notebookInsideGrid");
+ inside.innerHTML=notebookInside.map((file,index)=>`<div class="coloring-item"><img src="${notebookBase+file}" alt="Notebook inside design ${index+1}" loading="eager" decoding="async" onerror="this.outerHTML='<div class=\"planner-image-error\">تعذر عرض الصورة</div>'"><strong>تصميم داخلي ${index+1}</strong><div class="planner-note">${notebookPrices.map(x=>`${x.pages} صفحة: ${x.price} دج`).join("<br>")}</div><button class="order-button" onclick="openOrder('Notebook Design - التصميم الداخلي ${index+1} - الأسعار: 100 صفحة 500 دج، 150 صفحة 750 دج، 200 صفحة 800 دج، 250 صفحة 1100 دج')">اطلبي هذا التصميم</button></div>`).join("");
+ const modal=document.getElementById("notebookDesignModal");
+ modal.style.display="flex";
+ modal.style.zIndex="9999";
+ modal.scrollTop=0;
+ document.body.style.overflow="hidden";
+}
+function closeNotebookDesign(){document.getElementById("notebookDesignModal").style.display="none";document.body.style.overflow=""}
+document.getElementById("notebookDesignModal").addEventListener("click",function(e){if(e.target===this)closeNotebookDesign()});
+
+
+const ramadanBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+const ramadanCovers=["image_d2149d9d.jpg","image_934505d3.jpg","image_545e4f87.jpg"];
+const ramadanItems=[
+ {file:"Ramadan/image_e64e0fb1.jpg",price:450},
+ {file:"Ramadan/image_d742ae17.jpg",price:700},
+ {file:"Ramadan/image_d0678cc0.jpg",price:500},
+ {file:"Ramadan/image_a29a288a.jpg",price:150},
+ {file:"Ramadan/image_7f9b84fb.jpg",price:350},
+ {file:"Ramadan/image_2a521381.jpg",price:200},
+ {file:"Ramadan/image_21d765f3.jpg",price:300},
+ {file:"Ramadan/image_19e97ac2.jpg",price:500}
+];
+function openRamadan(){
+ const grid=document.getElementById("ramadanGrid");
+ grid.innerHTML=ramadanCovers.map((file,i)=>`<div class="coloring-item"><img src="${ramadanBase+file}" alt="Ramadan cover ${i+1}" loading="eager" decoding="async" onerror="this.outerHTML='<div class=\"planner-image-error\">تعذر عرض الصورة</div>'"><strong>غلاف ${i+1}</strong></div>`).join("")+ramadanItems.map((item,i)=>`<div class="coloring-item"><img src="${ramadanBase+item.file}" alt="Ramadan design ${i+1}" loading="eager" decoding="async" onerror="this.outerHTML='<div class=\"planner-image-error\">تعذر عرض الصورة</div>'"><strong>${item.price} دج</strong><button class="order-button" onclick="openOrder('Ramadan - تصميم ${i+1} - ${item.price} دج')">اطلبي هذا التصميم</button></div>`).join("");
+ const modal=document.getElementById("ramadanModal");modal.style.display="flex";modal.style.zIndex="9999";modal.scrollTop=0;document.body.style.overflow="hidden";
+}
+function closeRamadan(){document.getElementById("ramadanModal").style.display="none";document.body.style.overflow=""}
+document.getElementById("ramadanModal").addEventListener("click",function(e){if(e.target===this)closeRamadan()});
 
 const lvBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
 const lvGroups={
@@ -593,6 +702,35 @@ function orderPlanner(){
  openOrder("Planner 2027 - "+plannerSelected.title);
  document.getElementById("orderDetails").value=details;
 }
+
+
+const recipesImages = [
+ "Mes%20recettes/e90be68000a4f780ee90a92fcfc5cb26.jpg",
+ "Mes%20recettes/0c838f99f00f9de1fb2b0cb4590cf174.jpg"
+];
+function openRecipes(){
+ const base="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+ const grid=document.getElementById("recipesGrid");
+ grid.innerHTML=recipesImages.map((file,i)=>`<div class="coloring-item"><img src="${base+file}" alt="Mes recettes - page ${i+1}" loading="eager" decoding="async" onerror="this.outerHTML='<div class=planner-image-error>تعذر عرض الصورة</div>'"><strong>تصميم ${i+1}</strong><p>350 دج</p><button class="order-button" onclick="openOrder('Mes recettes - 350 دج')">اطلبي الآن</button></div>`).join("");
+ document.getElementById("recipesModal").style.display="flex";
+}
+function closeRecipes(){document.getElementById("recipesModal").style.display="none"}
+document.getElementById("recipesModal").addEventListener("click",function(e){if(e.target===this)closeRecipes()});
+
+const professorNotebooksImages = [
+ "1797606403444.jpg",
+ "1797606581187.jpg",
+ "1797606414392.jpg",
+ "image_3274018.jpg"
+];
+function openProfessorNotebooks(){
+ const base="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+ const grid=document.getElementById("professorNotebooksGrid");
+ grid.innerHTML=professorNotebooksImages.map((file,i)=>`<div class="coloring-item"><img src="${base+file}" alt="دفتر أستاذ أو مشرف ${i+1}" loading="eager" decoding="async" onerror="this.outerHTML='<div class=planner-image-error>تعذر عرض الصورة</div>'"><strong>تصميم ${i+1}</strong></div>`).join("");
+ document.getElementById("professorNotebooksModal").style.display="flex";
+}
+function closeProfessorNotebooks(){document.getElementById("professorNotebooksModal").style.display="none"}
+document.getElementById("professorNotebooksModal").addEventListener("click",function(e){if(e.target===this)closeProfessorNotebooks()});
 </script>
 </body>
 </html>
