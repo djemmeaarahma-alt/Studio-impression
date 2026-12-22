@@ -104,6 +104,8 @@ footer p{font-size:11px;color:#999;margin-top:12px}
 @media(max-width:500px){.planner-grid,.planner-gallery{grid-template-columns:1fr}.planner-card img{height:220px}}
 @media(max-width:380px){.categories{grid-template-columns:1fr}}
 .product-price{font-weight:700;color:#b56f89;margin:8px 0;}
+
+.pregnancy-planner-cover{display:block;width:min(100%,420px);max-height:520px;object-fit:contain;margin:12px auto 22px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -159,6 +161,10 @@ footer p{font-size:11px;color:#999;margin-top:12px}
    <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_57776cfb.jpg" alt="Study" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Study</div>"'></div>
    <div class="product-info"><h3>Study</h3><p>دفاتر وأدوات تساعدك على تنظيم الدراسة.</p><button class="order-button" onclick="openStudy()">اكتشفي المجموعة</button></div>
   </article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2b08337fffd8352764e826a6ea685706.jpg" alt="Pour la grossesse" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Pour la grossesse</div>"'></div>
+   <div class="product-info"><h3>Pour la grossesse</h3><p>مجموعة خاصة بفترة الحمل، بتصاميم لتنظيم ومتابعة هذه المرحلة.</p><button class="order-button" onclick="openPregnancy()">اكتشفي المجموعة</button></div>
+  </article>
  </div>
 </section>
 <section class="about" id="about"><h2>STUDIO IMPRESSION</h2><div class="underline"></div><p>نؤمن أن كل فكرة تستحق أن ترى النور. لذلك نجمع بين الإبداع والدقة لنقدم تصاميم ومنتجات مطبوعة تحمل لمسة خاصة.</p></section>
@@ -212,6 +218,16 @@ footer p{font-size:11px;color:#999;margin-top:12px}
   <div class="coloring-top"><h2>Study</h2><button class="coloring-close" onclick="closeStudy()">إغلاق ✕</button></div>
   <p class="planner-note">اختاري التصميم والسعر المناسب لك.</p>
   <div class="coloring-grid" id="studyGrid"></div>
+ </div>
+</div>
+
+
+<div class="coloring-modal" id="pregnancyModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>Pour la grossesse</h2><button class="coloring-close" onclick="closePregnancy()">إغلاق ✕</button></div>
+  <p class="planner-note">Planner — تصاميم مجموعة الحمل.</p>
+  <img class="pregnancy-planner-cover" src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Pour%20la%20grossesse/8c1da746e4b27ce45f908ddaae2c29e8.webp" alt="Planner cover" loading="eager" onerror="this.style.display='none'">
+  <div class="coloring-grid" id="pregnancyGrid"></div>
  </div>
 </div>
 
@@ -398,6 +414,33 @@ function openStudy(){
 }
 function closeStudy(){document.getElementById("studyModal").style.display="none"}
 document.getElementById("studyModal").addEventListener("click",function(e){if(e.target===this)closeStudy()});
+
+
+const pregnancyBase="https://rppgadjsonemqyoubwmr.supabase.com/storage/v1/object/public/products-studio-impression/";
+const pregnancyImages=[
+ "Pour%20la%20grossesse/Planner/0aec59f658cf6c40239985e7fe5433a6.webp",
+ "Pour%20la%20grossesse/Planner/15c3351529f9b861051e62672d58d303.webp",
+ "Pour%20la%20grossesse/Planner/397de063f89cb3c04cdfc85e1e937cf5.webp",
+ "Pour%20la%20grossesse/Planner/542466c2d07f170f604e93428e4a60de.webp",
+ "Pour%20la%20grossesse/Planner/7f93fbaed012d1d2bdaef6bac24452b6.webp",
+ "Pour%20la%20grossesse/Planner/82eeaf816a0c7c5f5cd2d6761356b21d.webp",
+ "Pour%20la%20grossesse/Planner/8c1da746e4b27ce45f908ddaae2c29e8.webp",
+ "Pour%20la%20grossesse/Planner/9185acaf7f6ec1aa59442688d450164f.webp",
+ "Pour%20la%20grossesse/Planner/b2e9020b135d6e0957e8c79011d8d50a.webp",
+ "Pour%20la%20grossesse/Planner/f10dcc279e35a50458c600c8671bf499.webp"
+];
+function openPregnancy(){
+ const grid=document.getElementById("pregnancyGrid");
+ grid.innerHTML=pregnancyImages.map((file,index)=>`
+  <div class="coloring-item">
+   <img src="${pregnancyBase+file}" alt="Pregnancy planner design ${index+1}" loading="eager" decoding="async" onerror="this.outerHTML='<div class=\"planner-image-error\">تعذر عرض الصورة</div>'">
+   <strong>Planner — تصميم ${index+1}</strong>
+   <button class="order-button" onclick="openOrder('Pour la grossesse - Planner - تصميم ${index+1}')">استفسري واطلبي</button>
+  </div>`).join("");
+ document.getElementById("pregnancyModal").style.display="flex";
+}
+function closePregnancy(){document.getElementById("pregnancyModal").style.display="none"}
+document.getElementById("pregnancyModal").addEventListener("click",function(e){if(e.target===this)closePregnancy()});
 
 const lvBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
 const lvGroups={
