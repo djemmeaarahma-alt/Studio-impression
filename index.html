@@ -272,7 +272,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
   <input id="customerName" type="text" placeholder="الاسم واللقب *" autocomplete="name" required>
   <div class="phone-row">
    <input id="customerPhone" type="tel" placeholder="رقم الهاتف 1 *" autocomplete="tel" required>
-   <input id="customerPhone2" type="tel" placeholder="رقم الهاتف 2 (اختياري)" autocomplete="tel">
+   <input id="customerPhone2" type="tel" placeholder="رقم الهاتف 2 *" autocomplete="tel" required>
   </div>
 
   <label>جدول التوصيل المعتمد (يمكن التبديل)</label>
@@ -899,7 +899,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  const wilayaCode=document.getElementById("customerWilaya").value;
  const qty=Math.max(1,Number(document.getElementById("quantity").value)||1);
  const details=document.getElementById("orderDetails").value.trim();
- if(!name||!phone||!wilayaCode){showToast("يرجى ملء الاسم ورقم الهاتف 1 والولاية.");return;}
+ if(!name||!phone||!phone2||!wilayaCode){showToast("يرجى ملء الاسم ورقم الهاتف 1 ورقم الهاتف 2 والولاية.");return;}
  const hub=document.getElementById("tariffHub").value;
  const w=tariffs[hub]&&tariffs[hub][Number(wilayaCode)];
  if(!w){showToast("يتعذر التوصيل إلى هذه الولاية، نعتذر عن ذلك.");return;}
@@ -916,14 +916,14 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
    ? `${prodTotal + fee} دج (المنتجات: ${prodTotal} دج + التوصيل: ${fee} دج)`
    : `${prodTotal} دج (المنتجات فقط — التوصيل منفصل: ${fee} دج)`;
  }
- const phonesDisplay=phone2?`${phone} / ${phone2}`:phone;
+ const phonesDisplay=`${phone} / ${phone2}`;
  const receiptId="SI-"+Date.now().toString().slice(-6);
  const telegramMessage=[
   "📦 طلب جديد — STUDIO IMPRESSION",
   `🧾 الإيصال: ${receiptId}`,
   `👤 الزبون: ${name}`,
   `📞 الهاتف 1: ${phone}`,
-  `📱 الهاتف 2: ${phone2 || "لا يوجد"}`,
+  `📱 الهاتف 2: ${phone2}`,
   `🎀 المنتج: ${product} (الكمية: ${qty})`,
   `📍 العنوان: ${wName} — ${commune} — ${village}`,
   `🚚 التوصيل: ${deliveryText}`,
@@ -933,7 +933,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  ].filter(Boolean).join("\n");
 
  const payload={
-  receiptId,createdAt:new Date().toISOString(),product,name,phone,phone2:phone2||"لا يوجد",phonesDisplay,
+  receiptId,createdAt:new Date().toISOString(),product,name,phone,phone2,phonesDisplay,
   wilaya:wName,commune,village,deliveryType:dtype,deliveryFee:fee,qty,totalText,
   details:details||"لا يوجد",hasImage:Boolean(orderImageFile),imageName:orderImageFile?orderImageFile.name:"",
   telegramMessage
