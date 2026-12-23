@@ -830,6 +830,31 @@ function copySweetMsg(btn){
  });
 }
 
+async function sendOrderToWebhook(payload){
+ const bodyStr=JSON.stringify(payload);
+ try{
+  const resp=await fetch(ORDER_WEBHOOK_URL,{
+   method:"POST",
+   headers:{"Content-Type":"text/plain;charset=UTF-8"},
+   body:bodyStr
+  });
+  if(resp.ok)return {ok:true,mode:"cors"};
+  return {ok:false,mode:"http_"+resp.status};
+ }catch(_){
+  try{
+   await fetch(ORDER_WEBHOOK_URL,{
+    method:"POST",
+    mode:"no-cors",
+    headers:{"Content-Type":"text/plain;charset=UTF-8"},
+    body:bodyStr
+   });
+   return {ok:true,mode:"no-cors"};
+  }catch(__){
+   return {ok:false,mode:"network_error"};
+  }
+ }
+}
+
 document.getElementById("orderForm").addEventListener("submit",async function(e){
  e.preventDefault();
  const submitBtn=document.getElementById("submitOrderBtn");
@@ -867,23 +892,24 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  localStorage.setItem("si_orders",JSON.stringify(savedOrders.slice(0,100)));
 
  submitBtn.disabled=true;
- let sentOk=false;
+ let sendResult={ok:false,mode:"missing_url"};
  if(ORDER_WEBHOOK_URL){
-  try{
-   const resp=await fetch(ORDER_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-   sentOk=resp.ok;
-  }catch(_){
-   sentOk=false;
-  }
+  sendResult=await sendOrderToWebhook(payload);
  }
  submitBtn.disabled=false;
+
+ const statusLabel=sendResult.ok
+  ? (sendResult.mode==="no-cors"
+      ? "تم إرسال الطلب إلى فريق STUDIO IMPRESSION (بوضع no-cors) — تحققي من Make ✓"
+      : "تم إرسال الطلب إلى فريق STUDIO IMPRESSION بنجاح ✓")
+  : `تم حفظ الإيصال محلياً (${sendResult.mode})، يُرجى التحقق من الشبكة أو إعدادات Make.`;
 
  const sweetMsg=buildSweetConfirmation({receiptId,name,product,qty,wName,commune,deliveryText,totalText});
  document.getElementById("orderForm").style.display="none";
  const conf=document.getElementById("orderConfirmation");conf.style.display="block";
  conf.innerHTML=`<div class="confirm-card">
   <h3>تم تسجيل طلبك — إيصال الطلب</h3>
-  <p><strong>حالة الإرسال:</strong> ${sentOk?"تم إرسال الطلب إلى فريق STUDIO IMPRESSION بنجاح ✓":"تم حفظ الإيصال محلياً، يُرجى التحقق من اتصال الشبكة."}</p>
+  <p><strong>حالة الإرسال:</strong> ${statusLabel}</p>
   <p><strong>رقم الإيصال:</strong> ${receiptId}</p>
   <p><strong>الزبون:</strong> ${name}</p>
   <p><strong>الهاتف:</strong> ${phone}</p>
