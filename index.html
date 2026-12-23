@@ -22,7 +22,7 @@ html{scroll-behavior:smooth}
 body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
 header{background:var(--cream-card);padding:14px 6%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
 .brand-wrap{display:flex;align-items:center;gap:10px}
-.brand-logo-img{height:44px;width:auto;object-fit:contain;border:1px solid var(--border);border-radius:4px;background:var(--cream)}
+.brand-logo-img{height:48px;width:auto;object-fit:contain;border:1px solid var(--border);border-radius:4px;background:var(--cream)}
 .logo{direction:ltr;font-size:19px;letter-spacing:2px;font-weight:700;color:var(--ink)}
 .logo span{color:var(--gold)}
 nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
@@ -93,10 +93,6 @@ section{padding:82px 8%}
 .product:hover{transform:translateY(-5px);border-color:var(--gold)}
 .product-image{position:relative;height:270px;background:var(--cream);display:flex;justify-content:center;align-items:center;color:var(--gold);font-size:48px;overflow:hidden;border-bottom:1px solid var(--border)}
 .product-image img{width:100%;height:100%;object-fit:cover}
-.product-image.has-bg-note{flex-direction:column;padding:24px;text-align:center}
-.product-image.has-bg-note .prod-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;z-index:0}
-.product-image.has-bg-note::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,243,236,.58) 0%,rgba(247,243,236,.84) 100%);z-index:1}
-.product-image.has-bg-note .unavailable-text{position:relative;z-index:2;font-size:16px;font-weight:700;color:var(--ink);line-height:1.9;max-width:280px}
 .product-info{padding:22px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .product-info h3{font-size:16px;color:var(--ink)}
 .product-info p{color:var(--muted);font-size:12px;line-height:2;margin-top:9px}
@@ -186,7 +182,17 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <body>
 <header>
  <div class="brand-wrap">
-  <img class="brand-logo-img" src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" alt="STUDIO IMPRESSION Logo" onerror="this.style.display='none'">
+  <svg class="brand-logo-img" viewBox="0 0 360 110" width="160" height="48" role="img" aria-label="STUDIO IMPRESSION Logo" xmlns="http://www.w3.org/2000/svg">
+   <rect x="3" y="3" width="354" height="104" fill="#f7f3ec" stroke="#a98d68" stroke-width="2"/>
+   <g transform="translate(180,38)" fill="none" stroke="#8b7150" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-24 6 C-34 -10,-48 -12,-56 -4 C-44 -2,-38 4,-30 12 C-18 14,-6 8,6 2 C18 -4,26 -14,34 -22 C24 -8,14 6,4 16 C-8 22,-18 16,-24 6 Z" fill="#fbf9f5"/>
+    <path d="M10 24 L38 -20 L44 -16 L18 27 Z" fill="#efe6d8"/>
+    <path d="M10 24 L7 31 L18 27"/>
+    <path d="M-40 16 C-28 24,-12 24,2 18" stroke="#a98d68" stroke-width="1.6"/>
+   </g>
+   <text x="180" y="79" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="2.2" fill="#2b2723">STUDIO IMPRESSION</text>
+   <text x="180" y="96" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11" fill="#8b7150">للطباعة الرقمية والتصميم الإبداعي</text>
+  </svg>
   <div class="logo">STUDIO <span>IMPRESSION</span></div>
  </div>
  <nav>
@@ -240,11 +246,9 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <section id="products">
  <div class="heading"><h2 data-i18n="prod_title">منتجاتنا المختارة</h2><div class="underline"></div><p data-i18n="prod_sub">اختاري ما يناسب ذوقك</p></div>
  <div class="products">
-  <article class="product"><div class="product-image">01</div><div class="product-info"><h3>دفاتر أنيقة</h3><p>دفاتر بتصاميم مميزة للدراسة والتنظيم.</p><div class="product-actions"><button class="order-button" onclick="openOrder('دفاتر أنيقة',0)">اطلبي الآن</button><button class="add-cart-btn" onclick="addToCart('دفاتر أنيقة',0)">Add to Cart</button></div></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg" alt="Planner 2027"></div><div class="product-info"><h3>Planner 2027</h3><p>خططي لعامك واجمعي أجمل ذكرياتك.</p><div class="product-actions"><button class="order-button" onclick="openPlanner()">اكتشفي المجموعة</button></div></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/0502729202911e12c629d2bbac1ab39c.jpg" alt="Coloring Book"></div><div class="product-info"><h3>Coloring Book</h3><p>اكتشفي صفحات التلوين واختاري تصميمك المفضل.</p><div class="product-actions"><button class="order-button" onclick="openColoringBook()">اكتشفي المجموعة</button></div></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" alt="Writing on Clothes" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Writing on Clothes</div>"'></div><div class="product-info"><h3>Writing on Clothes</h3><p>كتابة وتخصيص الملابس بعبارات وتصاميم مميزة.</p><div class="product-actions"><button class="order-button" onclick="openClothes()">اكتشفي المجموعة</button></div></div></article>
-  <article class="product"><div class="product-image has-bg-note"><img class="prod-bg" src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" alt="" loading="eager"><div class="unavailable-text">عذراً، هذه الخدمة ليست متوفرة في المتجر الآن.</div></div><div class="product-info"><h3>ملصقات مخصصة</h3><p>ملصقات تحمل اسمك وهويتك الخاصة.</p><div class="product-actions"><button class="order-button" onclick="openOrder('ملصقات مخصصة',0)">اطلبي الآن</button><button class="add-cart-btn" onclick="addToCart('ملصقات مخصصة',0)">Add to Cart</button></div></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" alt="Logo and Carte Visite"></div><div class="product-info"><h3>Logo &amp; Carte Visite</h3><p>شعارات وبطاقات زيارة بتصاميم أنيقة لهويتك.</p><div class="product-actions"><button class="order-button" onclick="openLogoVisite()">اكتشفي المجموعة</button></div></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_17b36f84.jpg" alt="To do list" loading="eager" onerror='this.style.display="none"'></div><div class="product-info"><h3>To Do List</h3><p>كراس لتنظيم مهامك اليومية — 35 صفحة.</p><p class="product-price">250 دج للكراس</p><div class="product-actions"><button class="order-button" onclick="openTodoList()">اكتشفي المجموعة</button></div></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/e63e4c226d906f5dd4546b0ae513d04e.jpg" alt="Calendar" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Calendar</div>"'></div><div class="product-info"><h3>Calendar</h3><p>تقويم بتصاميم متنوعة لتنظيم أيامك.</p><p class="product-price">320 دج</p><div class="product-actions"><button class="order-button" onclick="openCalendar()">اكتشفي المجموعة</button></div></div></article>
@@ -263,7 +267,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <section class="about" id="about"><h2>STUDIO IMPRESSION</h2><div class="underline"></div><p data-i18n="about_desc">للطباعة الرقمية والتصميم الإبداعي — نؤمن أن كل فكرة تستحق أن ترى النور بدقة وأناقة.</p></section>
 <section id="contact">
  <div class="heading"><h2 data-i18n="contact_title">لنتواصل</h2><div class="underline"></div><p data-i18n="contact_sub">للطلبات والاستفسارات نحن هنا لمساعدتك.</p></div>
- <div class="contact-card"><h3>STUDIO IMPRESSION</h3><p>تلمسان – الجزائر</p><p>التصميم والطباعة حسب الطلب</p><p>للطلبات والاستفسار: يُرجى استخدام نموذج الطلب أو صفحاتنا الرسمية.</p></div>
+ <div class="contact-card"><h3>STUDIO IMPRESSION</h3><p>تلمسان – الجزائر</p><p>التصميم والطباعة حسب الطلب</p><p>WhatsApp: <a href="https://wa.me/213666908506" target="_blank" rel="noopener">0666908506</a></p><a href="https://wa.me/213666908506" target="_blank" rel="noopener" class="button">تواصلي معنا</a></div>
 </section>
 </main>
 <footer><div class="logo">STUDIO <span>IMPRESSION</span></div><p>Boutique Printing Studio — Creativity in every impression.</p><p>© 2027 STUDIO IMPRESSION</p></footer>
@@ -300,7 +304,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 
 <!-- Order Modal -->
 <div class="order-modal" id="orderModal"><div class="order-box">
- <h2>تأكيد طلبك</h2><p class="form-intro">املئي معلوماتك لتجهيز طلبك وإرساله</p>
+ <h2>تأكيد طلبك</h2><p class="form-intro">املئي معلوماتك لإرسال طلبك عبر WhatsApp</p>
  <form id="orderForm">
   <input id="productName" readonly required aria-label="المنتج">
   <input id="customerName" type="text" placeholder="الاسم واللقب *" autocomplete="name" required>
@@ -337,8 +341,8 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
   <div id="deliveryFields">
    <label>نوع التوصيل</label>
    <select id="deliveryType" onchange="updateDeliveryInfo()">
-    <option value="domicile">للمنزل (A domicile)</option>
-    <option value="stopdesk">للمكتب (Stop desk)</option>
+    <option id="optDomicile" value="domicile">للمنزل (A domicile)</option>
+    <option id="optStopdesk" value="stopdesk">للمكتب (Stop desk)</option>
    </select>
 
    <label>البلدية (اختياري)</label>
@@ -354,22 +358,23 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
   </div>
 
   <input id="quantity" type="number" min="1" value="1" placeholder="الكمية *" required oninput="updateDeliveryInfo()">
-  <textarea id="orderDetails" rows="3" placeholder="وصف / تفاصيل إضافية عما تريدينه"></textarea>
+  <textarea id="orderDetails" rows="3" placeholder="وصف / تفاصيل إضافية عما تريدينه (اختياري)"></textarea>
 
-  <label>إرفاق صورة (اختياري)</label>
+  <label>إرفاق صورة إضافية تشرح عن المنتج (اختياري)</label>
   <input id="orderImage" type="file" accept="image/*" onchange="previewOrderImage(event)">
   <img id="orderImagePreview" class="custom-preview" alt="معاينة الصورة المرفقة">
 
   <div class="delivery-box" id="deliverySummary">سعر التوصيل يظهر بعد اختيار الولاية.</div>
 
-  <button type="submit">تأكيد الطلب</button>
+  <button type="submit">تأكيد وإرسال الطلب عبر WhatsApp</button>
   <button type="button" class="close-order" onclick="closeOrder()">إلغاء</button>
  </form>
  <div id="orderConfirmation" style="display:none"></div>
- <p class="whatsapp-note">ملاحظة: سيتم التواصل معك لتأكيد الطلب بعد إرساله.</p>
+ <p class="whatsapp-note">ملاحظة: الصور المرفقة لا تُرفع تلقائياً عبر رابط WhatsApp، يُرجى إرسالها في المحادثة بعد الفتح.</p>
 </div></div>
 
 <script>
+const whatsappNumber="213666908506";
 let currentOrderSubtotal=0;
 let currentOrderIsCart=false;
 let orderImageFile=null;
@@ -420,7 +425,7 @@ const tariffs={
   13:{name:"13 - تلمسان (Tlemcen)",dom:750,desk:400},14:{name:"14 - تيارت (Tiaret)",dom:600,desk:400},15:{name:"15 - تيزي وزو (Tizi Ouzou)",dom:700,desk:400},
   16:{name:"16 - الجزائر (Alger)",dom:700,desk:400},17:{name:"17 - الجلفة (Djelfa)",dom:750,desk:400},18:{name:"18 - جيجل (Jijel)",dom:850,desk:450},
   19:{name:"19 - سطيف (Setif)",dom:800,desk:450},20:{name:"20 - سعيدة (Saida)",dom:700,desk:400},21:{name:"21 - سكيكدة (Skikda)",dom:900,desk:450},
-  22:{name:"22 - سيدي بلعباس (Sidi Bel Abbes)",dom:700,desk:400},23:{name:"23 - عنابة (Annaba)",dom:950,desk:450},24:{name:"24 - قالمة (Guelma)",dom:900,desk:450},
+  22:{name:"22 - سيدي بلعباس (Sidi Bel Abbes)",dom:700,desk:450},23:{name:"23 - عنابة (Annaba)",dom:950,desk:450},24:{name:"24 - قالمة (Guelma)",dom:900,desk:450},
   25:{name:"25 - قسنطينة (Constantine)",dom:850,desk:450},26:{name:"26 - المدية (Medea)",dom:600,desk:400},27:{name:"27 - مستغانم (Mostaganem)",dom:600,desk:400},
   28:{name:"28 - المسيلة (M'Sila)",dom:800,desk:450},29:{name:"29 - معسكر (Mascara)",dom:600,desk:400},30:{name:"30 - ورقلة (Ouargla)",dom:1000,desk:500},
   31:{name:"31 - وهران (Oran)",dom:700,desk:400},32:{name:"32 - البيض (El Bayadh)",dom:750,desk:400},33:{name:"33 - إليزي (Illizi)",dom:1200,desk:600},
@@ -428,11 +433,10 @@ const tariffs={
   37:{name:"37 - تندوف (Tindouf)",dom:1200,desk:600},38:{name:"38 - تيسمسيلت (Tissemsilt)",dom:600,desk:400},39:{name:"39 - الوادي (El Oued)",dom:950,desk:450},
   40:{name:"40 - خنشلة (Khenchela)",dom:950,desk:450},41:{name:"41 - سوق أهراس (Souk Ahras)",dom:950,desk:450},42:{name:"42 - تيبازة (Tipaza)",dom:600,desk:450},
   43:{name:"43 - ميلة (Mila)",dom:850,desk:450},44:{name:"44 - عين الدفلى (Ain Defla)",dom:550,desk:400},45:{name:"45 - النعامة (Naama)",dom:800,desk:450},
-  46:{name:"46 - عين تموشنت (Temouchent)",dom:700,desk:400},47:{name:"47 - غرداية (Ghardaia)",dom:900,desk:450},48:{name:"48 - غليزان (Relizane)",dom:550,desk:400},
+  46:{name:"46 - عين تموشنت (Temouchent)",dom:700,desk:450},47:{name:"47 - غرداية (Ghardaia)",dom:900,desk:450},48:{name:"48 - غليزان (Relizane)",dom:550,desk:400},
   49:{name:"49 - تيميمون (Timimoun)",dom:1050,desk:500},50:{name:"50 - برج باجي مختار (Bordj Badji Mokhtar)",dom:1200,desk:600},51:{name:"51 - أولاد جلال (Ouled Djellal)",dom:850,desk:450},
   52:{name:"52 - بني عباس (Beni Abbes)",dom:1100,desk:550},53:{name:"53 - إن صالح (In Salah)",dom:1150,desk:550},54:{name:"54 - إن قزام (In Guezzam)",dom:1300,desk:600},
-  55:{name:"55 - تقرت (Touggourt)",dom:950,desk:450},56:{name:"56 - جانت (Djanet)",dom:1300,desk:600},57:{name:"57 - المغير (El M'Ghair)",dom:900,desk:450},
-  58:{name:"58 - المنيعة (El Meniaa)",dom:1050,desk:500}
+  55:{name:"55 - تقرت (Touggourt)",dom:950,desk:450},56:{name:"56 - جانت (Djanet)",dom:1300,desk:600},57:{name:"57 - المغير (El M'Ghair)",dom:900,desk:450},58:{name:"58 - المنيعة (El Meniaa)",dom:1050,desk:500}
  }
 };
 
@@ -539,6 +543,8 @@ function updateDeliveryInfo(){
  ratesCard.style.display="block";
  document.getElementById("rateDomVal").textContent=w.dom+" دج";
  document.getElementById("rateDeskVal").textContent=w.desk+" دج";
+ document.getElementById("optDomicile").textContent=`للمنزل (A domicile) — ${w.dom} دج`;
+ document.getElementById("optStopdesk").textContent=`للمكتب (Stop desk) — ${w.desk} دج`;
  const fee=getDeliveryFee();
  const qty=Math.max(1,Number(document.getElementById("quantity").value)||1);
  const subtotal=currentOrderSubtotal>0?currentOrderSubtotal*qty:0;
@@ -603,36 +609,24 @@ document.getElementById("orderForm").addEventListener("submit",function(e){
  const qty=Math.max(1,Number(document.getElementById("quantity").value)||1);
  const details=document.getElementById("orderDetails").value.trim();
  if(!name||!phone1||!phone2||!wilayaCode){alert("يرجى ملء الاسم ورقمي الهاتف والولاية.");return;}
+ if(wilayaCode==="UNAVAILABLE"){alert("التوصيل غير متاح لهذه الولاية حالياً، يرجى اختيار ولاية متوفرة من الجدول.");return;}
  const hub=document.getElementById("tariffHub").value;
- let wilayaText="غير متوفرة في الجدول",deliveryText="غير متاح (حجز في ولاية قريبة)",totalText="يُحدد مع الفريق";
- if(wilayaCode!=="UNAVAILABLE"){
-  const w=tariffs[hub][wilayaCode],dtype=document.getElementById("deliveryType").value;
-  const fee=dtype==="desk"?w.desk:w.dom;
-  const commune=document.getElementById("customerCommune").value||"غير محددة";
-  const village=document.getElementById("customerVillageCustom").value.trim()||document.getElementById("customerVillageSelect").value||"غير محددة";
-  wilayaText=`${w.name} | البلدية: ${commune} | القرية/الحي: ${village}`;
-  deliveryText=`${dtype==="desk"?"للمكتب (Stop desk)":"للمنزل (A domicile)"} — ${fee} دج`;
-  if(currentOrderSubtotal>0){
-   const prodTotal=currentOrderIsCart?currentOrderSubtotal:currentOrderSubtotal*qty;
-   totalText=`${prodTotal + fee} دج (المنتجات: ${prodTotal} دج + التوصيل: ${fee} دج)`;
-  }
+ const w=tariffs[hub][wilayaCode],dtype=document.getElementById("deliveryType").value;
+ const fee=dtype==="desk"?w.desk:w.dom;
+ const commune=document.getElementById("customerCommune").value||"غير محددة";
+ const village=document.getElementById("customerVillageCustom").value.trim()||document.getElementById("customerVillageSelect").value||"غير محددة";
+ const wilayaText=`${w.name} | البلدية: ${commune} | القرية/الحي: ${village}`;
+ const deliveryText=`${dtype==="desk"?"للمكتب (Stop desk)":"للمنزل (A domicile)"} — ${fee} دج`;
+ let totalText="يُحدد مع الفريق";
+ if(currentOrderSubtotal>0){
+  const prodTotal=currentOrderIsCart?currentOrderSubtotal:currentOrderSubtotal*qty;
+  totalText=`${prodTotal + fee} دج (المنتجات: ${prodTotal} دج + التوصيل: ${fee} دج)`;
  }
- const summaryLines=[
-  "طلب جديد - STUDIO IMPRESSION",
-  "المنتج/الطلب: "+product,
-  "الاسم واللقب: "+name,
-  "هاتف 1: "+phone1,
-  "هاتف 2: "+phone2,
-  "العنوان: "+wilayaText,
-  "التوصيل: "+deliveryText,
-  "الكمية: "+qty,
-  "الإجمالي التقديري: "+totalText,
-  "الوصف/التفاصيل: "+(details||"لا يوجد"),
-  "صورة مرفقة: "+(orderImageFile?("نعم ("+orderImageFile.name+")"):"لا يوجد")
- ].join("\n");
+ const message=`طلب جديد - STUDIO IMPRESSION\nالمنتج/الطلب: ${product}\nالاسم واللقب: ${name}\nهاتف 1: ${phone1}\nهاتف 2: ${phone2}\nالعنوان: ${wilayaText}\nالتوصيل: ${deliveryText}\nالكمية: ${qty}\nالإجمالي التقديري: ${totalText}\nالوصف/التفاصيل: ${details||"لا يوجد"}\nصورة مرفقة: ${orderImageFile?("نعم ("+orderImageFile.name+") — سيتم إرسالها في المحادثة"):"لا يوجد"}`;
+ window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
  document.getElementById("orderForm").style.display="none";
  const conf=document.getElementById("orderConfirmation");conf.style.display="block";
- conf.innerHTML=`<div class="confirm-card"><h3>نتشرف بزيارتك يا ${name}</h3><p>تم تجهيز طلبك بنجاح، وسوف يتم التواصل معك فيما بعد لتأكيد التفاصيل.</p><textarea rows="6" readonly style="margin-top:10px">${summaryLines}</textarea><button class="button" onclick="closeOrder()">إغلاق</button></div>`;
+ conf.innerHTML=`<div class="confirm-card"><h3>نتشرف بزيارتك يا ${name}</h3><p>تم تجهيز طلبك بنجاح، وسوف يتم التواصل معك فيما بعد لتأكيد التفاصيل.</p><button class="button" onclick="closeOrder()">إغلاق</button></div>`;
 });
 
 const coloringBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
