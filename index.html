@@ -297,13 +297,13 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
   <div id="deliveryAlert" class="delivery-alert" style="display:none"></div>
 
   <div id="deliveryRatesCard" class="delivery-box" style="display:none">
-   <div><strong>أسعار التوصيل للولاية المختارة:</strong></div>
+   <div><strong>أسعار التوصيل للولاية المختارة (مرة واحدة فقط):</strong></div>
    <div class="delivery-rates-grid">
     <div class="rate-pill active" id="pillDomicile" onclick="selectDeliveryType('domicile')">
      <span>للمنزل (A domicile)</span>
      <strong id="rateDomVal">0 دج</strong>
     </div>
-    <div class="rate-pill" id="pillStopdesk" onclick="selectDeliveryType('stopdesk')">
+    <div class="rate-pill" id="pillStopdesk" onclick="selectDeliveryType('desk')">
      <span>للمكتب (Stop desk)</span>
      <strong id="rateDeskVal">0 دج</strong>
     </div>
@@ -314,7 +314,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
    <label>نوع التوصيل</label>
    <select id="deliveryType" onchange="updateDeliveryInfo()">
     <option id="optDomicile" value="domicile">للمنزل (A domicile)</option>
-    <option id="optStopdesk" value="stopdesk">للمكتب (Stop desk)</option>
+    <option id="optStopdesk" value="desk">للمكتب (Stop desk)</option>
    </select>
 
    <label>البلدية (اختياري)</label>
@@ -350,7 +350,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 const ORDER_WEBHOOK_URL = "";
 const FALLBACK_WA_TARGET = "213666908506";
 const ALGERIA_GEO_URL = "https://raw.githubusercontent.com/islam-re/Algeria-wilayas/main/json/wilaya-daira-commune/wilaya-daira-commune-arabic.json";
-const SHOW_COMBINED_TOTAL = true;
+const SHOW_COMBINED_TOTAL = false;
 
 let currentOrderSubtotal=0;
 let currentOrderIsCart=false;
@@ -475,8 +475,9 @@ async function loadAlgeriaGeoData(){
 loadAlgeriaGeoData();
 
 function selectDeliveryType(type){
- document.getElementById("deliveryType").value=type;
- updateDeliveryInfo();
+ const sel=document.getElementById("deliveryType");
+ sel.value=(type==="desk")?"desk":"domicile";
+ sel.dispatchEvent(new Event("change"));
 }
 
 function onWilayaChange(){
@@ -500,7 +501,7 @@ function onWilayaChange(){
   return;
  }
  const hub=document.getElementById("tariffHub").value;
- const w=tariffs[hub][Number(code)];
+ const w=tariffs[hub]&&tariffs[hub][Number(code)];
  if(!w){
   ratesCard.style.display="none";
   alertEl.style.display="block";
@@ -568,8 +569,8 @@ function getDeliveryFee(){
  const hub=document.getElementById("tariffHub").value;
  const code=Number(document.getElementById("customerWilaya").value);
  const type=document.getElementById("deliveryType").value;
- if(!code||!tariffs[hub][code])return 0;
- return type==="desk"?tariffs[hub][code].desk:tariffs[hub][code].dom;
+ if(!code||!tariffs[hub]||!tariffs[hub][code])return 0;
+ return (type==="desk")?tariffs[hub][code].desk:tariffs[hub][code].dom;
 }
 
 function getOrderSubtotal(qty){
@@ -583,12 +584,13 @@ function updateDeliveryInfo(){
  const sumEl=document.getElementById("deliverySummary");
  const ratesCard=document.getElementById("deliveryRatesCard");
  const submitBtn=document.getElementById("submitOrderBtn");
- const dtype=document.getElementById("deliveryType").value;
+ const sel=document.getElementById("deliveryType");
+ const dtype=(sel.value==="desk")?"desk":"domicile";
  document.getElementById("pillDomicile").classList.toggle("active",dtype==="domicile");
- document.getElementById("pillStopdesk").classList.toggle("active",dtype==="stopdesk");
+ document.getElementById("pillStopdesk").classList.toggle("active",dtype==="desk");
  if(!code){ratesCard.style.display="none";submitBtn.disabled=false;sumEl.textContent="سعر التوصيل يظهر بعد اختيار الولاية.";return;}
  const hub=document.getElementById("tariffHub").value;
- const w=tariffs[hub][Number(code)];
+ const w=tariffs[hub]&&tariffs[hub][Number(code)];
  if(!w){ratesCard.style.display="none";submitBtn.disabled=true;sumEl.textContent="يتعذر التوصيل إلى هذه الولاية، نعتذر عن ذلك ويمكنك إرسال طلبك إلى ولاية قريبة منها.";return;}
  submitBtn.disabled=false;
  ratesCard.style.display="block";
@@ -597,15 +599,16 @@ function updateDeliveryInfo(){
  document.getElementById("rateDeskVal").textContent=w.desk+" دج";
  document.getElementById("optDomicile").textContent=`للمنزل (A domicile) — ${w.dom} دج`;
  document.getElementById("optStopdesk").textContent=`للمكتب (Stop desk) — ${w.desk} دج`;
- const fee=getDeliveryFee();
+ const fee=(dtype==="desk")?w.desk:w.dom;
+ const dtypeLabel=(dtype==="desk")?"للمكتب (Stop desk)":"للمنزل (A domicile)";
  const qty=Math.max(1,Number(document.getElementById("quantity").value)||1);
  const subtotal=getOrderSubtotal(qty);
  const totalLine=subtotal>0
   ? (SHOW_COMBINED_TOTAL
       ? `<br>سعر المنتجات: <strong>${subtotal} دج</strong> — المجموع التقديري (المنتجات + التوصيل): <strong>${subtotal+fee} دج</strong>`
-      : `<br>سعر المنتجات: <strong>${subtotal} دج</strong> (التوصيل يُدفع منفصلاً: <strong>${fee} دج</strong>)`)
+      : `<br>مجموع المنتجات فقط: <strong>${subtotal} دج</strong> (التوصيل يُحسب مرة واحدة منفصل: <strong>${fee} دج</strong>)`)
   : "";
- sumEl.innerHTML=`الولاية: <strong>${wName}</strong><br>للمنزل: <strong>${w.dom} دج</strong> — للمكتب: <strong>${w.desk} دج</strong><br>سعر التوصيل المختار: <strong>${fee} دج</strong>${totalLine}`;
+ sumEl.innerHTML=`الولاية: <strong>${wName}</strong><br>للمنزل: <strong>${w.dom} دج</strong> — للمكتب: <strong>${w.desk} دج</strong><br>نوع التوصيل المختار: <strong>${dtypeLabel}</strong> — السعر (مرة واحدة): <strong>${fee} دج</strong>${totalLine}`;
 }
 
 let cart=JSON.parse(localStorage.getItem("si_cart")||"[]");
@@ -627,7 +630,7 @@ function renderCart(){
  if(!cart.length){wrap.innerHTML='<p class="planner-note">السلة فارغة حالياً.</p>';sum.innerHTML="";return;}
  wrap.innerHTML=cart.map((item,i)=>`<div class="cart-item"><div><strong>${item.name}</strong><br><small>${item.price?item.price+" دج":"حسب الطلب"}</small></div><div class="cart-qty"><button onclick="changeCartQty(${i},-1)">-</button><span>${item.qty}</span><button onclick="changeCartQty(${i},1)">+</button></div></div>`).join("");
  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
- sum.innerHTML=`مجموع المنتجات: <strong>${total} دج</strong> (يُضاف سعر التوصيل عند إتمام الطلب)`;
+ sum.innerHTML=`مجموع المنتجات: <strong>${total} دج</strong> (التوصيل مرة واحدة منفصل عند إتمام الطلب)`;
 }
 function checkoutCart(){
  if(!cart.length){alert("السلة فارغة.");return;}
@@ -667,20 +670,20 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  const details=document.getElementById("orderDetails").value.trim();
  if(!name||!phone1||!phone2||!wilayaCode){alert("يرجى ملء الاسم ورقمي الهاتف والولاية.");return;}
  const hub=document.getElementById("tariffHub").value;
- const w=tariffs[hub][Number(wilayaCode)];
+ const w=tariffs[hub]&&tariffs[hub][Number(wilayaCode)];
  if(!w){alert("يتعذر التوصيل إلى هذه الولاية، نعتذر عن ذلك ويمكنك إرسال طلبك إلى ولاية قريبة منها.");return;}
  const wName=getWilayaName(wilayaCode);
- const dtype=document.getElementById("deliveryType").value;
+ const dtype=document.getElementById("deliveryType").value==="desk"?"desk":"domicile";
  const fee=dtype==="desk"?w.desk:w.dom;
  const commune=document.getElementById("customerCommuneCustom").value.trim()||document.getElementById("customerCommune").value||"غير محددة";
  const village=document.getElementById("customerVillageCustom").value.trim()||document.getElementById("customerVillageSelect").value||"غير محددة";
- const deliveryText=`${dtype==="desk"?"للمكتب (Stop desk)":"للمنزل (A domicile)"} — ${fee} دج`;
+ const deliveryText=`${dtype==="desk"?"للمكتب (Stop desk)":"للمنزل (A domicile)"} — ${fee} دج (مرة واحدة)`;
  const prodTotal=getOrderSubtotal(qty);
  let totalText="يُحدد مع الفريق";
  if(prodTotal>0){
   totalText=SHOW_COMBINED_TOTAL
    ? `${prodTotal + fee} دج (المنتجات: ${prodTotal} دج + التوصيل: ${fee} دج)`
-   : `${prodTotal} دج (التوصيل منفصل: ${fee} دج)`;
+   : `${prodTotal} دج (المنتجات فقط — التوصيل منفصل: ${fee} دج)`;
  }
  const receiptId="SI-"+Date.now().toString().slice(-6);
  const payload={
@@ -688,7 +691,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   deliveryType:dtype,deliveryFee:fee,qty,totalText,details:details||"لا يوجد",
   hasImage:Boolean(orderImageFile),imageName:orderImageFile?orderImageFile.name:""
  };
- const message=`إيصال طلب جديد - STUDIO IMPRESSION\nرقم الإيصال: ${receiptId}\nالمنتج: ${product}\nالاسم واللقب: ${name}\nهاتف 1: ${phone1}\nهاتف 2: ${phone2}\nالولاية: ${wName}\nالبلدية: ${commune}\nالقرية/الحي: ${village}\nالتوصيل: ${deliveryText}\nالكمية: ${qty}\nالإجمالي التقديري: ${totalText}\nالوصف: ${details||"لا يوجد"}\nصورة مرفقة: ${orderImageFile?("نعم ("+orderImageFile.name+")"):"لا يوجد"}`;
+ const message=`إيصال طلب جديد - STUDIO IMPRESSION\nرقم الإيصال: ${receiptId}\nالمنتج: ${product}\nالاسم واللقب: ${name}\nهاتف 1: ${phone1}\nهاتف 2: ${phone2}\nالولاية: ${wName}\nالبلدية: ${commune}\nالقرية/الحي: ${village}\nالتوصيل: ${deliveryText}\nالكمية: ${qty}\nالإجمالي: ${totalText}\nالوصف: ${details||"لا يوجد"}\nصورة مرفقة: ${orderImageFile?("نعم ("+orderImageFile.name+")"):"لا يوجد"}`;
 
  let sentViaBackend=false;
  if(ORDER_WEBHOOK_URL){
@@ -710,7 +713,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   <p><strong>المنتج:</strong> ${product} (الكمية: ${qty})</p>
   <p><strong>العنوان:</strong> ${wName} — ${commune} — ${village}</p>
   <p><strong>التوصيل:</strong> ${deliveryText}</p>
-  <p><strong>الإجمالي التقديري:</strong> ${totalText}</p>
+  <p><strong>الإجمالي:</strong> ${totalText}</p>
   <p>سيتم التواصل معك لتأكيد الطلب في أقرب وقت.</p>
   <button class="button" onclick="closeOrder()">إغلاق</button>
  </div>`;
@@ -803,3 +806,4 @@ function orderPlanner(){if(!plannerSelected||!plannerSelected.pages){alert("اخ
 </script>
 </body>
 </html>
+
