@@ -107,7 +107,6 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 .confirm-card{background:var(--cream);border:1px solid var(--gold);border-radius:10px;padding:18px;text-align:right;margin-top:10px;font-size:13px;line-height:1.9}
 .confirm-card h3{color:var(--gold-dark);margin-bottom:8px;text-align:center}
 .sweet-msg{background:#fff;border:1px dashed var(--gold);border-radius:8px;padding:12px;margin:10px 0;font-size:12px;white-space:pre-line;color:var(--ink)}
-.wa-link-btn{display:inline-block;width:100%;text-align:center;text-decoration:none;background:#25d366;color:#fff;padding:11px;border-radius:6px;font-weight:700;margin-top:8px}
 
 .cart-modal{display:none;position:fixed;inset:0;z-index:115;background:rgba(43,39,35,.65);padding:18px;align-items:center;justify-content:center}
 .cart-box{background:var(--cream-card);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;padding:24px;border-radius:12px;border:1px solid var(--border)}
@@ -226,7 +225,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <section class="about" id="about"><h2>STUDIO IMPRESSION</h2><div class="underline"></div><p data-i18n="about_desc">للطباعة الرقمية والتصميم الإبداعي — نؤمن أن كل فكرة تستحق أن ترى النور بدقة وأناقة.</p></section>
 <section id="contact">
  <div class="heading"><h2 data-i18n="contact_title">لنتواصل</h2><div class="underline"></div><p data-i18n="contact_sub">للطلبات والاستفسارات نحن هنا لمساعدتك.</p></div>
- <div class="contact-card"><h3>STUDIO IMPRESSION</h3><p>تلمسان – الجزائر</p><p>التصميم والطباعة حسب الطلب</p><p>واتساب الطلبات: 0666908506</p><p>صفحاتنا: Facebook: Tlemcen impression | Instagram: S.impression</p></div>
+ <div class="contact-card"><h3>STUDIO IMPRESSION</h3><p>تلمسان – الجزائر</p><p>التصميم والطباعة حسب الطلب</p><p>صفحاتنا: Facebook: Tlemcen impression | Instagram: S.impression</p></div>
 </section>
 </main>
 <footer><div class="logo">STUDIO <span>IMPRESSION</span></div><p>Boutique Printing Studio — Creativity in every impression.</p><p>© 2027 STUDIO IMPRESSION</p></footer>
@@ -263,7 +262,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 
 <!-- Order Modal -->
 <div class="order-modal" id="orderModal"><div class="order-box">
- <h2>تأكيد طلبك</h2><p class="form-intro">املئي معلوماتك لإرسال الطلب وإصدار إيصال الطلب</p>
+ <h2>تأكيد طلبك</h2><p class="form-intro">املئي معلوماتك لإرسال الطلب وإصدار إيصال الطلب مباشرة عبر الموقع</p>
  <form id="orderForm">
   <input id="productName" readonly required aria-label="المنتج">
   <input id="customerName" type="text" placeholder="الاسم واللقب *" autocomplete="name" required>
@@ -334,12 +333,11 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
   <button type="button" class="close-order" onclick="closeOrder()">إلغاء</button>
  </form>
  <div id="orderConfirmation" style="display:none"></div>
- <p class="whatsapp-note">يُعرض إيصال الطلب فوراً على الموقع ويُوجّه الطلب إلى واتساب الاستوديو (0666908506).</p>
+ <p class="whatsapp-note">يُعرض إيصال الطلب فوراً على الموقع ويُرسل طلبكِ تلقائياً إلى فريق STUDIO IMPRESSION.</p>
 </div></div>
 
 <script>
-const ORDER_WEBHOOK_URL = "";
-const FALLBACK_WA_TARGET = "213666908506";
+const ORDER_WEBHOOK_URL = "https://hook.eu1.make.com/qyivihnzaifw3dfcif0rl7y7uphyuf6w";
 const ALGERIA_GEO_URL = "https://raw.githubusercontent.com/islam-re/Algeria-wilayas/main/json/wilaya-daira-commune/wilaya-daira-commune-arabic.json";
 const SHOW_COMBINED_TOTAL = true;
 
@@ -824,24 +822,17 @@ function buildSweetConfirmation(data){
  return `يا أهلاً وسهلاً بكِ ${data.name} 🤍✨\nيسعدنا جداً في STUDIO IMPRESSION استلام طلبكِ وتأكيده بكل حب!\n\n🧾 رقم الإيصال: ${data.receiptId}\n🎀 المنتج: ${data.product} (الكمية: ${data.qty})\n📍 التوصيل: ${data.wName} — ${data.commune} — ${data.deliveryText}\n💰 الإجمالي: ${data.totalText}\n\nبدأنا نُحضّر تفاصيلكِ بعناية لتصل إليكِ بأجمل صورة 🌸`;
 }
 
-function normalizePhoneWa(raw){
- const digits=(raw||"").replace(/\D/g,"");
- if(!digits)return "";
- if(digits.startsWith("213"))return digits;
- if(digits.startsWith("0"))return "213"+digits.slice(1);
- return digits;
-}
-
 function copySweetMsg(btn){
  const box=document.getElementById("sweetMsgBox");
  if(!box)return;
  navigator.clipboard?.writeText(box.textContent.trim()).then(()=>{
-  btn.textContent="تم نسخ الرسالة اللطيفة ✓";
+  btn.textContent="تم نسخ رسالة التأكيد اللطيفة ✓";
  });
 }
 
 document.getElementById("orderForm").addEventListener("submit",async function(e){
  e.preventDefault();
+ const submitBtn=document.getElementById("submitOrderBtn");
  const product=document.getElementById("productName").value;
  const name=document.getElementById("customerName").value.trim();
  const phone=document.getElementById("customerPhone").value.trim();
@@ -875,24 +866,24 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  savedOrders.unshift(payload);
  localStorage.setItem("si_orders",JSON.stringify(savedOrders.slice(0,100)));
 
- const sweetMsg=buildSweetConfirmation({receiptId,name,product,qty,wName,commune,deliveryText,totalText});
- const message=`إيصال طلب جديد - STUDIO IMPRESSION\nرقم الإيصال: ${receiptId}\nالمنتج: ${product}\nالاسم واللقب: ${name}\nرقم الهاتف: ${phone}\nالولاية: ${wName}\nالبلدية: ${commune}\nالقرية/الحي: ${village}\nالتوصيل: ${deliveryText}\nالكمية: ${qty}\nالإجمالي: ${totalText}\nالوصف: ${details||"لا يوجد"}\nصورة مرفقة: ${orderImageFile?("نعم ("+orderImageFile.name+")"):"لا يوجد"}`;
- const waUrl="https://wa.me/"+FALLBACK_WA_TARGET+"?text="+encodeURIComponent(message);
- const custWaDigits=normalizePhoneWa(phone);
- const custWaUrl=custWaDigits?("https://wa.me/"+custWaDigits+"?text="+encodeURIComponent(sweetMsg)):"";
-
+ submitBtn.disabled=true;
+ let sentOk=false;
  if(ORDER_WEBHOOK_URL){
   try{
-   await fetch(ORDER_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-  }catch(_){}
+   const resp=await fetch(ORDER_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+   sentOk=resp.ok;
+  }catch(_){
+   sentOk=false;
+  }
  }
+ submitBtn.disabled=false;
 
- window.open(waUrl,"_blank");
-
+ const sweetMsg=buildSweetConfirmation({receiptId,name,product,qty,wName,commune,deliveryText,totalText});
  document.getElementById("orderForm").style.display="none";
  const conf=document.getElementById("orderConfirmation");conf.style.display="block";
  conf.innerHTML=`<div class="confirm-card">
   <h3>تم تسجيل طلبك — إيصال الطلب</h3>
+  <p><strong>حالة الإرسال:</strong> ${sentOk?"تم إرسال الطلب إلى فريق STUDIO IMPRESSION بنجاح ✓":"تم حفظ الإيصال محلياً، يُرجى التحقق من اتصال الشبكة."}</p>
   <p><strong>رقم الإيصال:</strong> ${receiptId}</p>
   <p><strong>الزبون:</strong> ${name}</p>
   <p><strong>الهاتف:</strong> ${phone}</p>
@@ -902,8 +893,6 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   <p><strong>الإجمالي:</strong> ${totalText}</p>
   <div class="sweet-msg" id="sweetMsgBox">${sweetMsg}</div>
   <button type="button" onclick="copySweetMsg(this)">نسخ رسالة التأكيد اللطيفة</button>
-  ${custWaUrl?`<a class="wa-link-btn" href="${custWaUrl}" target="_blank" rel="noopener">إرسال رسالة التأكيد للزبونة عبر واتساب</a>`:""}
-  <a class="wa-link-btn" style="background:#128c7e" href="${waUrl}" target="_blank" rel="noopener">فتح واتساب الاستوديو (0666908506)</a>
   <button class="button" onclick="closeOrder()">إغلاق</button>
  </div>`;
 });
