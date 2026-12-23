@@ -364,13 +364,15 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
   <button type="button" class="close-order" onclick="closeOrder()">إلغاء</button>
  </form>
  <div id="orderConfirmation" style="display:none"></div>
- <p class="whatsapp-note">يُعرض إيصال الطلب فوراً على الموقع ويُرسل طلبكِ تلقائياً إلى فريق STUDIO IMPRESSION.</p>
+ <p class="whatsapp-note">يُعرض إيصال الطلب فوراً على الموقع ويُرسل طلبكِ تلقائياً إلى Supabase وفريق STUDIO IMPRESSION.</p>
 </div></div>
 
 <div id="siToast" class="si-toast" role="status" aria-live="polite"></div>
 
 <script>
 const ORDER_WEBHOOK_URL = "https://hook.eu1.make.com/qyivihnzaifw3dfcif0rl7y7uphyuf6w";
+const SUPABASE_ORDERS_URL = "https://rppgadjsonemqyoubwmr.supabase.co/rest/v1/orders";
+const SUPABASE_ANON_KEY = "PUT_YOUR_ANON_KEY_HERE";
 const ALGERIA_GEO_URL = "https://raw.githubusercontent.com/islam-re/Algeria-wilayas/main/json/wilaya-daira-commune/wilaya-daira-commune-arabic.json";
 const SHOW_COMBINED_TOTAL = true;
 
@@ -928,29 +930,72 @@ function copySweetMsg(btn){
  });
 }
 
-async function sendOrderToWebhook(payload){
- const cleanPayload = {
-  receiptId: payload.receiptId || "",
-  createdAt: payload.createdAt || new Date().toISOString(),
-  name: payload.name || "",
-  phone: payload.phone || "",
-  phone2: payload.phone2 || "",
-  phonesDisplay: payload.phonesDisplay || "",
-  wilaya: payload.wilaya || "",
-  commune: payload.commune || "",
-  village: payload.village || "",
-  product: payload.product || "",
+function buildCleanOrderPayload(payload){
+ return {
+  receiptId: String(payload.receiptId || "").trim(),
+  createdAt: String(payload.createdAt || new Date().toISOString()),
+  name: String(payload.name || "").trim(),
+  phone: String(payload.phone || "").trim(),
+  phone2: String(payload.phone2 || "").trim(),
+  phonesDisplay: String(payload.phonesDisplay || "").trim(),
+  wilaya: String(payload.wilaya || "").trim(),
+  commune: String(payload.commune || "").trim(),
+  village: String(payload.village || "").trim(),
+  product: String(payload.product || "").trim(),
   qty: Number(payload.qty) || 1,
-  deliveryType: payload.deliveryType || "domicile",
+  deliveryType: String(payload.deliveryType || "domicile"),
   deliveryFee: Number(payload.deliveryFee) || 0,
-  deliveryText: payload.deliveryText || "",
-  totalText: payload.totalText || "",
-  details: payload.details || "لا يوجد",
+  deliveryText: String(payload.deliveryText || "").trim(),
+  totalText: String(payload.totalText || "").trim(),
+  details: String(payload.details || "لا يوجد").trim(),
   hasImage: Boolean(payload.hasImage),
-  imageName: payload.imageName || "",
-  telegramMessage: payload.telegramMessage || ""
+  imageName: String(payload.imageName || "").trim(),
+  telegramMessage: String(payload.telegramMessage || "").trim()
  };
+}
 
+async function sendOrderToSupabase(payload){
+ if(!SUPABASE_ORDERS_URL || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY==="PUT_YOUR_ANON_KEY_HERE"){
+  return { ok: false, mode: "missing_supabase_key" };
+ }
+ const p = buildCleanOrderPayload(payload);
+ const row = {
+  receipt_id: p.receiptId,
+  product: p.product,
+  qty: String(p.qty),
+  name: p.name,
+  phone: p.phone,
+  phone2: p.phone2,
+  wilaya: p.wilaya,
+  commune: p.commune,
+  village: p.village,
+  delivery_fee: String(p.deliveryFee),
+  delivery_text: p.deliveryText,
+  total_text: p.totalText,
+  details: p.details
+ };
+ try{
+  const res = await fetch(SUPABASE_ORDERS_URL, {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json",
+    "apikey": SUPABASE_ANON_KEY,
+    "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+    "Prefer": "return=minimal"
+   },
+   body: JSON.stringify(row)
+  });
+  if(res.ok)return { ok: true, mode: "supabase_ok" };
+  const errText = await res.text().catch(()=>"");
+  return { ok: false, mode: `supabase_${res.status}`, error: errText };
+ }catch(_){
+  return { ok: false, mode: "supabase_network_error" };
+ }
+}
+
+async function sendOrderToWebhook(payload){
+ const cleanPayload = buildCleanOrderPayload(payload);
+ if(!ORDER_WEBHOOK_URL)return { ok: false, mode: "missing_url" };
  try{
   const resp = await fetch(ORDER_WEBHOOK_URL, {
    method: "POST",
@@ -972,6 +1017,16 @@ async function sendOrderToWebhook(payload){
    return { ok: false, mode: "network_error" };
   }
  }
+}
+
+async function submitStudioImpressionOrder(payload){
+ const [sbRes, whRes] = await Promise.allSettled([
+  sendOrderToSupabase(payload),
+  sendOrderToWebhook(payload)
+ ]);
+ const supabase = sbRes.status === "fulfilled" ? sbRes.value : { ok: false, mode: "supabase_error" };
+ const webhook = whRes.status === "fulfilled" ? whRes.value : { ok: false, mode: "webhook_error" };
+ return { supabase, webhook };
 }
 
 document.getElementById("orderForm").addEventListener("submit",async function(e){
@@ -1019,7 +1074,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
 
  const payload={
   receiptId,createdAt:new Date().toISOString(),product,name,phone,phone2,phonesDisplay,
-  wilaya:wName,commune,village,deliveryType:dtype,deliveryFee:fee,qty,totalText,
+  wilaya:wName,commune,village,deliveryType:dtype,deliveryFee:fee,deliveryText,qty,totalText,
   details:details||"لا يوجد",hasImage:Boolean(orderImageFile),imageName:orderImageFile?orderImageFile.name:"",
   telegramMessage
  };
@@ -1029,15 +1084,12 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  renderSavedOrdersCount();
 
  submitBtn.disabled=true;
- let sendResult={ok:false,mode:"missing_url"};
- if(ORDER_WEBHOOK_URL){
-  sendResult=await sendOrderToWebhook(payload);
- }
+ const sendResult=await submitStudioImpressionOrder(payload);
  submitBtn.disabled=false;
 
- const statusLabel=sendResult.ok
-  ? "تم إرسال الطلب وحفظه في «طلباتي» — إذا وصلت رسالة فارغة في Telegram فراجع ربط {{telegramMessage}} داخل Make ✓"
-  : `تم حفظ الإيصال في «طلباتي» (${sendResult.mode})، يُرجى التحقق من الشبكة أو إعدادات Make.`;
+ const sbStatus = sendResult.supabase.ok ? "Supabase ✓" : `Supabase (${sendResult.supabase.mode})`;
+ const whStatus = sendResult.webhook.ok ? "Make ✓" : `Make (${sendResult.webhook.mode})`;
+ const statusLabel=`تم حفظ الإيصال في «طلباتي» — ${sbStatus} | ${whStatus}`;
 
  const sweetMsg=buildSweetConfirmation({receiptId,name,phonesDisplay,product,qty,wName,commune,deliveryText,totalText});
  document.getElementById("orderForm").style.display="none";
