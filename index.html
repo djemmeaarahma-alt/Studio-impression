@@ -929,29 +929,47 @@ function copySweetMsg(btn){
 }
 
 async function sendOrderToWebhook(payload){
- const params=new URLSearchParams();
- Object.entries(payload).forEach(([k,v])=>params.append(k,String(v??"")));
- params.append("payload",JSON.stringify(payload));
+ const cleanPayload = {
+  receiptId: payload.receiptId || "",
+  createdAt: payload.createdAt || new Date().toISOString(),
+  name: payload.name || "",
+  phone: payload.phone || "",
+  phone2: payload.phone2 || "",
+  phonesDisplay: payload.phonesDisplay || "",
+  wilaya: payload.wilaya || "",
+  commune: payload.commune || "",
+  village: payload.village || "",
+  product: payload.product || "",
+  qty: Number(payload.qty) || 1,
+  deliveryType: payload.deliveryType || "domicile",
+  deliveryFee: Number(payload.deliveryFee) || 0,
+  deliveryText: payload.deliveryText || "",
+  totalText: payload.totalText || "",
+  details: payload.details || "لا يوجد",
+  hasImage: Boolean(payload.hasImage),
+  imageName: payload.imageName || "",
+  telegramMessage: payload.telegramMessage || ""
+ };
+
  try{
-  const resp=await fetch(ORDER_WEBHOOK_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
-   body:params.toString()
+  const resp = await fetch(ORDER_WEBHOOK_URL, {
+   method: "POST",
+   headers: { "Content-Type": "application/json;charset=UTF-8" },
+   body: JSON.stringify(cleanPayload)
   });
-  if(resp.ok)return {ok:true,mode:"form_cors"};
-  return {ok:false,mode:"http_"+resp.status};
+  if (resp.ok) return { ok: true, mode: "json_cors" };
+  return { ok: false, mode: "http_" + resp.status };
  }catch(_){
   try{
-   const bodyStr=JSON.stringify(payload);
-   await fetch(ORDER_WEBHOOK_URL,{
-    method:"POST",
-    mode:"no-cors",
-    headers:{"Content-Type":"application/json;charset=UTF-8"},
-    body:bodyStr
+   await fetch(ORDER_WEBHOOK_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json;charset=UTF-8" },
+    body: JSON.stringify(cleanPayload)
    });
-   return {ok:true,mode:"json_no_cors"};
+   return { ok: true, mode: "json_no_cors" };
   }catch(__){
-   return {ok:false,mode:"network_error"};
+   return { ok: false, mode: "network_error" };
   }
  }
 }
