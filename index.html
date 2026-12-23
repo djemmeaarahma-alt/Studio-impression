@@ -88,6 +88,8 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 .order-box h2{text-align:center;margin-bottom:14px;font-size:21px}
 .order-box .form-intro{text-align:center;font-size:12px;color:var(--muted);margin-bottom:14px}
 .order-box input,.order-box textarea,.order-box select{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid var(--border);border-radius:5px;font-family:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.phone-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phone-row input{margin:8px 0}
 .order-box input:focus,.order-box textarea:focus,.order-box select:focus{outline:1px solid var(--gold)}
 .order-box label{font-size:12px;color:var(--muted);display:block;margin-top:6px}
 .order-box button{width:100%;padding:12px;margin-top:10px;background:var(--gold);color:white;border:none;cursor:pointer;font-family:inherit;border-radius:4px}
@@ -149,7 +151,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 .custom-preview{width:100%;max-height:220px;object-fit:contain;margin-top:10px;display:none;border:1px solid var(--border);border-radius:6px;background:var(--cream)}
 .si-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2b2723;color:#fff;padding:10px 18px;border-radius:8px;z-index:300;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .25s}
 .si-toast.show{opacity:1}
-@media(max-width:500px){.coloring-grid{grid-template-columns:1fr}.coloring-item img{height:260px}}
+@media(max-width:500px){.coloring-grid{grid-template-columns:1fr}.coloring-item img{height:260px}.phone-row{grid-template-columns:1fr}}
 @media(max-width:750px){header{flex-direction:column;gap:12px}nav{gap:12px;justify-content:center}.categories{grid-template-columns:repeat(2,1fr)}.category{min-height:190px}.products{grid-template-columns:1fr}section{padding:60px 6%}.product-image{height:240px}}
 @media(max-width:500px){.planner-grid,.planner-gallery{grid-template-columns:1fr}.planner-card img{height:220px}.categories{grid-template-columns:1fr}.delivery-rates-grid{grid-template-columns:1fr}}
 .product-price{font-weight:700;color:var(--gold-dark);margin:8px 0}
@@ -268,7 +270,10 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
  <form id="orderForm">
   <input id="productName" readonly required aria-label="المنتج">
   <input id="customerName" type="text" placeholder="الاسم واللقب *" autocomplete="name" required>
-  <input id="customerPhone" type="tel" placeholder="رقم الهاتف *" autocomplete="tel" required>
+  <div class="phone-row">
+   <input id="customerPhone" type="tel" placeholder="رقم الهاتف 1 *" autocomplete="tel" required>
+   <input id="customerPhone2" type="tel" placeholder="رقم الهاتف 2 (اختياري)" autocomplete="tel">
+  </div>
 
   <label>جدول التوصيل المعتمد (يمكن التبديل)</label>
   <select id="tariffHub" onchange="updateDeliveryInfo()">
@@ -845,7 +850,7 @@ function previewOrderImage(event){
 }
 
 function buildSweetConfirmation(data){
- return `يا أهلاً وسهلاً بكِ ${data.name} 🤍✨\nيسعدنا جداً في STUDIO IMPRESSION استلام طلبكِ وتأكيده بكل حب!\n\n🧾 رقم الإيصال: ${data.receiptId}\n🎀 المنتج: ${data.product} (الكمية: ${data.qty})\n📍 التوصيل: ${data.wName} — ${data.commune} — ${data.deliveryText}\n💰 الإجمالي: ${data.totalText}\n\nبدأنا نُحضّر تفاصيلكِ بعناية لتصل إليكِ بأجمل صورة 🌸`;
+ return `يا أهلاً وسهلاً بكِ ${data.name} 🤍✨\nيسعدنا جداً في STUDIO IMPRESSION استلام طلبكِ وتأكيده بكل حب!\n\n🧾 رقم الإيصال: ${data.receiptId}\n📞 الهاتف: ${data.phonesDisplay}\n🎀 المنتج: ${data.product} (الكمية: ${data.qty})\n📍 التوصيل: ${data.wName} — ${data.commune} — ${data.deliveryText}\n💰 الإجمالي: ${data.totalText}\n\nبدأنا نُحضّر تفاصيلكِ بعناية لتصل إليكِ بأجمل صورة 🌸`;
 }
 
 function copySweetMsg(btn){
@@ -857,24 +862,27 @@ function copySweetMsg(btn){
 }
 
 async function sendOrderToWebhook(payload){
- const bodyStr=JSON.stringify(payload);
+ const params=new URLSearchParams();
+ Object.entries(payload).forEach(([k,v])=>params.append(k,String(v??"")));
+ params.append("payload",JSON.stringify(payload));
  try{
   const resp=await fetch(ORDER_WEBHOOK_URL,{
    method:"POST",
-   headers:{"Content-Type":"text/plain;charset=UTF-8"},
-   body:bodyStr
+   headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
+   body:params.toString()
   });
-  if(resp.ok)return {ok:true,mode:"cors"};
+  if(resp.ok)return {ok:true,mode:"form_cors"};
   return {ok:false,mode:"http_"+resp.status};
  }catch(_){
   try{
+   const bodyStr=JSON.stringify(payload);
    await fetch(ORDER_WEBHOOK_URL,{
     method:"POST",
     mode:"no-cors",
-    headers:{"Content-Type":"text/plain;charset=UTF-8"},
+    headers:{"Content-Type":"application/json;charset=UTF-8"},
     body:bodyStr
    });
-   return {ok:true,mode:"no-cors"};
+   return {ok:true,mode:"json_no_cors"};
   }catch(__){
    return {ok:false,mode:"network_error"};
   }
@@ -887,10 +895,11 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  const product=document.getElementById("productName").value;
  const name=document.getElementById("customerName").value.trim();
  const phone=document.getElementById("customerPhone").value.trim();
+ const phone2=document.getElementById("customerPhone2").value.trim();
  const wilayaCode=document.getElementById("customerWilaya").value;
  const qty=Math.max(1,Number(document.getElementById("quantity").value)||1);
  const details=document.getElementById("orderDetails").value.trim();
- if(!name||!phone||!wilayaCode){showToast("يرجى ملء الاسم ورقم الهاتف والولاية.");return;}
+ if(!name||!phone||!wilayaCode){showToast("يرجى ملء الاسم ورقم الهاتف 1 والولاية.");return;}
  const hub=document.getElementById("tariffHub").value;
  const w=tariffs[hub]&&tariffs[hub][Number(wilayaCode)];
  if(!w){showToast("يتعذر التوصيل إلى هذه الولاية، نعتذر عن ذلك.");return;}
@@ -907,11 +916,27 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
    ? `${prodTotal + fee} دج (المنتجات: ${prodTotal} دج + التوصيل: ${fee} دج)`
    : `${prodTotal} دج (المنتجات فقط — التوصيل منفصل: ${fee} دج)`;
  }
+ const phonesDisplay=phone2?`${phone} / ${phone2}`:phone;
  const receiptId="SI-"+Date.now().toString().slice(-6);
+ const telegramMessage=[
+  "📦 طلب جديد — STUDIO IMPRESSION",
+  `🧾 الإيصال: ${receiptId}`,
+  `👤 الزبون: ${name}`,
+  `📞 الهاتف 1: ${phone}`,
+  `📱 الهاتف 2: ${phone2 || "لا يوجد"}`,
+  `🎀 المنتج: ${product} (الكمية: ${qty})`,
+  `📍 العنوان: ${wName} — ${commune} — ${village}`,
+  `🚚 التوصيل: ${deliveryText}`,
+  `💰 الإجمالي: ${totalText}`,
+  `📝 التفاصيل: ${details || "لا يوجد"}`,
+  orderImageFile ? `🖼 صورة مرفقة: ${orderImageFile.name}` : ""
+ ].filter(Boolean).join("\n");
+
  const payload={
-  receiptId,createdAt:new Date().toISOString(),product,name,phone,wilaya:wName,commune,village,
-  deliveryType:dtype,deliveryFee:fee,qty,totalText,details:details||"لا يوجد",
-  hasImage:Boolean(orderImageFile),imageName:orderImageFile?orderImageFile.name:""
+  receiptId,createdAt:new Date().toISOString(),product,name,phone,phone2:phone2||"لا يوجد",phonesDisplay,
+  wilaya:wName,commune,village,deliveryType:dtype,deliveryFee:fee,qty,totalText,
+  details:details||"لا يوجد",hasImage:Boolean(orderImageFile),imageName:orderImageFile?orderImageFile.name:"",
+  telegramMessage
  };
  const savedOrders=JSON.parse(localStorage.getItem("si_orders")||"[]");
  savedOrders.unshift(payload);
@@ -925,12 +950,10 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  submitBtn.disabled=false;
 
  const statusLabel=sendResult.ok
-  ? (sendResult.mode==="no-cors"
-      ? "تم إرسال الطلب إلى فريق STUDIO IMPRESSION (بوضع no-cors) — تحققي من Make ✓"
-      : "تم إرسال الطلب إلى فريق STUDIO IMPRESSION بنجاح ✓")
+  ? "تم إرسال الطلب إلى فريق STUDIO IMPRESSION — إذا وصلت رسالة فارغة في Telegram فراجع ربط المتغير {{telegramMessage}} داخل Make ✓"
   : `تم حفظ الإيصال محلياً (${sendResult.mode})، يُرجى التحقق من الشبكة أو إعدادات Make.`;
 
- const sweetMsg=buildSweetConfirmation({receiptId,name,product,qty,wName,commune,deliveryText,totalText});
+ const sweetMsg=buildSweetConfirmation({receiptId,name,phonesDisplay,product,qty,wName,commune,deliveryText,totalText});
  document.getElementById("orderForm").style.display="none";
  const conf=document.getElementById("orderConfirmation");conf.style.display="block";
  conf.innerHTML=`<div class="confirm-card">
@@ -938,7 +961,7 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   <p><strong>حالة الإرسال:</strong> ${statusLabel}</p>
   <p><strong>رقم الإيصال:</strong> ${receiptId}</p>
   <p><strong>الزبون:</strong> ${name}</p>
-  <p><strong>الهاتف:</strong> ${phone}</p>
+  <p><strong>الهاتف:</strong> ${phonesDisplay}</p>
   <p><strong>المنتج:</strong> ${product} (الكمية: ${qty})</p>
   <p><strong>العنوان:</strong> ${wName} — ${commune} — ${village}</p>
   <p><strong>التوصيل:</strong> ${deliveryText}</p>
