@@ -1,416 +1,968 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STUDIO IMPRESSION</title>
-  <style>
-    :root {
-      --bg: #f6f1ea;
-      --card: #ffffff;
-      --text: #2e2620;
-      --muted: #6e6259;
-      --accent: #9c7d63;
-      --border: #dfd4c7;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f3ec">
+<title>STUDIO IMPRESSION | Boutique Printing Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --cream:#f7f3ec;
+ --cream-card:#fbf9f5;
+ --gold:#a98d68;
+ --gold-dark:#8b7150;
+ --border:#d8c8b0;
+ --ink:#2b2723;
+ --muted:#7c746a;
+ --white:#ffffff
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+header{background:var(--cream-card);padding:14px 6%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.brand-logo-img{height:48px;width:auto;object-fit:contain;border:1px solid var(--border);border-radius:4px;background:var(--cream)}
+.logo{direction:ltr;font-size:19px;letter-spacing:2px;font-weight:700;color:var(--ink)}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;color:var(--muted);font-size:13px;transition:.2s}
+nav a:hover{color:var(--gold-dark)}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lang-select{border:1px solid var(--border);background:var(--cream);color:var(--ink);padding:6px 10px;border-radius:5px;font-family:inherit;font-size:12px;cursor:pointer}
+.cart-btn{border:1px solid var(--gold);background:var(--gold);color:#fff;padding:7px 14px;border-radius:5px;font-family:inherit;font-size:12px;cursor:pointer;font-weight:700}
+.cart-btn:hover{background:var(--gold-dark);border-color:var(--gold-dark)}
+.hero{background:linear-gradient(180deg,var(--cream) 0%,var(--cream-card) 100%);min-height:490px;display:flex;align-items:center;justify-content:center;text-align:center;padding:75px 20px;border-bottom:1px solid var(--border)}
+.hero-content{max-width:760px;border:1px solid var(--border);padding:42px 26px;background:var(--cream)}
+.small-title{color:var(--gold-dark);letter-spacing:3px;font-size:12px;direction:ltr}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.55;margin:18px 0;font-weight:700;color:var(--ink)}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:15px;line-height:2.2}
+.button{display:inline-block;background:var(--gold);color:white;padding:13px 35px;text-decoration:none;margin-top:25px;border-radius:3px;font-size:13px;transition:.3s;border:0;cursor:pointer;font-family:inherit}
+.button:hover{background:var(--gold-dark)}
+section{padding:82px 8%}
+.heading{text-align:center;margin-bottom:44px}
+.heading h2{font-size:27px;font-weight:600;color:var(--ink)}
+.heading p{font-size:13px;color:var(--muted);margin-top:10px}
+.underline{width:46px;height:2px;background:var(--gold);margin:14px auto}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.category{position:relative;overflow:hidden;border:1px solid var(--border);min-height:210px;padding:34px 18px;text-align:center;transition:.3s;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--cream-card)}
+.category .cat-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.34;transition:.35s}
+.category::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,243,236,.52) 0%,rgba(247,243,236,.82) 100%);z-index:1;transition:.35s}
+.category:hover .cat-bg{transform:scale(1.06);opacity:.48}
+.category:hover::after{background:linear-gradient(180deg,rgba(247,243,236,.38) 0%,rgba(247,243,236,.72) 100%)}
+.category:hover{border-color:var(--gold);transform:translateY(-4px)}
+.category > :not(.cat-bg){position:relative;z-index:2}
+.category .number{color:var(--gold-dark);font-size:12px;letter-spacing:2px;font-weight:800}
+.category h3{font-size:18px;margin-top:10px;color:var(--ink)}
+.category p{font-size:12px;color:var(--ink);margin-top:8px;font-weight:600}
 
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 16px;
-    }
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.product{border:1px solid var(--border);background:var(--cream-card);overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.product:hover{transform:translateY(-5px);border-color:var(--gold)}
+.product-image{position:relative;height:270px;background:var(--cream);display:flex;justify-content:center;align-items:center;color:var(--gold);font-size:48px;overflow:hidden;border-bottom:1px solid var(--border)}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-info{padding:22px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.product-info h3{font-size:16px;color:var(--ink)}
+.product-info p{color:var(--muted);font-size:12px;line-height:2;margin-top:9px}
+.product-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.order-button{display:inline-block;color:var(--gold-dark);background:transparent;border:0;border-bottom:1px solid var(--gold);padding:5px 12px;font-family:inherit;font-size:13px;cursor:pointer}
+.order-button:hover{color:var(--ink)}
+.order-button:disabled{opacity:.45;cursor:not-allowed}
+.add-cart-btn{background:var(--cream);color:var(--ink);border:1px solid var(--border);border-radius:4px;padding:5px 12px;font-family:inherit;font-size:12px;cursor:pointer}
+.add-cart-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.about{background:var(--cream-card);text-align:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.about h2{font-size:27px;margin-bottom:16px}
+.about p{max-width:660px;margin:auto;line-height:2.4;font-size:14px;color:var(--muted)}
+.contact{text-align:center}
+.contact-card{max-width:600px;margin:auto;border:1px solid var(--border);padding:40px 20px;background:var(--cream-card)}
+.contact-card h3{font-size:20px}
+.contact-card p{color:var(--muted);font-size:13px;margin-top:14px;line-height:2}
+.contact-card a{color:var(--gold-dark);text-decoration:none}
+footer{background:var(--cream-card);border-top:1px solid var(--border);text-align:center;padding:35px 15px}
+footer p{font-size:11px;color:var(--muted);margin-top:10px}
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
+.order-modal{display:none;position:fixed;inset:0;z-index:120;background:rgba(43,39,35,.65);padding:20px;align-items:center;justify-content:center}
+.order-box{background:var(--cream-card);width:100%;max-width:490px;padding:25px;border-radius:12px;max-height:92vh;overflow-y:auto;border:1px solid var(--border)}
+.order-box h2{text-align:center;margin-bottom:14px;font-size:21px}
+.order-box .form-intro{text-align:center;font-size:12px;color:var(--muted);margin-bottom:14px}
+.order-box input,.order-box textarea,.order-box select{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid var(--border);border-radius:5px;font-family:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.order-box input:focus,.order-box textarea:focus,.order-box select:focus{outline:1px solid var(--gold)}
+.order-box label{font-size:12px;color:var(--muted);display:block;margin-top:6px}
+.order-box button{width:100%;padding:12px;margin-top:10px;background:var(--gold);color:white;border:none;cursor:pointer;font-family:inherit;border-radius:4px}
+.order-box .close-order{background:#7c746a}
+.file-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.file-btn{width:auto !important;margin-top:0 !important;background:var(--cream) !important;color:var(--ink) !important;border:1px solid var(--border) !important;border-radius:6px !important;padding:8px 14px !important;font-weight:700;cursor:pointer}
+.file-name{font-size:12px;color:var(--muted)}
+.whatsapp-note{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
+.delivery-box{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0;font-size:12px}
+.delivery-rates-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.rate-pill{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:.2s}
+.rate-pill.active{border-color:var(--gold);background:#fbf6ee;box-shadow:0 0 0 1px var(--gold)}
+.rate-pill span{display:block;font-size:11px;color:var(--muted)}
+.rate-pill strong{display:block;font-size:15px;color:var(--gold-dark);margin-top:2px}
+.delivery-alert{background:#fff5f0;border:1px solid #d4a38d;color:#8a4932;border-radius:8px;padding:10px 12px;margin:8px 0;font-size:12px;font-weight:600}
+.geo-status{font-size:11px;color:var(--muted);margin:4px 0 8px}
+.confirm-card{background:var(--cream);border:1px solid var(--gold);border-radius:10px;padding:18px;text-align:right;margin-top:10px;font-size:13px;line-height:1.9}
+.confirm-card h3{color:var(--gold-dark);margin-bottom:8px;text-align:center}
 
-    header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
+.cart-modal{display:none;position:fixed;inset:0;z-index:115;background:rgba(43,39,35,.65);padding:18px;align-items:center;justify-content:center}
+.cart-box{background:var(--cream-card);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;padding:24px;border-radius:12px;border:1px solid var(--border)}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;flex-wrap:wrap;background:#fff}
+.cart-qty{display:flex;gap:6px;align-items:center}
+.cart-qty button{width:28px;height:28px;border:1px solid var(--border);background:var(--cream);cursor:pointer;font-family:inherit}
+.cart-summary{background:var(--cream);padding:14px;border-radius:8px;margin-top:12px;font-size:13px;border:1px solid var(--border)}
 
-    .brand-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+.planner-modal{display:none;position:fixed;inset:0;z-index:90;background:rgba(43,39,35,.72);padding:15px;align-items:center;justify-content:center}
+.planner-box{background:var(--cream-card);width:100%;max-width:850px;max-height:92vh;overflow-y:auto;padding:22px;border-radius:10px;border:1px solid var(--border)}
+.planner-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.planner-top h2{font-size:21px}
+.planner-close,.planner-back{border:1px solid var(--border);background:var(--cream);color:var(--gold-dark);padding:9px 14px;cursor:pointer;font-family:inherit}
+.planner-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.planner-card{border:1px solid var(--border);padding:10px;text-align:center;cursor:pointer;background:#fff;transition:.2s}
+.planner-card:hover{border-color:var(--gold);background:var(--cream)}
+.planner-card img{width:100%;height:220px;object-fit:cover;display:block}
+.planner-card h3{font-size:15px;margin-top:10px}
+.planner-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.planner-gallery img{width:100%;height:220px;object-fit:cover;border:1px solid var(--border);border-radius:5px;cursor:zoom-in}
+.planner-image-error{min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;background:var(--cream);border:1px solid var(--border);color:var(--gold-dark);font-size:14px;font-weight:600;line-height:2;border-radius:10px}
+.planner-price-area{margin-top:20px;padding:18px;background:var(--cream);text-align:center;border:1px solid var(--border)}
+.planner-price-area select{width:100%;padding:12px;border:1px solid var(--border);background:#fff;font-family:inherit;margin:10px 0}
+.planner-price{font-size:23px;color:var(--gold-dark);font-weight:700}
+.planner-note{font-size:12px;color:var(--muted);line-height:2;margin-top:15px}
+.planner-order{display:block;width:100%;border:0;background:var(--gold);color:white;padding:13px;margin-top:18px;font-family:inherit;cursor:pointer}
 
-    .brand-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .controls {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    select, button, input, textarea {
-      font: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      background: var(--card);
-      color: var(--text);
-    }
-
-    .cart-btn {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    nav {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 0.95rem;
-    }
-
-    nav a {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card-num {
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .card-btn {
-      margin-top: auto;
-      background: transparent;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .order-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .file-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .file-btn {
-      background: var(--bg);
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .summary {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.95rem;
-    }
-
-    .submit-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-  </style>
+.coloring-modal{display:none;position:fixed;inset:0;z-index:95;background:rgba(43,39,35,.72);padding:15px;align-items:center;justify-content:center}
+.coloring-box{background:var(--cream-card);width:100%;max-width:850px;max-height:92vh;overflow-y:auto;padding:22px;border-radius:10px;border:1px solid var(--border)}
+.coloring-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.coloring-top h2{font-size:21px}
+.coloring-close{border:1px solid var(--border);background:var(--cream);color:var(--gold-dark);padding:9px 14px;cursor:pointer;font-family:inherit}
+.coloring-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.coloring-item{border:1px solid var(--border);padding:10px;text-align:center;background:#fff}
+.coloring-item img{width:100%;height:230px;object-fit:contain;background:var(--cream);display:block}
+.coloring-item strong{display:block;color:var(--gold-dark);font-size:19px;margin-top:8px}
+.size-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.size-btn{border:1px solid var(--border);background:var(--cream);color:var(--gold-dark);padding:5px 11px;border-radius:4px;font-family:inherit;font-size:12px;cursor:pointer;transition:.2s}
+.size-btn:hover,.size-btn.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+.custom-preview{width:100%;max-height:220px;object-fit:contain;margin-top:10px;display:none;border:1px solid var(--border);border-radius:6px;background:var(--cream)}
+@media(max-width:500px){.coloring-grid{grid-template-columns:1fr}.coloring-item img{height:260px}}
+@media(max-width:750px){header{flex-direction:column;gap:12px}nav{gap:12px;justify-content:center}.categories{grid-template-columns:repeat(2,1fr)}.category{min-height:190px}.products{grid-template-columns:1fr}section{padding:60px 6%}.product-image{height:240px}}
+@media(max-width:500px){.planner-grid,.planner-gallery{grid-template-columns:1fr}.planner-card img{height:220px}.categories{grid-template-columns:1fr}.delivery-rates-grid{grid-template-columns:1fr}}
+.product-price{font-weight:700;color:var(--gold-dark);margin:8px 0}
+.pregnancy-planner-cover{display:block;width:min(100%,420px);max-height:520px;object-fit:contain;margin:12px auto 22px;border-radius:12px;border:1px solid var(--border)}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand-row">
-        <div class="brand-title">STUDIO IMPRESSION</div>
-        <div class="controls">
-          <select id="langSelect" aria-label="Language">
-            <option value="ar">العربية</option>
-            <option value="en">English</option>
-            <option value="fr">Français</option>
-            <option value="tzm">Tamazight</option>
-          </select>
-          <button type="button" class="cart-btn" id="cartBtn"></button>
-        </div>
-      </div>
+<header>
+ <div class="brand-wrap">
+  <svg class="brand-logo-img" viewBox="0 0 360 110" width="160" height="48" role="img" aria-label="STUDIO IMPRESSION Logo" xmlns="http://www.w3.org/2000/svg">
+   <rect x="3" y="3" width="354" height="104" fill="#f7f3ec" stroke="#a98d68" stroke-width="2"/>
+   <g transform="translate(180,38)" fill="none" stroke="#8b7150" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-24 6 C-34 -10,-48 -12,-56 -4 C-44 -2,-38 4,-30 12 C-18 14,-6 8,6 2 C18 -4,26 -14,34 -22 C24 -8,14 6,4 16 C-8 22,-18 16,-24 6 Z" fill="#fbf9f5"/>
+    <path d="M10 24 L38 -20 L44 -16 L18 27 Z" fill="#efe6d8"/>
+    <path d="M10 24 L7 31 L18 27"/>
+    <path d="M-40 16 C-28 24,-12 24,2 18" stroke="#a98d68" stroke-width="1.6"/>
+   </g>
+   <text x="180" y="79" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="2.2" fill="#2b2723">STUDIO IMPRESSION</text>
+   <text x="180" y="96" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11" fill="#8b7150">للطباعة الرقمية والتصميم الإبداعي</text>
+  </svg>
+  <div class="logo">STUDIO <span>IMPRESSION</span></div>
+ </div>
+ <nav>
+  <a href="#home" data-i18n="nav.home">الرئيسية</a>
+  <a href="#categories" data-i18n="nav.services">خدماتنا</a>
+  <a href="#products" data-i18n="nav.products">منتجاتنا</a>
+  <a href="#about" data-i18n="nav.about">قصتنا</a>
+  <a href="#contact" data-i18n="nav.contact">التواصل</a>
+ </nav>
+ <div class="header-actions">
+  <select class="lang-select" id="langSelect" aria-label="Language">
+   <option value="ar">العربية</option>
+   <option value="fr">Français</option>
+   <option value="en">English</option>
+   <option value="tzm">Tamazight</option>
+  </select>
+  <button type="button" class="cart-btn" id="cartBtn" onclick="openCart()">السلة (0)</button>
+ </div>
+</header>
 
-      <nav>
-        <a href="#home" data-i18n="nav.home"></a>
-        <a href="#services" data-i18n="nav.services"></a>
-        <a href="#products" data-i18n="nav.products"></a>
-        <a href="#about" data-i18n="nav.about"></a>
-        <a href="#contact" data-i18n="nav.contact"></a>
-      </nav>
-    </header>
+<main>
+<section class="hero" id="home"><div class="hero-content">
+ <div class="small-title">BOUTIQUE PRINTING STUDIO</div>
+ <h1 data-i18n="hero_title">تفاصيل صغيرة،<br><span>انطباعات لا تُنسى.</span></h1>
+ <p data-i18n="hero_desc">للطباعة الرقمية والتصميم الإبداعي — نصنع منتجات مميزة، ونحوّل أفكارك إلى تفاصيل ملموسة.</p>
+ <a href="#products" class="button" data-i18n="hero_cta">اكتشفي مجموعتنا</a>
+</div></section>
 
-    <section class="grid" id="categoriesGrid"></section>
+<section id="categories">
+ <div class="heading"><h2 data-i18n="cat_title">اكتشفي عالمنا</h2><div class="underline"></div><p data-i18n="cat_sub">كل ما تحتاجينه بلمسة إبداعية</p></div>
+ <div class="categories" id="categoriesGrid"></div>
+</section>
 
-    <form class="order-box" id="orderForm">
-      <select id="communeSelect">
-        <option value="" data-i18n="form.chooseCommune"></option>
-        <option value="batna">Batna</option>
-        <option value="barika">Barika</option>
-      </select>
+<section id="products">
+ <div class="heading"><h2 data-i18n="prod_title">منتجاتنا المختارة</h2><div class="underline"></div><p data-i18n="prod_sub">اختاري ما يناسب ذوقك</p></div>
+ <div class="products">
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg" alt="Planner 2027"></div><div class="product-info"><h3>Planner 2027</h3><p>خططي لعامك واجمعي أجمل ذكرياتك.</p><div class="product-actions"><button class="order-button" onclick="openPlanner()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/0502729202911e12c629d2bbac1ab39c.jpg" alt="Coloring Book"></div><div class="product-info"><h3>Coloring Book</h3><p>اكتشفي صفحات التلوين واختاري تصميمك المفضل.</p><div class="product-actions"><button class="order-button" onclick="openColoringBook()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" alt="Writing on Clothes" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Writing on Clothes</div>"'></div><div class="product-info"><h3>Writing on Clothes</h3><p>كتابة وتخصيص الملابس بعبارات وتصاميم مميزة.</p><div class="product-actions"><button class="order-button" onclick="openClothes()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" alt="Logo and Carte Visite"></div><div class="product-info"><h3>Logo &amp; Carte Visite</h3><p>شعارات وبطاقات زيارة بتصاميم أنيقة لهويتك.</p><div class="product-actions"><button class="order-button" onclick="openLogoVisite()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_17b36f84.jpg" alt="To do list" loading="eager" onerror='this.style.display="none"'></div><div class="product-info"><h3>To Do List</h3><p>كراس لتنظيم مهامك اليومية — 35 صفحة.</p><p class="product-price">250 دج للكراس</p><div class="product-actions"><button class="order-button" onclick="openTodoList()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/e63e4c226d906f5dd4546b0ae513d04e.jpg" alt="Calendar" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Calendar</div>"'></div><div class="product-info"><h3>Calendar</h3><p>تقويم بتصاميم متنوعة لتنظيم أيامك.</p><p class="product-price">320 دج</p><div class="product-actions"><button class="order-button" onclick="openCalendar()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_57776cfb.jpg" alt="Study" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Study</div>"'></div><div class="product-info"><h3>Study</h3><p>دفاتر وأدوات تساعدك على تنظيم الدراسة.</p><div class="product-actions"><button class="order-button" onclick="openStudy()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2b08337fffd8352764e826a6ea685706.jpg" alt="Pour la grossesse" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Pour la grossesse</div>"'></div><div class="product-info"><h3>Pour la grossesse</h3><p>مجموعة خاصة بفترة الحمل، بتصاميم لتنظيم ومتابعة هذه المرحلة.</p><div class="product-actions"><button class="order-button" onclick="openPregnancy()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/7160af88029092ffd8e8e5a9c1839f83.jpg" alt="Notebook design" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Notebook design</div>"'></div><div class="product-info"><h3>Notebook Design</h3><p>دفاتر بتصاميم متنوعة، اختاري الغلاف وعدد الصفحات.</p><p class="product-price">ابتداءً من 500 دج</p><div class="product-actions"><button class="order-button" onclick="openNotebookDesign()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_d2149d9d.jpg" alt="Ramadan" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Ramadan</div>"'></div><div class="product-info"><h3>Ramadan</h3><p>مجموعة رمضانية بتصاميم متنوعة وأفكار مميزة.</p><p class="product-price">ابتداءً من 150 دج</p><div class="product-actions"><button class="order-button" onclick="openRamadan()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/e2499cf1f5a11f1b6e336c16ba9e57d1.jpg" alt="Mes recettes" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Mes recettes</div>"'></div><div class="product-info"><h3>Mes recettes</h3><p>دفتر خاص لتجميع وصفاتك المفضلة وتنظيمها.</p><p class="product-price">350 دج</p><div class="product-actions"><button class="order-button" onclick="openRecipes()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/1797606403444.jpg" alt="Professors and supervisors notebooks" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Professors &amp; Supervisors</div>"'></div><div class="product-info"><h3>Professors’ &amp; Supervisors’ Notebooks</h3><p>دفاتر مخصصة للأساتذة والمشرفين بتصاميم أنيقة.</p><p class="product-price">للطلب والاستفسار راسلونا عبر صفحاتنا.</p><div class="product-actions"><button class="order-button" onclick="openProfessorNotebooks()">اكتشفي التصاميم</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/b60db2e71077b772e91f85a784b1ccd4.jpg" alt="Decoration" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Decoration</div>"'></div><div class="product-info"><h3>Decoration</h3><p>لوحات وتصاميم ديكور مطبوعة بمقاسات متعددة.</p><p class="product-price">A3: 200 دج — A2: 400 دج — A1: 600 دج — A0: 900 دج</p><div class="product-actions"><button class="order-button" onclick="openDecoration()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/IMG_aa08f91e-9bd1-45ef-a842-378b333197f5.jpg" alt="Large Brochures" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Large Brochures</div>"'></div><div class="product-info"><h3>Large Brochures</h3><p>مطبوعات وبروشورات كبيرة بمقاسات A3 حتى A0.</p><p class="product-price">A3: 200 دج — A2: 400 دج — A1: 600 دج — A0: 900 دج</p><div class="product-actions"><button class="order-button" onclick="openLargeBrochures()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Budgeting%20book/image_d32ad6fd.jpg" alt="Budgeting Book" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Budgeting Book</div>"'></div><div class="product-info"><h3>Budgeting Book</h3><p>دفتر لتنظيم الميزانية والمصاريف اليومية والشهرية.</p><p class="product-price">1500 دج</p><div class="product-actions"><button class="order-button" onclick="openBudgetingBook()">اكتشفي المجموعة</button></div></div></article>
+ </div>
+</section>
 
-      <input type="text" data-i18n-placeholder="form.communeManual" />
+<section class="about" id="about"><h2>STUDIO IMPRESSION</h2><div class="underline"></div><p data-i18n="about_desc">للطباعة الرقمية والتصميم الإبداعي — نؤمن أن كل فكرة تستحق أن ترى النور بدقة وأناقة.</p></section>
+<section id="contact">
+ <div class="heading"><h2 data-i18n="contact_title">لنتواصل</h2><div class="underline"></div><p data-i18n="contact_sub">للطلبات والاستفسارات نحن هنا لمساعدتك.</p></div>
+ <div class="contact-card"><h3>STUDIO IMPRESSION</h3><p>تلمسان – الجزائر</p><p>التصميم والطباعة حسب الطلب</p><p>صفحاتنا: Facebook: Tlemcen impression | Instagram: S.impression</p></div>
+</section>
+</main>
+<footer><div class="logo">STUDIO <span>IMPRESSION</span></div><p>Boutique Printing Studio — Creativity in every impression.</p><p>© 2027 STUDIO IMPRESSION</p></footer>
 
-      <label data-i18n="form.villageLabel"></label>
-      <select id="villageSelect">
-        <option value="" data-i18n="form.chooseVillage"></option>
-        <option value="center">Centre</option>
-      </select>
+<!-- Modals -->
+<div class="planner-modal" id="plannerModal"><div class="planner-box"><div class="planner-top"><h2 id="plannerTitle">Planner 2027</h2><button class="planner-close" onclick="closePlanner()">إغلاق ✕</button></div><div id="plannerContent"></div></div></div>
+<div class="coloring-modal" id="coloringModal"><div class="coloring-box"><div class="coloring-top"><h2>Coloring Book</h2><button class="coloring-close" onclick="closeColoringBook()">إغلاق ✕</button></div><div class="coloring-grid" id="coloringGrid"></div></div></div>
+<div class="coloring-modal" id="clothesModal"><div class="coloring-box"><div class="coloring-top"><h2>Writing on Clothes</h2><button class="coloring-close" onclick="closeClothes()">إغلاق ✕</button></div><p class="planner-note">اختاري التصميم الذي يعجبك، والسعر يحدد حسب الطلب.</p><div class="coloring-grid" id="clothesGrid"></div></div></div>
+<div class="coloring-modal" id="todoModal"><div class="coloring-box"><div class="coloring-top"><h2>To Do List</h2><button class="coloring-close" onclick="closeTodoList()">إغلاق ✕</button></div><p class="planner-note">كراس To Do List يحتوي على 35 صفحة — السعر: 250 دج.</p><div class="coloring-grid" id="todoGrid"></div></div></div>
+<div class="coloring-modal" id="calendarModal"><div class="coloring-box"><div class="coloring-top"><h2>Calendar</h2><button class="coloring-close" onclick="closeCalendar()">إغلاق ✕</button></div><p class="planner-note">السعر: 320 دج.</p><div class="coloring-grid" id="calendarGrid"></div></div></div>
+<div class="coloring-modal" id="studyModal"><div class="coloring-box"><div class="coloring-top"><h2>Study</h2><button class="coloring-close" onclick="closeStudy()">إغلاق ✕</button></div><p class="planner-note">اختاري التصميم والسعر المناسب لك.</p><div class="coloring-grid" id="studyGrid"></div></div></div>
+<div class="coloring-modal" id="pregnancyModal"><div class="coloring-box"><div class="coloring-top"><h2>Pour la grossesse</h2><button class="coloring-close" onclick="closePregnancy()">إغلاق ✕</button></div><p class="planner-note">Planner — تصاميم مجموعة الحمل.</p><img class="pregnancy-planner-cover" src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/Pour%20la%20grossesse/8c1da746e4b27ce45f908ddaae2c29e8.webp" alt="Planner cover" loading="eager" onerror="this.style.display='none'"><div class="coloring-grid" id="pregnancyGrid"></div></div></div>
+<div class="coloring-modal" id="notebookDesignModal"><div class="coloring-box"><div class="coloring-top"><h2>Notebook Design</h2><button class="coloring-close" onclick="closeNotebookDesign()">إغلاق ✕</button></div><p class="planner-note">اختاري الغلاف والتصميم، ثم حددي عدد الصفحات.</p><h3>الأغلفة</h3><div class="coloring-grid" id="notebookCoversGrid"></div><h3>التصاميم الداخلية</h3><div class="coloring-grid" id="notebookInsideGrid"></div><p class="planner-note"><strong>الأسعار:</strong> 100 صفحة: 500 دج — 150 صفحة: 750 دج — 200 صفحة: 800 دج — 250 صفحة: 1100 دج.</p></div></div>
+<div class="coloring-modal" id="ramadanModal"><div class="coloring-box"><div class="coloring-top"><h2>Ramadan</h2><button class="coloring-close" onclick="closeRamadan()">إغلاق ✕</button></div><div class="coloring-grid" id="ramadanGrid"></div></div></div>
+<div class="coloring-modal" id="recipesModal"><div class="coloring-box"><div class="coloring-top"><h2>Mes recettes</h2><button class="coloring-close" onclick="closeRecipes()">إغلاق ✕</button></div><div class="coloring-grid" id="recipesGrid"></div></div></div>
+<div class="coloring-modal" id="professorNotebooksModal"><div class="coloring-box"><div class="coloring-top"><h2>Professors’ &amp; Supervisors’ Notebooks</h2><button class="coloring-close" onclick="closeProfessorNotebooks()">إغلاق ✕</button></div><div class="coloring-grid" id="professorNotebooksGrid"></div><div class="contact-card"><p><strong>Facebook:</strong> Tlemcen impression</p><p><strong>Instagram:</strong> S.impression</p></div></div></div>
+<div class="coloring-modal" id="decorationModal"><div class="coloring-box"><div class="coloring-top"><h2>Decoration</h2><button class="coloring-close" onclick="closeDecoration()">إغلاق ✕</button></div><p class="planner-note">اضغطي على الحجم المطلوب لإظهار السعر.</p><div class="coloring-grid" id="decorationGrid"></div></div></div>
+<div class="coloring-modal" id="largeBrochuresModal"><div class="coloring-box"><div class="coloring-top"><h2>Large Brochures</h2><button class="coloring-close" onclick="closeLargeBrochures()">إغلاق ✕</button></div><p class="planner-note">مطبوعة — اضغطي على الحجم المطلوب لإظهار السعر.</p><div class="coloring-grid" id="largeBrochuresGrid"></div></div></div>
+<div class="coloring-modal" id="budgetingModal"><div class="coloring-box"><div class="coloring-top"><h2>Budgeting Book</h2><button class="coloring-close" onclick="closeBudgetingBook()">إغلاق ✕</button></div><p class="planner-note">دفتر الميزانية — السعر: 1500 دج.</p><div class="coloring-grid" id="budgetingGrid"></div></div></div>
+<div class="coloring-modal" id="logoVisiteModal"><div class="coloring-box"><div class="coloring-top"><h2>Logo &amp; Carte Visite</h2><button class="coloring-close" onclick="closeLogoVisite()">إغلاق ✕</button></div><div id="logoVisiteContent"></div></div></div>
 
-      <input type="text" data-i18n-placeholder="form.villageManual" />
-      <input type="number" min="1" value="1" id="qtyInput" />
-      <textarea rows="3" id="notesInput"></textarea>
+<!-- Cart Modal -->
+<div class="cart-modal" id="cartModal">
+ <div class="cart-box">
+  <div class="planner-top"><h2>سلة المشتريات (Add to Cart)</h2><button class="planner-close" onclick="closeCart()">إغلاق ✕</button></div>
+  <div id="cartItems"></div>
+  <div class="cart-summary" id="cartSummary"></div>
+  <div class="product-actions">
+   <button class="button" onclick="checkoutCart()">إتمام الطلب من السلة</button>
+   <button class="add-cart-btn" onclick="clearCart()">إفراغ السلة</button>
+  </div>
+ </div>
+</div>
 
-      <label data-i18n="form.fileLabel"></label>
-      <div class="file-row">
-        <input type="file" id="fileInput" hidden />
-        <button type="button" class="file-btn" id="fileBtn" data-i18n="form.chooseFile"></button>
-        <span id="fileName" data-i18n="form.noFile"></span>
-      </div>
+<!-- Order Modal -->
+<div class="order-modal" id="orderModal"><div class="order-box">
+ <h2>تأكيد طلبك</h2><p class="form-intro">املئي معلوماتك لإرسال الطلب وإصدار إيصال الطلب</p>
+ <form id="orderForm">
+  <input id="productName" readonly required aria-label="المنتج">
+  <input id="customerName" type="text" placeholder="الاسم واللقب *" autocomplete="name" required>
+  <input id="customerPhone1" type="tel" placeholder="رقم الهاتف الأول *" autocomplete="tel" required>
+  <input id="customerPhone2" type="tel" placeholder="رقم الهاتف الثاني *" autocomplete="tel" required>
 
-      <div class="summary" id="shippingSummary"></div>
+  <label>جدول التوصيل المعتمد (يمكن التبديل)</label>
+  <select id="tariffHub" onchange="updateDeliveryInfo()">
+   <option value="laghouat">انطلاق الأغواط (الافتراضي)</option>
+   <option value="chlef">انطلاق الشلف</option>
+  </select>
 
-      <button type="submit" class="submit-btn" data-i18n="form.submit"></button>
-    </form>
+  <label>الولاية *</label>
+  <select id="customerWilaya" required onchange="onWilayaChange()">
+   <option value="">اختاري الولاية</option>
+  </select>
+  <div class="geo-status" id="geoStatus">جارٍ تحميل دليل الولايات والبلديات...</div>
+
+  <div id="deliveryAlert" class="delivery-alert" style="display:none"></div>
+
+  <div id="deliveryRatesCard" class="delivery-box" style="display:none">
+   <div><strong>أسعار التوصيل للولاية المختارة (مرة واحدة فقط):</strong></div>
+   <div class="delivery-rates-grid">
+    <div class="rate-pill active" id="pillDomicile" onclick="selectDeliveryType('domicile')">
+     <span>للمنزل (A domicile)</span>
+     <strong id="rateDomVal">0 دج</strong>
+    </div>
+    <div class="rate-pill" id="pillStopdesk" onclick="selectDeliveryType('desk')">
+     <span>للمكتب (Stop desk)</span>
+     <strong id="rateDeskVal">0 دج</strong>
+    </div>
+   </div>
   </div>
 
-  <script>
-    const I18N = {
-      ar: {
-        nav: { home: "الرئيسية", services: "الخدمات", products: "المنتجات", about: "من نحن", contact: "تواصل معنا" },
-        cart: (n) => `السلة (${n})`,
-        categories: [
-          { num: "01", title: "الدفاتر والكراريس", desc: "تصاميم للدراسة والحياة اليومية", cta: "اكتشفي المجموعة" },
-          { num: "02", title: "البلانرات", desc: "خططي أيامك وأهدافك", cta: "اكتشفي المجموعة" },
-          { num: "03", title: "الملصقات", desc: "ملصقات وتغليف أنيق", cta: "اكتشفي المجموعة" }
-        ],
-        form: {
-          chooseCommune: "اختاري البلدية (اختياري)",
-          communeManual: "لم تجدي البلدية؟ اكتبيها هنا (اختياري)",
-          villageLabel: "القرية / الحي (اختياري)",
-          chooseVillage: "اختاري القرية أو الحي (اختياري)",
-          villageManual: "لم تجدي القرية أو الحي؟ اكتبيه هنا (اختياري)",
-          fileLabel: "إرفاق صورة إضافية تشرح عن المنتج (اختياري)",
-          chooseFile: "اختيار ملف",
-          noFile: "لم يتم اختيار أي ملف",
-          notes: "صفحة 1 × 1 (250 دج) - Coloring Book",
-          submit: "إرسال الطلب"
-        },
-        shipping: {
-          wilaya: "الولاية: 05 - باتنة (Batna)",
-          home: "للمنزل: 800 دج",
-          desk: "للمكتب: 450 دج",
-          selected: "نوع التوصيل المختار: للمكتب (Stop desk)",
-          price: "السعر (مرة واحدة): 450 دج"
-        }
-      },
-      en: {
-        nav: { home: "Home", services: "Services", products: "Products", about: "About", contact: "Contact" },
-        cart: (n) => `Cart (${n})`,
-        categories: [
-          { num: "01", title: "Notebooks & Journals", desc: "Designs for study and daily life", cta: "Explore Collection" },
-          { num: "02", title: "Planners", desc: "Plan your days and goals", cta: "Explore Collection" },
-          { num: "03", title: "Stickers", desc: "Stylish labels and packaging", cta: "Explore Collection" }
-        ],
-        form: {
-          chooseCommune: "Choose Municipality (Optional)",
-          communeManual: "Didn't find the municipality? Type it here (Optional)",
-          villageLabel: "Village / District (Optional)",
-          chooseVillage: "Choose Village or District (Optional)",
-          villageManual: "Didn't find it? Type it here (Optional)",
-          fileLabel: "Attach an extra image explaining the product (Optional)",
-          chooseFile: "Choose File",
-          noFile: "No file chosen",
-          notes: "Page 1 × 1 (250 DZD) - Coloring Book",
-          submit: "Send Order"
-        },
-        shipping: {
-          wilaya: "Wilaya: 05 - Batna",
-          home: "Home: 800 DZD",
-          desk: "Stop desk: 450 DZD",
-          selected: "Selected delivery: Stop desk",
-          price: "Price (one-time): 450 DZD"
-        }
-      },
-      fr: {
-        nav: { home: "Accueil", services: "Services", products: "Produits", about: "À propos", contact: "Contact" },
-        cart: (n) => `Panier (${n})`,
-        categories: [
-          { num: "01", title: "Cahiers & Carnets", desc: "Designs pour les études et le quotidien", cta: "Découvrir la collection" },
-          { num: "02", title: "Planners", desc: "Organisez vos jours et objectifs", cta: "Découvrir la collection" },
-          { num: "03", title: "Autocollants", desc: "Étiquettes et emballages soignés", cta: "Découvrir la collection" }
-        ],
-        form: {
-          chooseCommune: "Choisir la commune (Optionnel)",
-          communeManual: "Commune introuvable ? Écrivez-la ici (Optionnel)",
-          villageLabel: "Village / Quartier (Optionnel)",
-          chooseVillage: "Choisir le village ou quartier (Optionnel)",
-          villageManual: "Introuvable ? Écrivez-le ici (Optionnel)",
-          fileLabel: "Joindre une image supplémentaire du produit (Optionnel)",
-          chooseFile: "Choisir un fichier",
-          noFile: "Aucun fichier choisi",
-          notes: "Page 1 × 1 (250 DA) - Coloring Book",
-          submit: "Envoyer la commande"
-        },
-        shipping: {
-          wilaya: "Wilaya : 05 - Batna",
-          home: "À domicile : 800 DA",
-          desk: "Stop desk : 450 DA",
-          selected: "Livraison choisie : Stop desk",
-          price: "Tarif (unique) : 450 DA"
-        }
-      },
-      tzm: {
-        nav: { home: "Asebter agejdan", services: "Imeẓla", products: "Ifarisen", about: "Ɣef-neɣ", contact: "Anermis" },
-        cart: (n) => `Taqecwalt (${n})`,
-        categories: [
-          { num: "01", title: "Idlisenn d yidlisen n tira", desc: "Uɣalen i tɣuri d tudert tayalast", cta: "Wali tagrawt" },
-          { num: "02", title: "Iɣawasen (Planners)", desc: "Ssuddes ussan-im d yiswiyen-im", cta: "Wali tagrawt" },
-          { num: "03", title: "Tineṭṭaḍin", desc: "Tineṭṭaḍin d uḥraz ceɛben", cta: "Wali tagrawt" }
-        ],
-        form: {
-          chooseCommune: "Fren taɣiwant (Axtiyari)",
-          communeManual: "Ur tufiḍ ara taɣiwant? Aru-tt da (Axtiyari)",
-          villageLabel: "Taddart / Agmam (Axtiyari)",
-          chooseVillage: "Fren taddart neɣ agmam (Axtiyari)",
-          villageManual: "Ur tufiḍ ara? Aru-t da (Axtiyari)",
-          fileLabel: "Rnu tawlaft nniḍen i usfham n ufaris (Axtiyari)",
-          chooseFile: "Fren afaylu",
-          noFile: "Ulac afaylu yettwafernen",
-          notes: "Asebter 1 × 1 (250 DA) - Coloring Book",
-          submit: "Azen tuttra"
-        },
-        shipping: {
-          wilaya: "Tawilayt: 05 - Batna",
-          home: "Ger uxxam: 800 DA",
-          desk: "Stop desk: 450 DA",
-          selected: "Awiḍ yettwafernen: Stop desk",
-          price: "Azal (yiwen tikelt): 450 DA"
-        }
-      }
-    };
+  <div id="deliveryFields">
+   <label>نوع التوصيل</label>
+   <select id="deliveryType" onchange="updateDeliveryInfo()">
+    <option id="optDomicile" value="domicile">للمنزل (A domicile)</option>
+    <option id="optStopdesk" value="desk">للمكتب (Stop desk)</option>
+   </select>
 
-    const state = {
-      lang: localStorage.getItem("studio_lang") || "ar",
-      cartCount: 1,
-      customFileName: ""
-    };
+   <label data-i18n="form.communeLabel">البلدية (اختياري)</label>
+   <select id="customerCommune" onchange="onCommuneChange()">
+    <option value="" data-i18n="form.chooseCommune">اختاري البلدية (اختياري)</option>
+   </select>
+   <input id="customerCommuneCustom" type="text" data-i18n-placeholder="form.communeManual" placeholder="لم تجدي البلدية؟ اكتبيها هنا (اختياري)" oninput="onCommuneCustomInput()">
 
-    function getByPath(obj, path) {
-      return path.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : null), obj);
+   <label data-i18n="form.villageLabel">القرية / الحي (اختياري)</label>
+   <select id="customerVillageSelect" onchange="onVillageSelectChange()">
+    <option value="" data-i18n="form.chooseVillage">اختاري القرية أو الحي (اختياري)</option>
+   </select>
+   <input id="customerVillageCustom" type="text" data-i18n-placeholder="form.villageManual" placeholder="لم تجدي القرية أو الحي؟ اكتبيه هنا (اختياري)">
+  </div>
+
+  <input id="quantity" type="number" min="1" value="1" placeholder="الكمية *" required oninput="updateDeliveryInfo()">
+  <textarea id="orderDetails" rows="3" placeholder="وصف / تفاصيل إضافية عما تريدينه (اختياري)"></textarea>
+
+  <label data-i18n="form.fileLabel">إرفاق صورة إضافية تشرح عن المنتج (اختياري)</label>
+  <div class="file-row">
+   <input id="orderImage" type="file" accept="image/*" hidden onchange="previewOrderImage(event)">
+   <button type="button" class="file-btn" id="fileBtn" onclick="document.getElementById('orderImage').click()" data-i18n="form.chooseFile">اختيار ملف</button>
+   <span class="file-name" id="fileName" data-i18n="form.noFile">لم يتم اختيار أي ملف</span>
+  </div>
+  <img id="orderImagePreview" class="custom-preview" alt="معاينة الصورة المرفقة">
+
+  <div class="delivery-box" id="deliverySummary">سعر التوصيل يظهر بعد اختيار الولاية.</div>
+
+  <button type="submit" id="submitOrderBtn" data-i18n="form.submit">إرسال الطلب</button>
+  <button type="button" class="close-order" onclick="closeOrder()">إلغاء</button>
+ </form>
+ <div id="orderConfirmation" style="display:none"></div>
+ <p class="whatsapp-note">يتم إصدار إيصال الطلب مباشرة بعد الإرسال، وإذا أردت إرفاق الصورة في المحادثة فستُرسل عبر قناة الاستوديو.</p>
+</div></div>
+
+<script>
+const ORDER_WEBHOOK_URL = "";
+const FALLBACK_WA_TARGET = "213666908506";
+const ALGERIA_GEO_URL = "https://raw.githubusercontent.com/islam-re/Algeria-wilayas/main/json/wilaya-daira-commune/wilaya-daira-commune-arabic.json";
+const SHOW_COMBINED_TOTAL = true;
+
+let currentOrderSubtotal=0;
+let currentOrderIsCart=false;
+let orderImageFile=null;
+let geoData=[];
+
+const I18N = {
+ ar: {
+  nav: { home: "الرئيسية", services: "خدماتنا", products: "منتجاتنا", about: "قصتنا", contact: "التواصل" },
+  cart: (n) => `السلة (${n})`,
+  hero_title: "تفاصيل صغيرة،<br><span>انطباعات لا تُنسى.</span>",
+  hero_desc: "للطباعة الرقمية والتصميم الإبداعي — نصنع منتجات مميزة، ونحوّل أفكارك إلى تفاصيل ملموسة.",
+  hero_cta: "اكتشفي مجموعتنا",
+  cat_title: "اكتشفي عالمنا",
+  cat_sub: "كل ما تحتاجينه بلمسة إبداعية",
+  prod_title: "منتجاتنا المختارة",
+  prod_sub: "اختاري ما يناسب ذوقك",
+  about_desc: "للطباعة الرقمية والتصميم الإبداعي — نؤمن أن كل فكرة تستحق أن ترى النور بدقة وأناقة.",
+  contact_title: "لنتواصل",
+  contact_sub: "للطلبات والاستفسارات نحن هنا لمساعدتك.",
+  categories: [
+   { num: "01", title: "الدفاتر والكراريس", desc: "تصاميم للدراسة والحياة اليومية", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/7160af88029092ffd8e8e5a9c1839f83.jpg" },
+   { num: "02", title: "البلانرات", desc: "خططي أيامك وأهدافك", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg" },
+   { num: "03", title: "الملصقات", desc: "ستيكرات وأسماء وشعارات", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" },
+   { num: "04", title: "الطباعة المخصصة", desc: "أفكار تصمم خصيصاً لك", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" }
+  ],
+  form: {
+   communeLabel: "البلدية (اختياري)",
+   chooseCommune: "اختاري البلدية (اختياري)",
+   communeManual: "لم تجدي البلدية؟ اكتبيها هنا (اختياري)",
+   villageLabel: "القرية / الحي (اختياري)",
+   chooseVillage: "اختاري القرية أو الحي (اختياري)",
+   villageManual: "لم تجدي القرية أو الحي؟ اكتبيه هنا (اختياري)",
+   fileLabel: "إرفاق صورة إضافية تشرح عن المنتج (اختياري)",
+   chooseFile: "اختيار ملف",
+   noFile: "لم يتم اختيار أي ملف",
+   submit: "إرسال الطلب"
+  }
+ },
+ fr: {
+  nav: { home: "Accueil", services: "Services", products: "Produits", about: "À propos", contact: "Contact" },
+  cart: (n) => `Panier (${n})`,
+  hero_title: "Petits détails,<br><span>impressions inoubliables.</span>",
+  hero_desc: "Boutique Printing Studio — design et impression créative sur mesure.",
+  hero_cta: "Découvrir la collection",
+  cat_title: "Notre univers",
+  cat_sub: "Tout ce qu'il vous faut",
+  prod_title: "Produits sélectionnés",
+  prod_sub: "Choisissez selon votre goût",
+  about_desc: "Chaque idée mérite de prendre vie avec précision et créativité.",
+  contact_title: "Contact",
+  contact_sub: "Nous sommes là pour vos commandes.",
+  categories: [
+   { num: "01", title: "Cahiers & Carnets", desc: "Designs pour les études et le quotidien", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/7160af88029092ffd8e8e5a9c1839f83.jpg" },
+   { num: "02", title: "Planners", desc: "Organisez vos jours et objectifs", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg" },
+   { num: "03", title: "Autocollants", desc: "Étiquettes et emballages soignés", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" },
+   { num: "04", title: "Impression sur mesure", desc: "Idées conçues pour vous", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" }
+  ],
+  form: {
+   communeLabel: "Commune (Optionnel)",
+   chooseCommune: "Choisir la commune (Optionnel)",
+   communeManual: "Commune introuvable ? Écrivez-la ici (Optionnel)",
+   villageLabel: "Village / Quartier (Optionnel)",
+   chooseVillage: "Choisir le village ou quartier (Optionnel)",
+   villageManual: "Introuvable ? Écrivez-le ici (Optionnel)",
+   fileLabel: "Joindre une image supplémentaire du produit (Optionnel)",
+   chooseFile: "Choisir un fichier",
+   noFile: "Aucun fichier choisi",
+   submit: "Envoyer la commande"
+  }
+ },
+ en: {
+  nav: { home: "Home", services: "Services", products: "Products", about: "About", contact: "Contact" },
+  cart: (n) => `Cart (${n})`,
+  hero_title: "Small details,<br><span>unforgettable impressions.</span>",
+  hero_desc: "Boutique Printing Studio — creative design meets quality printing.",
+  hero_cta: "Explore collection",
+  cat_title: "Our world",
+  cat_sub: "Creative printing tailored for you",
+  prod_title: "Featured products",
+  prod_sub: "Pick what suits you best",
+  about_desc: "We turn ideas into tangible printed details.",
+  contact_title: "Contact us",
+  contact_sub: "Here to help with your orders.",
+  categories: [
+   { num: "01", title: "Notebooks & Journals", desc: "Designs for study and daily life", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/7160af88029092ffd8e8e5a9c1839f83.jpg" },
+   { num: "02", title: "Planners", desc: "Plan your days and goals", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg" },
+   { num: "03", title: "Stickers", desc: "Stylish labels and packaging", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" },
+   { num: "04", title: "Custom Printing", desc: "Ideas tailored to you", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" }
+  ],
+  form: {
+   communeLabel: "Municipality (Optional)",
+   chooseCommune: "Choose Municipality (Optional)",
+   communeManual: "Didn't find the municipality? Type it here (Optional)",
+   villageLabel: "Village / District (Optional)",
+   chooseVillage: "Choose Village or District (Optional)",
+   villageManual: "Didn't find it? Type it here (Optional)",
+   fileLabel: "Attach an extra image explaining the product (Optional)",
+   chooseFile: "Choose File",
+   noFile: "No file chosen",
+   submit: "Send Order"
+  }
+ },
+ tzm: {
+  nav: { home: "Agejdi", services: "Imeẓla", products: "Ifarisen", about: "Ɣef-neɣ", contact: "Anermis" },
+  cart: (n) => `Taqecwalt (${n})`,
+  hero_title: "Talqayt tamecṭuḥt,<br><span>ccbaḥa ur nettu.</span>",
+  hero_desc: "Asɣan d usigez s uzrak i wakken ad yuγal rray d tilawt.",
+  hero_cta: "Wali tagrawt",
+  cat_title: "Amaḍal-nneɣ",
+  cat_sub: "Kulci s tmuɣli tatrart",
+  prod_title: "Ifarisen yettwafren",
+  prod_sub: "Fren ayen i k-yeɛǧben",
+  about_desc: "Numen belli yal tikti tesεa azal s usigez ifazen.",
+  contact_title: "Nermes-aɣ-d",
+  contact_sub: "Nelha-d d yisutren-nwen.",
+  categories: [
+   { num: "01", title: "Idlisen n tira", desc: "Uɣalen i tɣuri d tudert tayalast", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/7160af88029092ffd8e8e5a9c1839f83.jpg" },
+   { num: "02", title: "Iɣawasen", desc: "Ssuddes ussan-im d yiswiyen-im", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg" },
+   { num: "03", title: "Tineṭṭaḍin", desc: "Tineṭṭaḍin d uḥraz ceɛben", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" },
+   { num: "04", title: "Asigez uzzig", desc: "Tiktiwin yettusɣan i kečč", img: "https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" }
+  ],
+  form: {
+   communeLabel: "Taɣiwant (Axtiyari)",
+   chooseCommune: "Fren taɣiwant (Axtiyari)",
+   communeManual: "Ur tufiḍ ara taɣiwant? Aru-tt da (Axtiyari)",
+   villageLabel: "Taddart / Agmam (Axtiyari)",
+   chooseVillage: "Fren taddart neɣ agmam (Axtiyari)",
+   villageManual: "Ur tufiḍ ara? Aru-t da (Axtiyari)",
+   fileLabel: "Rnu tawlaft nniḍen i usfham n ufaris (Axtiyari)",
+   chooseFile: "Fren afaylu",
+   noFile: "Ulac afaylu yettwafernen",
+   submit: "Azen tuttra"
+  }
+ }
+};
+
+const state = {
+ lang: localStorage.getItem("studio_lang") || "ar",
+ customFileName: ""
+};
+
+function getByPath(obj, path){
+ return path.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : null), obj);
+}
+
+function renderCategories(dict){
+ const grid = document.getElementById("categoriesGrid");
+ grid.innerHTML = dict.categories.map((cat) => `
+  <div class="category">
+   <img class="cat-bg" src="${cat.img}" alt="" loading="eager">
+   <span class="number">${cat.num}</span><h3>${cat.title}</h3><p>${cat.desc}</p>
+  </div>
+ `).join("");
+}
+
+function applyLanguage(lang){
+ const dict = I18N[lang] || I18N.ar;
+ state.lang = lang;
+ localStorage.setItem("studio_lang", lang);
+
+ document.documentElement.lang = lang === "tzm" ? "ber" : lang;
+ document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+ document.querySelectorAll("[data-i18n]").forEach((el) => {
+  const val = getByPath(dict, el.dataset.i18n);
+  if (typeof val === "string") el.innerHTML = val;
+ });
+
+ document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+  const val = getByPath(dict, el.dataset.i18nPlaceholder);
+  if (typeof val === "string") el.placeholder = val;
+ });
+
+ renderCategories(dict);
+ renderCartCount();
+ document.getElementById("fileName").textContent = state.customFileName || dict.form.noFile;
+}
+
+const langSelect = document.getElementById("langSelect");
+langSelect.value = state.lang;
+langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+
+const wilayas69=[
+ [1,"01 - أدرار (Adrar)"],[2,"02 - الشلف (Chlef)"],[3,"03 - الأغواط (Laghouat)"],[4,"04 - أم البواقي (Oum El Bouaghi)"],
+ [5,"05 - باتنة (Batna)"],[6,"06 - بجاية (Bejaia)"],[7,"07 - بسكرة (Biskra)"],[8,"08 - بشار (Bechar)"],
+ [9,"09 - البليدة (Blida)"],[10,"10 - البويرة (Bouira)"],[11,"11 - تمنراست (Tamanrasset)"],[12,"12 - تبسة (Tebessa)"],
+ [13,"13 - تلمسان (Tlemcen)"],[14,"14 - تيارت (Tiaret)"],[15,"15 - تيزي وزو (Tizi Ouzou)"],[16,"16 - الجزائر (Alger)"],
+ [17,"17 - الجلفة (Djelfa)"],[18,"18 - جيجل (Jijel)"],[19,"19 - سطيف (Setif)"],[20,"20 - سعيدة (Saida)"],
+ [21,"21 - سكيكدة (Skikda)"],[22,"22 - سيدي بلعباس (Sidi Bel Abbes)"],[23,"23 - عنابة (Annaba)"],[24,"24 - قالمة (Guelma)"],
+ [25,"25 - قسنطينة (Constantine)"],[26,"26 - المدية (Medea)"],[27,"27 - مستغانم (Mostaganem)"],[28,"28 - المسيلة (M'Sila)"],
+ [29,"29 - معسكر (Mascara)"],[30,"30 - ورقلة (Ouargla)"],[31,"31 - وهران (Oran)"],[32,"32 - البيض (El Bayadh)"],
+ [33,"33 - إليزي (Illizi)"],[34,"34 - برج بوعريريج (Bordj Bou Arreridj)"],[35,"35 - بومرداس (Boumerdes)"],[36,"36 - الطارف (El Tarf)"],
+ [37,"37 - تندوف (Tindouf)"],[38,"38 - تيسمسيلت (Tissemsilt)"],[39,"39 - الوادي (El Oued)"],[40,"40 - خنشلة (Khenchela)"],
+ [41,"41 - سوق أهراس (Souk Ahras)"],[42,"42 - تيبازة (Tipaza)"],[43,"43 - ميلة (Mila)"],[44,"44 - عين الدفلى (Ain Defla)"],
+ [45,"45 - النعامة (Naama)"],[46,"46 - عين تموشنت (Temouchent)"],[47,"47 - غرداية (Ghardaia)"],[48,"48 - غليزان (Relizane)"],
+ [49,"49 - تيميمون (Timimoun)"],[50,"50 - برج باجي مختار (Bordj Badji Mokhtar)"],[51,"51 - أولاد جلال (Ouled Djellal)"],[52,"52 - بني عباس (Beni Abbes)"],
+ [53,"53 - إن صالح (In Salah)"],[54,"54 - إن قزام (In Guezzam)"],[55,"55 - تقرت (Touggourt)"],[56,"56 - جانت (Djanet)"],
+ [57,"57 - المغير (El M'Ghair)"],[58,"58 - المنيعة (El Meniaa)"],[59,"59 - أفلو (Aflou)"],[60,"60 - بريكة (Barika)"],
+ [61,"61 - القصر الشلالة (Ksar Chellala)"],[62,"62 - مسعد (Messaad)"],[63,"63 - عين وسارة (Ain Oussera)"],[64,"64 - بوشقوف (Bouchegouf)"],
+ [65,"65 - القادرية (Lakhdaria)"],[66,"66 - بريان (Berriane)"],[67,"67 - إن مغر (In Ghar)"],[68,"68 - الأبيض سيدي الشيخ (El Abiodh Sidi Cheikh)"],
+ [69,"69 - قصر البخاري (Ksar El Boukhari)"]
+];
+
+const tariffs={
+ laghouat:{
+  1:{dom:1100,desk:550},2:{dom:800,desk:450},3:{dom:550,desk:400},4:{dom:850,desk:450},5:{dom:800,desk:450},6:{dom:800,desk:450},
+  7:{dom:750,desk:400},8:{dom:900,desk:450},9:{dom:750,desk:400},10:{dom:750,desk:400},11:{dom:1200,desk:600},12:{dom:900,desk:450},
+  13:{dom:850,desk:450},14:{dom:700,desk:400},15:{dom:800,desk:450},16:{dom:800,desk:450},17:{dom:600,desk:400},18:{dom:850,desk:450},
+  19:{dom:800,desk:450},20:{dom:750,desk:400},21:{dom:900,desk:450},22:{dom:800,desk:450},23:{dom:900,desk:450},24:{dom:900,desk:450},
+  25:{dom:850,desk:450},26:{dom:750,desk:400},27:{dom:800,desk:450},28:{dom:700,desk:400},29:{dom:750,desk:400},30:{dom:750,desk:400},
+  31:{dom:800,desk:450},32:{dom:700,desk:400},33:{dom:1150,desk:550},34:{dom:750,desk:400},35:{dom:800,desk:450},36:{dom:950,desk:450},
+  37:{dom:1150,desk:550},38:{dom:700,desk:400},39:{dom:800,desk:450},40:{dom:850,desk:450},41:{dom:900,desk:450},42:{dom:800,desk:450},
+  43:{dom:850,desk:450},44:{dom:800,desk:450},45:{dom:800,desk:450},46:{dom:850,desk:450},47:{dom:600,desk:400},48:{dom:750,desk:400},
+  49:{dom:1000,desk:500},50:{dom:1200,desk:600},51:{dom:700,desk:400},52:{dom:1000,desk:500},53:{dom:1000,desk:500},54:{dom:1200,desk:600},
+  55:{dom:750,desk:400},56:{dom:1200,desk:600},57:{dom:750,desk:400},58:{dom:800,desk:450}
+ },
+ chlef:{
+  1:{dom:1150,desk:550},2:{dom:550,desk:400},3:{dom:800,desk:450},4:{dom:900,desk:450},5:{dom:850,desk:450},6:{dom:800,desk:450},
+  7:{dom:850,desk:450},8:{dom:1000,desk:500},9:{dom:600,desk:400},10:{dom:700,desk:400},11:{dom:1200,desk:600},12:{dom:950,desk:450},
+  13:{dom:750,desk:400},14:{dom:600,desk:400},15:{dom:700,desk:400},16:{dom:700,desk:400},17:{dom:750,desk:400},18:{dom:850,desk:450},
+  19:{dom:800,desk:450},20:{dom:700,desk:400},21:{dom:900,desk:450},22:{dom:700,desk:450},23:{dom:950,desk:450},24:{dom:900,desk:450},
+  25:{dom:850,desk:450},26:{dom:600,desk:400},27:{dom:600,desk:400},28:{dom:800,desk:450},29:{dom:600,desk:400},30:{dom:1000,desk:500},
+  31:{dom:700,desk:400},32:{dom:750,desk:400},33:{dom:1200,desk:600},34:{dom:750,desk:400},35:{dom:700,desk:400},36:{dom:950,desk:450},
+  37:{dom:1200,desk:600},38:{dom:600,desk:400},39:{dom:950,desk:450},40:{dom:950,desk:450},41:{dom:950,desk:450},42:{dom:600,desk:450},
+  43:{dom:850,desk:450},44:{dom:550,desk:400},45:{dom:800,desk:450},46:{dom:700,desk:400},47:{dom:900,desk:450},48:{dom:550,desk:400},
+  49:{dom:1050,desk:500},50:{dom:1200,desk:600},51:{dom:850,desk:450},52:{dom:1100,desk:550},53:{dom:1150,desk:550},54:{dom:1300,desk:600},
+  55:{dom:950,desk:450},56:{dom:1300,desk:600},57:{dom:900,desk:450},58:{dom:1050,desk:500}
+ }
+};
+
+const communesByWilaya={
+ 13:{
+  "تلمسان":["وسط المدينة","عجير","كودية","أبو تاشفين","الحناية الجديدة"],
+  "المنصورة":["الحي الجامعي","إمامة","بوهناء","حي 5 جويلية"],
+  "سبدو":["مركز سبدو","حي النصر","الزاوية","سيدي مجاهد"],
+  "مغنية":["وسط مغنية","حي السلام","سيدي بوجنان","حمام بوغرارة"],
+  "الغزوات":["الميناء","وسط الغزوات","دار يغمراسن","تاجرة"],
+  "رمشي":["وسط رمشي","الحي الجديد","سبع شيوخ","العين الكبيرة"]
+ },
+ 16:{"الجزائر الوسطى":["ديدوش مراد","ساحة الشهداء"],"باب الوادي":["القصبة","تريولي"],"بئر مراد رايس":["حيدرة","القبة"],"الحراش":["وسط الحراش","بلفور"],"الشراقة":["دالي إبراهيم","بوشاوي"]},
+ 31:{"وهران":["وسط المدينة","العقيد لطفي","السانية"],"بئر الجير":["حي الياسمين","المرسى"],"عين الترك":["البلايا","المرسى الكبير"]}
+};
+
+function getWilayaName(code){
+ const found=wilayas69.find(w=>w[0]===Number(code));
+ return found?found[1]:"";
+}
+
+function populateWilayas(){
+ const sel=document.getElementById("customerWilaya");
+ const prev=sel.value;
+ sel.innerHTML='<option value="">اختاري الولاية</option>';
+ const list=geoData.length
+  ? geoData.map(w=>[Number(w.code), `${String(w.code).padStart(2,"0")} - ${w.name}`])
+  : wilayas69;
+ list.forEach(([code,name])=>{
+  const opt=document.createElement("option");
+  opt.value=String(code);
+  opt.textContent=name;
+  sel.appendChild(opt);
+ });
+ if(prev)sel.value=prev;
+}
+populateWilayas();
+
+async function loadAlgeriaGeoData(){
+ const statusEl=document.getElementById("geoStatus");
+ try{
+  const res=await fetch(ALGERIA_GEO_URL);
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const json=await res.json();
+  if(Array.isArray(json)&&json.length){
+   geoData=json;
+   populateWilayas();
+   if(statusEl)statusEl.textContent=`تم تحميل دليل ${geoData.length} ولاية والدوائر والبلديات.`;
+   if(document.getElementById("customerWilaya").value)onWilayaChange();
+  }
+ }catch(_){
+  if(statusEl)statusEl.textContent="يتم استخدام القائمة المحلية الاحتياطية (يمكنك كتابة البلدية أو القرية يدوياً).";
+ }
+}
+loadAlgeriaGeoData();
+
+function selectDeliveryType(type){
+ const sel=document.getElementById("deliveryType");
+ sel.value=(type==="desk")?"desk":"domicile";
+ sel.dispatchEvent(new Event("change"));
+}
+
+function onWilayaChange(){
+ const code=document.getElementById("customerWilaya").value;
+ const alertEl=document.getElementById("deliveryAlert");
+ const fieldsEl=document.getElementById("deliveryFields");
+ const ratesCard=document.getElementById("deliveryRatesCard");
+ const submitBtn=document.getElementById("submitOrderBtn");
+ const communeSel=document.getElementById("customerCommune");
+ const communeCustom=document.getElementById("customerCommuneCustom");
+ const villageSel=document.getElementById("customerVillageSelect");
+ const dict=I18N[state.lang]||I18N.ar;
+ communeSel.innerHTML=`<option value="">${dict.form.chooseCommune}</option>`;
+ communeCustom.value="";
+ villageSel.innerHTML=`<option value="">${dict.form.chooseVillage}</option>`;
+ if(!code){
+  ratesCard.style.display="none";
+  alertEl.style.display="none";
+  fieldsEl.style.display="block";
+  submitBtn.disabled=false;
+  document.getElementById("deliverySummary").textContent="سعر التوصيل يظهر بعد اختيار الولاية.";
+  return;
+ }
+ const hub=document.getElementById("tariffHub").value;
+ const w=tariffs[hub]&&tariffs[hub][Number(code)];
+ if(!w){
+  ratesCard.style.display="none";
+  alertEl.style.display="block";
+  alertEl.textContent="يتعذر التوصيل إلى هذه الولاية، نعتذر عن ذلك ويمكنك إرسال طلبك إلى ولاية قريبة منها.";
+  fieldsEl.style.display="none";
+  submitBtn.disabled=true;
+  document.getElementById("deliverySummary").textContent="يتعذر التوصيل إلى هذه الولاية.";
+  return;
+ }
+ alertEl.style.display="none";
+ fieldsEl.style.display="block";
+ submitBtn.disabled=false;
+ ratesCard.style.display="block";
+
+ const geoWilaya=geoData.find(item=>Number(item.code)===Number(code));
+ if(geoWilaya&&Array.isArray(geoWilaya.dairas)){
+  const seen=new Set();
+  geoWilaya.dairas.forEach(d=>{
+   (d.communes||[]).forEach(c=>{
+    const cName=typeof c==="string"?c:c.name;
+    if(cName&&!seen.has(cName)){
+     seen.add(cName);
+     const o=document.createElement("option");
+     o.value=cName;
+     o.textContent=`${cName} (${d.name})`;
+     communeSel.appendChild(o);
     }
+   });
+  });
+ }else{
+  const communes=communesByWilaya[Number(code)];
+  if(communes){
+   Object.keys(communes).forEach(c=>{
+    const o=document.createElement("option");o.value=c;o.textContent=c;communeSel.appendChild(o);
+   });
+  }
+ }
+ updateDeliveryInfo();
+}
 
-    function renderCategories(dict) {
-      const grid = document.getElementById("categoriesGrid");
-      grid.innerHTML = dict.categories.map((cat) => `
-        <article class="card">
-          <div class="card-num">${cat.num}</div>
-          <h3>${cat.title}</h3>
-          <p style="color: var(--muted)">${cat.desc}</p>
-          <button type="button" class="card-btn">${cat.cta}</button>
-        </article>
-      `).join("");
-    }
+function onCommuneChange(){
+ const code=Number(document.getElementById("customerWilaya").value);
+ const commune=document.getElementById("customerCommune").value;
+ const villageSel=document.getElementById("customerVillageSelect");
+ const dict=I18N[state.lang]||I18N.ar;
+ if(commune)document.getElementById("customerCommuneCustom").value="";
+ villageSel.innerHTML=`<option value="">${dict.form.chooseVillage}</option>`;
+ const list=(communesByWilaya[code]&&communesByWilaya[code][commune])||[];
+ list.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;villageSel.appendChild(o);});
+}
 
-    function renderShipping(dict) {
-      const s = dict.shipping;
-      document.getElementById("shippingSummary").innerHTML = `
-        <div><strong>${s.wilaya}</strong></div>
-        <div>${s.home} — ${s.desk}</div>
-        <div>${s.selected}</div>
-        <div>${s.price}</div>
-      `;
-    }
+function onCommuneCustomInput(){
+ const txt=document.getElementById("customerCommuneCustom").value.trim();
+ const dict=I18N[state.lang]||I18N.ar;
+ if(txt){
+  document.getElementById("customerCommune").value="";
+  document.getElementById("customerVillageSelect").innerHTML=`<option value="">${dict.form.chooseVillage}</option>`;
+ }
+}
 
-    function applyLanguage(lang) {
-      const dict = I18N[lang] || I18N.ar;
-      state.lang = lang;
-      localStorage.setItem("studio_lang", lang);
+function onVillageSelectChange(){
+ const v=document.getElementById("customerVillageSelect").value;
+ if(v)document.getElementById("customerVillageCustom").value="";
+}
 
-      document.documentElement.lang = lang === "tzm" ? "ber" : lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+function getOrderSubtotal(qty){
+ if(currentOrderSubtotal<=0)return 0;
+ if(currentOrderIsCart)return currentOrderSubtotal;
+ return currentOrderSubtotal*qty;
+}
 
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const val = getByPath(dict, el.dataset.i18n);
-        if (typeof val === "string") el.textContent = val;
-      });
+function updateDeliveryInfo(){
+ const code=document.getElementById("customerWilaya").value;
+ const sumEl=document.getElementById("deliverySummary");
+ const ratesCard=document.getElementById("deliveryRatesCard");
+ const submitBtn=document.getElementById("submitOrderBtn");
+ const sel=document.getElementById("deliveryType");
+ const dtype=(sel.value==="desk")?"desk":"domicile";
+ document.getElementById("pillDomicile").classList.toggle("active",dtype==="domicile");
+ document.getElementById("pillStopdesk").classList.toggle("active",dtype==="desk");
+ if(!code){ratesCard.style.display="none";submitBtn.disabled=false;sumEl.textContent="سعر التوصيل يظهر بعد اختيار الولاية.";return;}
+ const hub=document.getElementById("tariffHub").value;
+ const w=tariffs[hub]&&tariffs[hub][Number(code)];
+ if(!w){ratesCard.style.display="none";submitBtn.disabled=true;sumEl.textContent="يتعذر التوصيل إلى هذه الولاية، نعتذر عن ذلك ويمكنك إرسال طلبك إلى ولاية قريبة منها.";return;}
+ submitBtn.disabled=false;
+ ratesCard.style.display="block";
+ const wName=getWilayaName(code);
+ document.getElementById("rateDomVal").textContent=w.dom+" دج";
+ document.getElementById("rateDeskVal").textContent=w.desk+" دج";
+ document.getElementById("optDomicile").textContent=`للمنزل (A domicile) — ${w.dom} دج`;
+ document.getElementById("optStopdesk").textContent=`للمكتب (Stop desk) — ${w.desk} دج`;
+ const fee=(dtype==="desk")?w.desk:w.dom;
+ const dtypeLabel=(dtype==="desk")?"للمكتب (Stop desk)":"للمنزل (A domicile)";
+ const qty=Math.max(1,Number(document.getElementById("quantity").value)||1);
+ const subtotal=getOrderSubtotal(qty);
+ const totalLine=subtotal>0
+  ? (SHOW_COMBINED_TOTAL
+      ? `<br>سعر المنتجات: <strong>${subtotal} دج</strong> + التوصيل (مرة واحدة): <strong>${fee} دج</strong> = <strong>المجموع: ${subtotal+fee} دج</strong>`
+      : `<br>مجموع المنتجات فقط: <strong>${subtotal} دج</strong> (التوصيل يُحسب مرة واحدة منفصل: <strong>${fee} دج</strong>)`)
+  : "";
+ sumEl.innerHTML=`الولاية: <strong>${wName}</strong><br>للمنزل: <strong>${w.dom} دج</strong> — للمكتب: <strong>${w.desk} دج</strong><br>نوع التوصيل المختار: <strong>${dtypeLabel}</strong> — السعر (مرة واحدة): <strong>${fee} دج</strong>${totalLine}`;
+}
 
-      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-        const val = getByPath(dict, el.dataset.i18nPlaceholder);
-        if (typeof val === "string") el.placeholder = val;
-      });
+let cart=JSON.parse(localStorage.getItem("si_cart")||"[]");
+function saveCart(){localStorage.setItem("si_cart",JSON.stringify(cart));renderCartCount();}
+function renderCartCount(){
+ const count=cart.reduce((s,i)=>s+i.qty,0);
+ const dict=I18N[state.lang]||I18N.ar;
+ document.getElementById("cartBtn").textContent=dict.cart(count);
+}
+applyLanguage(state.lang);
 
-      document.getElementById("cartBtn").textContent = dict.cart(state.cartCount);
-      document.getElementById("notesInput").value = dict.form.notes;
+function addToCart(name,price){
+ const existing=cart.find(i=>i.name===name&&i.price===price);
+ if(existing)existing.qty+=1;else cart.push({name,price:Number(price)||0,qty:1});
+ saveCart();alert("تمت إضافة المنتج إلى السلة.");
+}
+function changeCartQty(idx,delta){cart[idx].qty+=delta;if(cart[idx].qty<=0)cart.splice(idx,1);saveCart();renderCart();}
+function clearCart(){cart=[];saveCart();renderCart();}
+function openCart(){renderCart();document.getElementById("cartModal").style.display="flex";}
+function closeCart(){document.getElementById("cartModal").style.display="none";}
+function renderCart(){
+ const wrap=document.getElementById("cartItems"),sum=document.getElementById("cartSummary");
+ if(!cart.length){wrap.innerHTML='<p class="planner-note">السلة فارغة حالياً.</p>';sum.innerHTML="";return;}
+ wrap.innerHTML=cart.map((item,i)=>`<div class="cart-item"><div><strong>${item.name}</strong><br><small>${item.price?item.price+" دج":"حسب الطلب"}</small></div><div class="cart-qty"><button onclick="changeCartQty(${i},-1)">-</button><span>${item.qty}</span><button onclick="changeCartQty(${i},1)">+</button></div></div>`).join("");
+ const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+ sum.innerHTML=`مجموع المنتجات: <strong>${total} دج</strong> (التوصيل مرة واحدة يُجمع عند إتمام الطلب)`;
+}
+function checkoutCart(){
+ if(!cart.length){alert("السلة فارغة.");return;}
+ const summary=cart.map(i=>`- ${i.name} × ${i.qty} (${i.price?i.price*i.qty+" دج":"حسب الطلب"})`).join("\n");
+ const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+ closeCart();openOrder("طلب من السلة ("+cart.length+" أصناف)",subtotal,true);
+ document.getElementById("orderDetails").value=summary;
+}
 
-      const fileNameEl = document.getElementById("fileName");
-      fileNameEl.textContent = state.customFileName || dict.form.noFile;
+function openOrder(product,unitPrice=0,isCart=false){
+ currentOrderSubtotal=Number(unitPrice)||0;currentOrderIsCart=isCart;
+ document.getElementById("orderForm").style.display="block";
+ document.getElementById("orderConfirmation").style.display="none";
+ document.getElementById("productName").value=product;
+ document.getElementById("quantity").value=1;
+ updateDeliveryInfo();document.getElementById("orderModal").style.display="flex";
+}
+function closeOrder(){document.getElementById("orderModal").style.display="none";}
+document.getElementById("orderModal").addEventListener("click",function(e){if(e.target===this)closeOrder()});
+document.getElementById("cartModal").addEventListener("click",function(e){if(e.target===this)closeCart()});
 
-      renderCategories(dict);
-      renderShipping(dict);
-    }
+function previewOrderImage(event){
+ const file=event.target.files[0];
+ const dict=I18N[state.lang]||I18N.ar;
+ if(!file){
+  orderImageFile=null;
+  state.customFileName="";
+  document.getElementById("fileName").textContent=dict.form.noFile;
+  return;
+ }
+ orderImageFile=file;
+ state.customFileName=file.name;
+ document.getElementById("fileName").textContent=file.name;
+ const img=document.getElementById("orderImagePreview");
+ if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);
+ const url=URL.createObjectURL(file);img.dataset.url=url;img.src=url;img.style.display="block";
+}
 
-    const langSelect = document.getElementById("langSelect");
-    langSelect.value = state.lang;
-    langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+document.getElementById("orderForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const product=document.getElementById("productName").value;
+ const name=document.getElementById("customerName").value.trim();
+ const phone1=document.getElementById("customerPhone1").value.trim();
+ const phone2=document.getElementById("customerPhone2").value.trim();
+ const wilayaCode=document.getElementById("customerWilaya").value;
+ const qty=Math.max(1,Number(document.getElementById("quantity").value)||1);
+ const details=document.getElementById("orderDetails").value.trim();
+ if(!name||!phone1||!phone2||!wilayaCode){alert("يرجى ملء الاسم ورقمي الهاتف والولاية.");return;}
+ const hub=document.getElementById("tariffHub").value;
+ const w=tariffs[hub]&&tariffs[hub][Number(wilayaCode)];
+ if(!w){alert("يتعذر التوصيل إلى هذه الولاية، نعتذر عن ذلك ويمكنك إرسال طلبك إلى ولاية قريبة منها.");return;}
+ const wName=getWilayaName(wilayaCode);
+ const dtype=document.getElementById("deliveryType").value==="desk"?"desk":"domicile";
+ const fee=dtype==="desk"?w.desk:w.dom;
+ const commune=document.getElementById("customerCommuneCustom").value.trim()||document.getElementById("customerCommune").value||"غير محددة";
+ const village=document.getElementById("customerVillageCustom").value.trim()||document.getElementById("customerVillageSelect").value||"غير محددة";
+ const deliveryText=`${dtype==="desk"?"للمكتب (Stop desk)":"للمنزل (A domicile)"} — ${fee} دج (مرة واحدة)`;
+ const prodTotal=getOrderSubtotal(qty);
+ let totalText="يُحدد مع الفريق";
+ if(prodTotal>0){
+  totalText=SHOW_COMBINED_TOTAL
+   ? `${prodTotal + fee} دج (المنتجات: ${prodTotal} دج + التوصيل: ${fee} دج)`
+   : `${prodTotal} دج (المنتجات فقط — التوصيل منفصل: ${fee} دج)`;
+ }
+ const receiptId="SI-"+Date.now().toString().slice(-6);
+ const payload={
+  receiptId,product,name,phone1,phone2,wilaya:wName,commune,village,
+  deliveryType:dtype,deliveryFee:fee,qty,totalText,details:details||"لا يوجد",
+  hasImage:Boolean(orderImageFile),imageName:orderImageFile?orderImageFile.name:""
+ };
+ const message=`إيصال طلب جديد - STUDIO IMPRESSION\nرقم الإيصال: ${receiptId}\nالمنتج: ${product}\nالاسم واللقب: ${name}\nهاتف 1: ${phone1}\nهاتف 2: ${phone2}\nالولاية: ${wName}\nالبلدية: ${commune}\nالقرية/الحي: ${village}\nالتوصيل: ${deliveryText}\nالكمية: ${qty}\nالإجمالي: ${totalText}\nالوصف: ${details||"لا يوجد"}\nصورة مرفقة: ${orderImageFile?("نعم ("+orderImageFile.name+")"):"لا يوجد"}`;
 
-    const fileInput = document.getElementById("fileInput");
-    document.getElementById("fileBtn").addEventListener("click", () => fileInput.click());
-    fileInput.addEventListener("change", () => {
-      state.customFileName = fileInput.files[0]?.name || "";
-      applyLanguage(state.lang);
-    });
+ let sentViaBackend=false;
+ if(ORDER_WEBHOOK_URL){
+  try{
+   const res=await fetch(ORDER_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+   sentViaBackend=res.ok;
+  }catch(_){}
+ }
+ if(!sentViaBackend){
+  window.open("https://wa.me/"+FALLBACK_WA_TARGET+"?text="+encodeURIComponent(message),"_blank");
+ }
 
-    document.getElementById("orderForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      alert("OK");
-    });
+ document.getElementById("orderForm").style.display="none";
+ const conf=document.getElementById("orderConfirmation");conf.style.display="block";
+ conf.innerHTML=`<div class="confirm-card">
+  <h3>تم إرسال طلبك — إيصال الطلب</h3>
+  <p><strong>رقم الإيصال:</strong> ${receiptId}</p>
+  <p><strong>الزبون:</strong> ${name}</p>
+  <p><strong>المنتج:</strong> ${product} (الكمية: ${qty})</p>
+  <p><strong>العنوان:</strong> ${wName} — ${commune} — ${village}</p>
+  <p><strong>التوصيل:</strong> ${deliveryText}</p>
+  <p><strong>الإجمالي:</strong> ${totalText}</p>
+  <p>سيتم التواصل معك لتأكيد الطلب في أقرب وقت.</p>
+  <button class="button" onclick="closeOrder()">إغلاق</button>
+ </div>`;
+});
 
-    applyLanguage(state.lang);
-  </script>
+const coloringBase="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+const coloringPages=[{file:"coloring%20book/bb0878f913076d29d5f43aeb124d6e9e.jpg",price:250},{file:"coloring%20book/9b53d9ee8a47f0c8ca2daf7590c7cb52.jpg",price:250},{file:"coloring%20book/7e5a3fa93d151c2001f3f431d806c328.jpg",price:250},{file:"coloring%20book/624eeb531d75bbe1e5fb3c1f15d55998.jpg",price:250},{file:"coloring%20book/281699227804cc02fa9d968e0e0800f3.jpg",price:250},{file:"coloring%20book/065682c61bd7e3abfcc5d3f4e75ac1be.jpg",price:350}];
+function openColoringBook(){document.getElementById("coloringGrid").innerHTML=coloringPages.map((item,index)=>`<div class="coloring-item"><img src="${coloringBase+item.file}" alt="Coloring Book ${index+1}" loading="lazy" onerror="this.style.display='none'"><strong>${item.price} دج</strong><div class="product-actions"><button class="order-button" onclick="closeColoringBook();openOrder('Coloring Book - ${item.price} دج',${item.price})">اطلبي هذه الصفحة</button><button class="add-cart-btn" onclick="addToCart('Coloring Book - صفحة ${index+1}',${item.price})">Add to Cart</button></div></div>`).join("");document.getElementById("coloringModal").style.display="flex";}
+function closeColoringBook(){document.getElementById("coloringModal").style.display="none"}
+const clothesImages=["Writing%20on%20clothes/d572dc3f978854b5f71a4beece619317.jpg","Writing%20on%20clothes/e330e184662947805986165e996c5d16.jpg","Writing%20on%20clothes/2016f47588fda22974ca1cc28a881edb.jpg","Writing%20on%20clothes/061aa3ae5e4d03d8021ab896dbc18165.jpg"];
+function openClothes(){document.getElementById("clothesGrid").innerHTML=clothesImages.map((file,index)=>`<div class="coloring-item"><img src="${coloringBase+file}" alt="Writing on clothes ${index+1}" loading="eager" onerror="this.style.display='none'"><strong>السعر حسب الطلب</strong><div class="product-actions"><button class="order-button" onclick="closeClothes();openOrder('Writing on Clothes - Design ${index+1}',0)">اطلبي هذا التصميم</button><button class="add-cart-btn" onclick="addToCart('Writing on Clothes - Design ${index+1}',0)">Add to Cart</button></div></div>`).join("");document.getElementById("clothesModal").style.display="flex";}
+function closeClothes(){document.getElementById("clothesModal").style.display="none"}
+const todoImages=["To%20do%20list/044cbfbe0681029c10b44559af3057fb.jpg","To%20do%20list/7661e16299f8513d82f19cd7a2616c63%20(1).jpg","To%20do%20list/86d2b3d981055b4f45bca0f9a9248e0b.jpg","To%20do%20list/ab974e14e341632e0934aee42d1a1f56.jpg","To%20do%20list/b313db89020ec07a226b7a499229f485%20(1).jpg","To%20do%20list/f6654972d7ca7e3f89b7d6e26ad80cd4.jpg","To%20do%20list/IMG-20261219-WA0071(1).jpg"];
+function openTodoList(){document.getElementById("todoGrid").innerHTML=todoImages.map((file,index)=>`<div class="coloring-item"><img src="${coloringBase+file}" alt="To Do List ${index+1}" loading="eager" onerror="this.style.display='none'"><strong>250 دج</strong><div class="product-actions"><button class="order-button" onclick="closeTodoList();openOrder('To Do List - تصميم ${index+1}',250)">اطلبي هذا الكراس</button><button class="add-cart-btn" onclick="addToCart('To Do List - تصميم ${index+1}',250)">Add to Cart</button></div></div>`).join("");document.getElementById("todoModal").style.display="flex";}
+function closeTodoList(){document.getElementById("todoModal").style.display="none"}
+const calendarImages=["calendar/d1c6b52deda02a92b588bc551bc93162.jpg","calendar/9a5bd85a258bd7dc4d4eeabfdcde2804.jpg","calendar/937d6020ab507c90872afe6fd8acecdf.jpg","calendar/8abe51f9d11bcb6edc72fb1ff647f38b.jpg","calendar/805039dc720743793c6569b46f297197.jpg","calendar/6c04fdcbb15c771708c31c266e6521d7.jpg","calendar/594bfe92893f2542340e3953f2a48b14.jpg","calendar/54e99a7760eafdfd86b223cb3a3815c9.jpg","calendar/528663746b5a2cfba5a0e5389fc70292.jpg","calendar/47879f3515b3f2507752a802b215604f.jpg"];
+function openCalendar(){document.getElementById("calendarGrid").innerHTML=calendarImages.map((file,index)=>{const price=index===calendarImages.length-1?400:320;return `<div class="coloring-item"><img src="${coloringBase+file}" alt="Calendar ${index+1}" loading="eager" onerror="this.style.display='none'"><strong>${price} دج</strong><div class="product-actions"><button class="order-button" onclick="closeCalendar();openOrder('Calendar - تصميم ${index+1}',${price})">اطلبي هذا التصميم</button><button class="add-cart-btn" onclick="addToCart('Calendar - تصميم ${index+1}',${price})">Add to Cart</button></div></div>`;}).join("");document.getElementById("calendarModal").style.display="flex";}
+function closeCalendar(){document.getElementById("calendarModal").style.display="none"}
+const studyItems=[{file:"Study/image_d1e9b7a4.jpg",price:400},{file:"Study/image_bc5895d0%20(1).jpg",price:50},{file:"Study/image_af612148.jpg",price:500},{file:"Study/image_2d79499d.jpg",price:250},{file:"Study/image_1f9c9bd7.jpg",price:400},{file:"Study/image_17b36f84.jpg",price:0}];
+function openStudy(){document.getElementById("studyGrid").innerHTML=studyItems.map((item,index)=>`<div class="coloring-item"><img src="${coloringBase+item.file}" alt="Study ${index+1}" loading="eager" onerror="this.style.display='none'"><strong>${item.price?item.price+" دج":"حسب الطلب"}</strong><div class="product-actions"><button class="order-button" onclick="closeStudy();openOrder('Study - تصميم ${index+1}',${item.price})">اطلبي هذا التصميم</button><button class="add-cart-btn" onclick="addToCart('Study - تصميم ${index+1}',${item.price})">Add to Cart</button></div></div>`).join("");document.getElementById("studyModal").style.display="flex";}
+function closeStudy(){document.getElementById("studyModal").style.display="none"}
+const pregnancyImages=["Pour%20la%20grossesse/Planner/0aec59f658cf6c40239985e7fe5433a6.webp","Pour%20la%20grossesse/Planner/15c3351529f9b861051e62672d58d303.webp","Pour%20la%20grossesse/Planner/397de063f89cb3c04cdfc85e1e937cf5.webp","Pour%20la%20grossesse/Planner/542466c2d07f170f604e93428e4a60de.webp","Pour%20la%20grossesse/Planner/7f93fbaed012d1d2bdaef6bac24452b6.webp","Pour%20la%20grossesse/Planner/82eeaf816a0c7c5f5cd2d6761356b21d.webp","Pour%20la%20grossesse/Planner/8c1da746e4b27ce45f908ddaae2c29e8.webp","Pour%20la%20grossesse/Planner/9185acaf7f6ec1aa59442688d450164f.webp","Pour%20la%20grossesse/Planner/b2e9020b135d6e0957e8c79011d8d50a.webp","Pour%20la%20grossesse/Planner/f10dcc279e35a50458c600c8671bf499.webp"];
+function openPregnancy(){document.getElementById("pregnancyGrid").innerHTML=pregnancyImages.map((file,i)=>`<div class="coloring-item"><img src="${coloringBase+file}" alt="Pregnancy ${i+1}" loading="eager" onerror="this.style.display='none'"><strong>Planner — تصميم ${i+1}</strong><div class="product-actions"><button class="order-button" onclick="closePregnancy();openOrder('Pour la grossesse - تصميم ${i+1}',0)">استفسري واطلبي</button></div></div>`).join("");document.getElementById("pregnancyModal").style.display="flex";}
+function closePregnancy(){document.getElementById("pregnancyModal").style.display="none"}
+const notebookCovers=["7160af88029092ffd8e8e5a9c1839f83.jpg","328efb115b5980119afd37f505d138ce%20(1).jpg","4f5eae3c66943e51fad9f6f70da3a6db.jpg","6d1b6e31c3b47659f16e531f494767ad.jpg"];
+const notebookInside=["Notebook%20design/f1ab39fea07b12673323215f880c03fc.jpg","Notebook%20design/8844a7fe6ba23ae62711eed7e5ecfebb.jpg","Notebook%20design/6e26a8d386fc8f4b025601ff24c859d1.jpg","Notebook%20design/4f5eae3c66943e51fad9f6f70da3a6db.jpg","Notebook%20design/4ad44d11936dcc95e8f5c9ad5c0ab523%20(1).jpg","Notebook%20design/1b4329fe42eab2a1567115bc6b355cc5%20(1).jpg"];
+function openNotebookDesign(){document.getElementById("notebookCoversGrid").innerHTML=notebookCovers.map((file,i)=>`<div class="coloring-item"><img src="${coloringBase+file}" alt="Cover ${i+1}" loading="eager" onerror="this.style.display='none'"><strong>غلاف ${i+1}</strong><button class="order-button" onclick="closeNotebookDesign();openOrder('Notebook Design - غلاف ${i+1}',500)">اختاري هذا الغلاف</button></div>`).join("");document.getElementById("notebookInsideGrid").innerHTML=notebookInside.map((file,i)=>`<div class="coloring-item"><img src="${coloringBase+file}" alt="Inside ${i+1}" loading="eager" onerror="this.style.display='none'"><strong>تصميم داخلي ${i+1}</strong><button class="order-button" onclick="closeNotebookDesign();openOrder('Notebook Design - داخلي ${i+1}',500)">اطلبي هذا التصميم</button></div>`).join("");document.getElementById("notebookDesignModal").style.display="flex";}
+function closeNotebookDesign(){document.getElementById("notebookDesignModal").style.display="none"}
+const ramadanCovers=["image_d2149d9d.jpg","image_934505d3.jpg","image_545e4f87.jpg"];
+const ramadanItems=[{file:"Ramadan/image_e64e0fb1.jpg",price:450},{file:"Ramadan/image_d742ae17.jpg",price:700},{file:"Ramadan/image_d0678cc0.jpg",price:500},{file:"Ramadan/image_a29a288a.jpg",price:150},{file:"Ramadan/image_7f9b84fb.jpg",price:350},{file:"Ramadan/image_2a521381.jpg",price:200},{file:"Ramadan/image_21d765f3.jpg",price:300},{file:"Ramadan/image_19e97ac2.jpg",price:500}];
+function openRamadan(){document.getElementById("ramadanGrid").innerHTML=ramadanCovers.map((f,i)=>`<div class="coloring-item"><img src="${coloringBase+f}" alt="Ramadan Cover ${i+1}"><strong>غلاف ${i+1}</strong></div>`).join("")+ramadanItems.map((it,i)=>`<div class="coloring-item"><img src="${coloringBase+it.file}" alt="Ramadan ${i+1}"><strong>${it.price} دج</strong><div class="product-actions"><button class="order-button" onclick="closeRamadan();openOrder('Ramadan - تصميم ${i+1}',${it.price})">اطلبي</button><button class="add-cart-btn" onclick="addToCart('Ramadan - تصميم ${i+1}',${it.price})">Add to Cart</button></div></div>`).join("");document.getElementById("ramadanModal").style.display="flex";}
+function closeRamadan(){document.getElementById("ramadanModal").style.display="none"}
+const recipesImages=["Mes%20recettes/e90be68000a4f780ee90a92fcfc5cb26.jpg","Mes%20recettes/0c838f99f00f9de1fb2b0cb4590cf174.jpg"];
+function openRecipes(){document.getElementById("recipesGrid").innerHTML=recipesImages.map((f,i)=>`<div class="coloring-item"><img src="${coloringBase+f}" alt="Recipe ${i+1}"><strong>350 دج</strong><div class="product-actions"><button class="order-button" onclick="closeRecipes();openOrder('Mes recettes - تصميم ${i+1}',350)">اطلبي</button><button class="add-cart-btn" onclick="addToCart('Mes recettes - تصميم ${i+1}',350)">Add to Cart</button></div></div>`).join("");document.getElementById("recipesModal").style.display="flex";}
+function closeRecipes(){document.getElementById("recipesModal").style.display="none"}
+const professorNotebooksImages=["1797606403444.jpg","1797606581187.jpg","1797606414392.jpg","image_3274018.jpg"];
+function openProfessorNotebooks(){document.getElementById("professorNotebooksGrid").innerHTML=professorNotebooksImages.map((f,i)=>`<div class="coloring-item"><img src="${coloringBase+f}" alt="Professor ${i+1}"><strong>تصميم ${i+1}</strong></div>`).join("");document.getElementById("professorNotebooksModal").style.display="flex";}
+function closeProfessorNotebooks(){document.getElementById("professorNotebooksModal").style.display="none"}
+
+const sizePrices={A3:200,A2:400,A1:600,A0:900};
+function selectSizePrice(btn,productName,designIndex,size){
+ const card=btn.closest(".coloring-item");
+ card.querySelectorAll(".size-btn").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ const price=sizePrices[size];
+ card.querySelector(".selected-price").textContent=`${size} — ${price} دج`;
+ const orderBtn=card.querySelector(".order-button"),cartBtn=card.querySelector(".add-cart-btn");
+ orderBtn.disabled=false;cartBtn.disabled=false;
+ orderBtn.onclick=()=>{closeDecoration();closeLargeBrochures();openOrder(`${productName} - تصميم ${designIndex} - ${size}`,price);};
+ cartBtn.onclick=()=>addToCart(`${productName} - تصميم ${designIndex} - ${size}`,price);
+}
+const decorationImages=["decoration/d65d78c64a7f8a08eb6d14758465ad88%20(1).jpg","decoration/b43b6e65a2555512da037d121eaff477.jpg","decoration/79ab4395ccb89d56f68b743220d5cb7b.jpg","decoration/2f7da24826ceda33a3f0ed7d445b79fd.jpg","decoration/0f26a88dfa0d803c815599417fc96eb8.jpg"];
+function openDecoration(){document.getElementById("decorationGrid").innerHTML=decorationImages.map((f,i)=>`<div class="coloring-item"><img src="${coloringBase+f}" alt="Decoration ${i+1}"><div class="size-buttons"><button type="button" class="size-btn" onclick="selectSizePrice(this,'Decoration',${i+1},'A3')">A3</button><button type="button" class="size-btn" onclick="selectSizePrice(this,'Decoration',${i+1},'A2')">A2</button><button type="button" class="size-btn" onclick="selectSizePrice(this,'Decoration',${i+1},'A1')">A1</button><button type="button" class="size-btn" onclick="selectSizePrice(this,'Decoration',${i+1},'A0')">A0</button></div><strong class="selected-price">اختاري الحجم لإظهار السعر</strong><div class="product-actions"><button class="order-button" disabled>اطلبي الآن</button><button class="add-cart-btn" disabled>Add to Cart</button></div></div>`).join("");document.getElementById("decorationModal").style.display="flex";}
+function closeDecoration(){document.getElementById("decorationModal").style.display="none"}
+const largeBrochuresImages=["large%20brochures/IMG_bd0b50a6-62d0-42fa-aa43-4d9ba4e78dba.jpg","large%20brochures/IMG_aa08f91e-9bd1-45ef-a842-378b333197f5.jpg","large%20brochures/IMG_56b16112-0e74-4f8b-b9c6-aab5b0d1f644.jpg","large%20brochures/IMG_4d3e7d33-f7a9-41a9-8647-b047112549e9.jpg","large%20brochures/IMG_42e628ba-4f42-471a-bc5b-3f28b80a9de2.jpg","large%20brochures/IMG_352545a8-5c68-4fcc-8632-8b716498bb32.jpg"];
+function openLargeBrochures(){document.getElementById("largeBrochuresGrid").innerHTML=largeBrochuresImages.map((f,i)=>`<div class="coloring-item"><img src="${coloringBase+f}" alt="Brochure ${i+1}"><div class="size-buttons"><button type="button" class="size-btn" onclick="selectSizePrice(this,'Large Brochures',${i+1},'A3')">A3</button><button type="button" class="size-btn" onclick="selectSizePrice(this,'Large Brochures',${i+1},'A2')">A2</button><button type="button" class="size-btn" onclick="selectSizePrice(this,'Large Brochures',${i+1},'A1')">A1</button><button type="button" class="size-btn" onclick="selectSizePrice(this,'Large Brochures',${i+1},'A0')">A0</button></div><strong class="selected-price">اختاري الحجم لإظهار السعر</strong><div class="product-actions"><button class="order-button" disabled>اطلبي الآن</button><button class="add-cart-btn" disabled>Add to Cart</button></div></div>`).join("");document.getElementById("largeBrochuresModal").style.display="flex";}
+function closeLargeBrochures(){document.getElementById("largeBrochuresModal").style.display="none"}
+const budgetingImages=["Budgeting%20book/image_d32ad6fd.jpg","Budgeting%20book/image_34708f20%20(1).jpg","Budgeting%20book/image_876d89b3.jpg","Budgeting%20book/image_1165eaa7%20(1).jpg"];
+function openBudgetingBook(){document.getElementById("budgetingGrid").innerHTML=budgetingImages.map((f,i)=>`<div class="coloring-item"><img src="${coloringBase+f}" alt="Budgeting ${i+1}"><strong>1500 دج</strong><div class="product-actions"><button class="order-button" onclick="closeBudgetingBook();openOrder('Budgeting Book - تصميم ${i+1}',1500)">اطلبي الآن</button><button class="add-cart-btn" onclick="addToCart('Budgeting Book - تصميم ${i+1}',1500)">Add to Cart</button></div></div>`).join("");document.getElementById("budgetingModal").style.display="flex";}
+function closeBudgetingBook(){document.getElementById("budgetingModal").style.display="none"}
+
+const lvGroups={
+ logo:{title:"Logo",cover:"Logo%20%26%20Cart%20Visite/image_784ee9ba.jpg",price:"15 دج للوحدة",images:["Logo%20%26%20Cart%20Visite/Logo/image_784ee9ba.jpg","Logo%20%26%20Cart%20Visite/Logo/image_68bc9d13.jpg","Logo%20%26%20Cart%20Visite/Logo/eb7ff33614553731d1755018f1f8c9d6.jpg","Logo%20%26%20Cart%20Visite/Logo/beb4aa81e3ec0a665131ce27b9196df4.jpg","Logo%20%26%20Cart%20Visite/Logo/1ad2ed920eff08321ac5e94bc7f5e410.jpg"]},
+ carte:{title:"Carte visite",cover:"Logo%20%26%20Cart%20Visite/image_79f191bc.jpg",price:"30 دج للوحدة",images:["Logo%20%26%20Cart%20Visite/Carte%20visite/image_79f191bc.jpg","Logo%20%26%20Cart%20Visite/Carte%20visite/design_21x27cm_one_copy.png"]},
+ combo:{title:"Carte visite & Logo",cover:"Logo%20%26%20Cart%20Visite/c82ed3cf3faab69ef56e6638a16b2d5e%20(1).jpg",price:"حسب الطلب",images:["Logo%20%26%20Cart%20Visite/Carte%20visite%20%26logo/fbe9fe2794aecc4c620804dd64ae085e.jpg","Logo%20%26%20Cart%20Visite/Carte%20visite%20%26logo/e05d84beb721d251a6bfea0db22c781f.jpg"]}
+};
+function openLogoVisite(){showLogoVisiteHome();document.getElementById("logoVisiteModal").style.display="flex"}
+function closeLogoVisite(){document.getElementById("logoVisiteModal").style.display="none"}
+function showLogoVisiteHome(){document.getElementById("logoVisiteContent").innerHTML=`<div class="planner-grid">${Object.entries(lvGroups).map(([k,it])=>`<div class="planner-card" onclick="showLogoVisiteGallery('${k}')"><img src="${coloringBase+it.cover}" alt="${it.title}"><h3>${it.title}</h3><p>${it.price}</p></div>`).join("")}</div>`;}
+function showLogoVisiteGallery(k){const it=lvGroups[k];document.getElementById("logoVisiteContent").innerHTML=`<button class="planner-back" onclick="showLogoVisiteHome()">رجوع</button><h3 style="margin-top:15px">${it.title}</h3><div class="coloring-grid">${it.images.map((f,i)=>`<div class="coloring-item"><img src="${coloringBase+f}" alt="${it.title} ${i+1}"><strong>${it.price}</strong><button class="order-button" onclick="closeLogoVisite();openOrder('${it.title} - تصميم ${i+1}',0)">اطلبي</button></div>`).join("")}</div>`;}
+
+const plannerData={
+ victorian:{title:"Victorian Planner",cover:"Planner%202027/image_b0d1bbd5.jpg",types:{normal:{title:"Normal Planner",cover:"Planner%202027/Victorian%20Planner/image_b0d1bbd5%20(1).jpg",images:["Planner%202027/Victorian%20Planner/Normal%20planner/image_1619b292.jpg","Planner%202027/Victorian%20Planner/Normal%20planner/image_80ae0718.jpg"],prices:{100:500,150:800,200:1050,250:1200}},super:{title:"Super Planner",cover:"Planner%202027/Victorian%20Planner/image_2cb1d7f4%20(1).jpg",images:["Planner%202027/Victorian%20Planner/Super%20planner/image_2cb1d7f4%20(1).jpg","Planner%202027/Victorian%20Planner/Super%20planner/image_a1b7b171%20(1).jpg"],prices:{100:1100,150:1600,200:2000,250:2500}}}},
+ small:{title:"Small Planner",cover:"Planner%202027/image_d1696648%20(1).jpg",images:["Planner%202027/Small%20planner/image_178ff343.jpg","Planner%202027/Small%20planner/image_a8fe4600.jpg"],prices:{40:350}},
+ cute:{title:"Cute Planner",cover:"Planner%202027/image_7396a9a.jpg",images:["Planner%202027/Cute%20planner/image_1bdbd744%20(1).jpg","Planner%202027/Cute%20planner/image_2c68b3ba.jpg"],prices:{50:450}}
+};
+let plannerSelected=null;
+function openPlanner(){document.getElementById("plannerModal").style.display="flex";showPlannerHome();}
+function closePlanner(){document.getElementById("plannerModal").style.display="none";}
+function showPlannerHome(){document.getElementById("plannerTitle").textContent="Planner 2027";document.getElementById("plannerContent").innerHTML=`<div class="planner-grid"><div class="planner-card" onclick="showVictorian()"><img src="${coloringBase+plannerData.victorian.cover}" alt="Victorian"><h3>Victorian Planner</h3></div><div class="planner-card" onclick="showPlannerType('small')"><img src="${coloringBase+plannerData.small.cover}" alt="Small"><h3>Small Planner</h3></div><div class="planner-card" onclick="showPlannerType('cute')"><img src="${coloringBase+plannerData.cute.cover}" alt="Cute"><h3>Cute Planner</h3></div></div>`;}
+function showVictorian(){document.getElementById("plannerTitle").textContent="Victorian Planner";document.getElementById("plannerContent").innerHTML=`<button class="planner-back" onclick="showPlannerHome()">رجوع</button><div class="planner-grid"><div class="planner-card" onclick="showPlannerType('normal')"><img src="${coloringBase+plannerData.victorian.types.normal.cover}"><h3>Normal Planner</h3></div><div class="planner-card" onclick="showPlannerType('super')"><img src="${coloringBase+plannerData.victorian.types.super.cover}"><h3>Super Planner</h3></div></div>`;}
+function showPlannerType(type){
+ const data=(type==="normal"||type==="super")?plannerData.victorian.types[type]:plannerData[type];
+ plannerSelected={title:data.title,prices:data.prices,pages:"",price:0};
+ const opts=Object.keys(data.prices).map(p=>`<option value="${p}">${p} صفحة</option>`).join("");
+ document.getElementById("plannerContent").innerHTML=`<button class="planner-back" onclick="showPlannerHome()">رجوع</button><div class="planner-gallery">${data.images.map(s=>`<img src="${coloringBase+s}" alt="${data.title}">`).join("")}</div><div class="planner-price-area"><h3>اختاري عدد الصفحات</h3><select id="plannerPages" onchange="updatePlannerPrice()"><option value="">اختاري عدد الصفحات</option>${opts}</select><div class="planner-price" id="plannerPrice">السعر يظهر هنا</div><button class="planner-order" onclick="orderPlanner()">متابعة الطلب</button></div>`;
+}
+function updatePlannerPrice(){const p=document.getElementById("plannerPages").value,price=plannerSelected.prices[p]||0;plannerSelected.pages=p;plannerSelected.price=price;document.getElementById("plannerPrice").textContent=price?price+" دج":"اختاري عدد الصفحات";}
+function orderPlanner(){if(!plannerSelected||!plannerSelected.pages){alert("اختاري عدد الصفحات أولاً.");return;}closePlanner();openOrder(`Planner 2027 - ${plannerSelected.title} (${plannerSelected.pages} صفحة)`,plannerSelected.price);}
+</script>
 </body>
 </html>
