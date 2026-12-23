@@ -45,12 +45,49 @@ section{padding:82px 8%}
 .heading h2{font-size:27px;font-weight:600;color:var(--ink)}
 .heading p{font-size:13px;color:var(--muted);margin-top:10px}
 .underline{width:46px;height:2px;background:var(--gold);margin:14px auto}
+
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.category{background:var(--cream-card);border:1px solid var(--border);padding:34px 16px;text-align:center;transition:.3s}
-.category:hover{border-color:var(--gold);background:#fff;transform:translateY(-4px)}
-.category .number{color:var(--gold);font-size:12px;letter-spacing:2px}
-.category h3{font-size:16px;margin-top:14px}
-.category p{font-size:12px;color:var(--muted);margin-top:8px}
+.category{
+ position:relative;
+ overflow:hidden;
+ border:1px solid var(--border);
+ min-height:210px;
+ padding:34px 18px;
+ text-align:center;
+ transition:.3s;
+ border-radius:8px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ background:var(--cream-card);
+}
+.category .cat-bg{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ z-index:0;
+ opacity:.34;
+ transition:.35s;
+}
+.category::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(180deg,rgba(247,243,236,.52) 0%,rgba(247,243,236,.82) 100%);
+ z-index:1;
+ transition:.35s;
+}
+.category:hover .cat-bg{transform:scale(1.06);opacity:.48}
+.category:hover::after{background:linear-gradient(180deg,rgba(247,243,236,.38) 0%,rgba(247,243,236,.72) 100%)}
+.category:hover{border-color:var(--gold);transform:translateY(-4px)}
+.category > :not(.cat-bg){position:relative;z-index:2}
+.category .number{color:var(--gold-dark);font-size:12px;letter-spacing:2px;font-weight:800}
+.category h3{font-size:18px;margin-top:10px;color:var(--ink)}
+.category p{font-size:12px;color:var(--ink);margin-top:8px;font-weight:600}
+
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .product{border:1px solid var(--border);background:var(--cream-card);overflow:hidden;transition:.3s;display:flex;flex-direction:column}
 .product:hover{transform:translateY(-5px);border-color:var(--gold)}
@@ -131,9 +168,8 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 .size-btn:hover,.size-btn.active{background:var(--gold);color:#fff;border-color:var(--gold)}
 .custom-preview{width:100%;max-height:220px;object-fit:contain;margin-top:10px;display:none;border:1px solid var(--border);border-radius:6px;background:var(--cream)}
 @media(max-width:500px){.coloring-grid{grid-template-columns:1fr}.coloring-item img{height:260px}}
-@media(max-width:750px){header{flex-direction:column;gap:12px}nav{gap:12px;justify-content:center}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr}section{padding:60px 6%}.product-image{height:240px}}
-@media(max-width:500px){.planner-grid,.planner-gallery{grid-template-columns:1fr}.planner-card img{height:220px}}
-@media(max-width:380px){.categories{grid-template-columns:1fr}}
+@media(max-width:750px){header{flex-direction:column;gap:12px}nav{gap:12px;justify-content:center}.categories{grid-template-columns:repeat(2,1fr)}.category{min-height:190px}.products{grid-template-columns:1fr}section{padding:60px 6%}.product-image{height:240px}}
+@media(max-width:500px){.planner-grid,.planner-gallery{grid-template-columns:1fr}.planner-card img{height:220px}.categories{grid-template-columns:1fr}}
 .product-price{font-weight:700;color:var(--gold-dark);margin:8px 0}
 .pregnancy-planner-cover{display:block;width:min(100%,420px);max-height:520px;object-fit:contain;margin:12px auto 22px;border-radius:12px;border:1px solid var(--border)}
 </style>
@@ -173,10 +209,22 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <section id="categories">
  <div class="heading"><h2 data-i18n="cat_title">اكتشفي عالمنا</h2><div class="underline"></div><p data-i18n="cat_sub">كل ما تحتاجينه بلمسة إبداعية</p></div>
  <div class="categories">
-  <div class="category"><span class="number">01</span><h3>الدفاتر والكراريس</h3><p>تصاميم للدراسة والحياة اليومية</p></div>
-  <div class="category"><span class="number">02</span><h3>البلانرات</h3><p>خططي أيامك وأهدافك</p></div>
-  <div class="category"><span class="number">03</span><h3>الملصقات</h3><p>ستيكرات وأسماء وشعارات</p></div>
-  <div class="category"><span class="number">04</span><h3>الطباعة المخصصة</h3><p>أفكار تصمم خصيصاً لك</p></div>
+  <div class="category">
+   <img class="cat-bg" src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/7160af88029092ffd8e8e5a9c1839f83.jpg" alt="" loading="eager">
+   <span class="number">01</span><h3>الدفاتر والكراريس</h3><p>تصاميم للدراسة والحياة اليومية</p>
+  </div>
+  <div class="category">
+   <img class="cat-bg" src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg" alt="" loading="eager">
+   <span class="number">02</span><h3>البلانرات</h3><p>خططي أيامك وأهدافك</p>
+  </div>
+  <div class="category">
+   <img class="cat-bg" src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" alt="" loading="eager">
+   <span class="number">03</span><h3>الملصقات</h3><p>ستيكرات وأسماء وشعارات</p>
+  </div>
+  <div class="category">
+   <img class="cat-bg" src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" alt="" loading="eager">
+   <span class="number">04</span><h3>الطباعة المخصصة</h3><p>أفكار تصمم خصيصاً لك</p>
+  </div>
  </div>
 </section>
 
