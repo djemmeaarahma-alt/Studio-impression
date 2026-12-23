@@ -572,6 +572,12 @@ function getDeliveryFee(){
  return type==="desk"?tariffs[hub][code].desk:tariffs[hub][code].dom;
 }
 
+function getOrderSubtotal(qty){
+ if(currentOrderSubtotal<=0)return 0;
+ if(currentOrderIsCart)return currentOrderSubtotal;
+ return currentOrderSubtotal*qty;
+}
+
 function updateDeliveryInfo(){
  const code=document.getElementById("customerWilaya").value;
  const sumEl=document.getElementById("deliverySummary");
@@ -593,8 +599,8 @@ function updateDeliveryInfo(){
  document.getElementById("optStopdesk").textContent=`للمكتب (Stop desk) — ${w.desk} دج`;
  const fee=getDeliveryFee();
  const qty=Math.max(1,Number(document.getElementById("quantity").value)||1);
- const subtotal=currentOrderSubtotal>0?(currentOrderIsCart?currentOrderSubtotal:currentOrderSubtotal*qty):0;
- const totalLine=subtotal
+ const subtotal=getOrderSubtotal(qty);
+ const totalLine=subtotal>0
   ? (SHOW_COMBINED_TOTAL
       ? `<br>سعر المنتجات: <strong>${subtotal} دج</strong> — المجموع التقديري (المنتجات + التوصيل): <strong>${subtotal+fee} دج</strong>`
       : `<br>سعر المنتجات: <strong>${subtotal} دج</strong> (التوصيل يُدفع منفصلاً: <strong>${fee} دج</strong>)`)
@@ -669,9 +675,9 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
  const commune=document.getElementById("customerCommuneCustom").value.trim()||document.getElementById("customerCommune").value||"غير محددة";
  const village=document.getElementById("customerVillageCustom").value.trim()||document.getElementById("customerVillageSelect").value||"غير محددة";
  const deliveryText=`${dtype==="desk"?"للمكتب (Stop desk)":"للمنزل (A domicile)"} — ${fee} دج`;
+ const prodTotal=getOrderSubtotal(qty);
  let totalText="يُحدد مع الفريق";
- if(currentOrderSubtotal>0){
-  const prodTotal=currentOrderIsCart?currentOrderSubtotal:currentOrderSubtotal*qty;
+ if(prodTotal>0){
   totalText=SHOW_COMBINED_TOTAL
    ? `${prodTotal + fee} دج (المنتجات: ${prodTotal} دج + التوصيل: ${fee} دج)`
    : `${prodTotal} دج (التوصيل منفصل: ${fee} دج)`;
