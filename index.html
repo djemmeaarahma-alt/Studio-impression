@@ -350,7 +350,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 const ORDER_WEBHOOK_URL = "";
 const FALLBACK_WA_TARGET = "213666908506";
 const ALGERIA_GEO_URL = "https://raw.githubusercontent.com/islam-re/Algeria-wilayas/main/json/wilaya-daira-commune/wilaya-daira-commune-arabic.json";
-const SHOW_COMBINED_TOTAL = false;
+const SHOW_COMBINED_TOTAL = true;
 
 let currentOrderSubtotal=0;
 let currentOrderIsCart=false;
@@ -605,7 +605,7 @@ function updateDeliveryInfo(){
  const subtotal=getOrderSubtotal(qty);
  const totalLine=subtotal>0
   ? (SHOW_COMBINED_TOTAL
-      ? `<br>سعر المنتجات: <strong>${subtotal} دج</strong> — المجموع التقديري (المنتجات + التوصيل): <strong>${subtotal+fee} دج</strong>`
+      ? `<br>سعر المنتجات: <strong>${subtotal} دج</strong> + التوصيل (مرة واحدة): <strong>${fee} دج</strong> = <strong>المجموع: ${subtotal+fee} دج</strong>`
       : `<br>مجموع المنتجات فقط: <strong>${subtotal} دج</strong> (التوصيل يُحسب مرة واحدة منفصل: <strong>${fee} دج</strong>)`)
   : "";
  sumEl.innerHTML=`الولاية: <strong>${wName}</strong><br>للمنزل: <strong>${w.dom} دج</strong> — للمكتب: <strong>${w.desk} دج</strong><br>نوع التوصيل المختار: <strong>${dtypeLabel}</strong> — السعر (مرة واحدة): <strong>${fee} دج</strong>${totalLine}`;
@@ -630,7 +630,7 @@ function renderCart(){
  if(!cart.length){wrap.innerHTML='<p class="planner-note">السلة فارغة حالياً.</p>';sum.innerHTML="";return;}
  wrap.innerHTML=cart.map((item,i)=>`<div class="cart-item"><div><strong>${item.name}</strong><br><small>${item.price?item.price+" دج":"حسب الطلب"}</small></div><div class="cart-qty"><button onclick="changeCartQty(${i},-1)">-</button><span>${item.qty}</span><button onclick="changeCartQty(${i},1)">+</button></div></div>`).join("");
  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
- sum.innerHTML=`مجموع المنتجات: <strong>${total} دج</strong> (التوصيل مرة واحدة منفصل عند إتمام الطلب)`;
+ sum.innerHTML=`مجموع المنتجات: <strong>${total} دج</strong> (التوصيل مرة واحدة يُجمع عند إتمام الطلب)`;
 }
 function checkoutCart(){
  if(!cart.length){alert("السلة فارغة.");return;}
@@ -806,4 +806,3 @@ function orderPlanner(){if(!plannerSelected||!plannerSelected.pages){alert("اخ
 </script>
 </body>
 </html>
-
