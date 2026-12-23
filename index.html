@@ -91,8 +91,12 @@ section{padding:82px 8%}
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .product{border:1px solid var(--border);background:var(--cream-card);overflow:hidden;transition:.3s;display:flex;flex-direction:column}
 .product:hover{transform:translateY(-5px);border-color:var(--gold)}
-.product-image{height:270px;background:var(--cream);display:flex;justify-content:center;align-items:center;color:var(--gold);font-size:48px;overflow:hidden;border-bottom:1px solid var(--border)}
+.product-image{position:relative;height:270px;background:var(--cream);display:flex;justify-content:center;align-items:center;color:var(--gold);font-size:48px;overflow:hidden;border-bottom:1px solid var(--border)}
 .product-image img{width:100%;height:100%;object-fit:cover}
+.product-image.has-bg-note{flex-direction:column;padding:24px;text-align:center}
+.product-image.has-bg-note .prod-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;z-index:0}
+.product-image.has-bg-note::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,243,236,.58) 0%,rgba(247,243,236,.84) 100%);z-index:1}
+.product-image.has-bg-note .unavailable-text{position:relative;z-index:2;font-size:16px;font-weight:700;color:var(--ink);line-height:1.9;max-width:280px}
 .product-info{padding:22px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .product-info h3{font-size:16px;color:var(--ink)}
 .product-info p{color:var(--muted);font-size:12px;line-height:2;margin-top:9px}
@@ -114,16 +118,21 @@ footer{background:var(--cream-card);border-top:1px solid var(--border);text-alig
 footer p{font-size:11px;color:var(--muted);margin-top:10px}
 
 .order-modal{display:none;position:fixed;inset:0;z-index:120;background:rgba(43,39,35,.65);padding:20px;align-items:center;justify-content:center}
-.order-box{background:var(--cream-card);width:100%;max-width:480px;padding:25px;border-radius:12px;max-height:92vh;overflow-y:auto;border:1px solid var(--border)}
+.order-box{background:var(--cream-card);width:100%;max-width:490px;padding:25px;border-radius:12px;max-height:92vh;overflow-y:auto;border:1px solid var(--border)}
 .order-box h2{text-align:center;margin-bottom:14px;font-size:21px}
 .order-box .form-intro{text-align:center;font-size:12px;color:var(--muted);margin-bottom:14px}
-.order-box input,.order-box textarea,.order-box select{display:block;width:100%;padding:11px;margin:9px 0;border:1px solid var(--border);border-radius:5px;font-family:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.order-box input,.order-box textarea,.order-box select{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid var(--border);border-radius:5px;font-family:inherit;font-size:13px;background:#fff;color:var(--ink)}
 .order-box input:focus,.order-box textarea:focus,.order-box select:focus{outline:1px solid var(--gold)}
 .order-box label{font-size:12px;color:var(--muted);display:block;margin-top:6px}
 .order-box button{width:100%;padding:12px;margin-top:10px;background:var(--gold);color:white;border:none;cursor:pointer;font-family:inherit;border-radius:4px}
 .order-box .close-order{background:#7c746a}
 .whatsapp-note{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
 .delivery-box{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0;font-size:12px}
+.delivery-rates-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.rate-pill{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:.2s}
+.rate-pill.active{border-color:var(--gold);background:#fbf6ee;box-shadow:0 0 0 1px var(--gold)}
+.rate-pill span{display:block;font-size:11px;color:var(--muted)}
+.rate-pill strong{display:block;font-size:15px;color:var(--gold-dark);margin-top:2px}
 .delivery-alert{background:#fff5f0;border:1px solid #d4a38d;color:#8a4932;border-radius:8px;padding:10px 12px;margin:8px 0;font-size:12px;font-weight:600}
 .confirm-card{background:var(--cream);border:1px solid var(--gold);border-radius:10px;padding:18px;text-align:center;margin-top:10px}
 .confirm-card h3{color:var(--gold-dark);margin-bottom:8px}
@@ -169,7 +178,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 .custom-preview{width:100%;max-height:220px;object-fit:contain;margin-top:10px;display:none;border:1px solid var(--border);border-radius:6px;background:var(--cream)}
 @media(max-width:500px){.coloring-grid{grid-template-columns:1fr}.coloring-item img{height:260px}}
 @media(max-width:750px){header{flex-direction:column;gap:12px}nav{gap:12px;justify-content:center}.categories{grid-template-columns:repeat(2,1fr)}.category{min-height:190px}.products{grid-template-columns:1fr}section{padding:60px 6%}.product-image{height:240px}}
-@media(max-width:500px){.planner-grid,.planner-gallery{grid-template-columns:1fr}.planner-card img{height:220px}.categories{grid-template-columns:1fr}}
+@media(max-width:500px){.planner-grid,.planner-gallery{grid-template-columns:1fr}.planner-card img{height:220px}.categories{grid-template-columns:1fr}.delivery-rates-grid{grid-template-columns:1fr}}
 .product-price{font-weight:700;color:var(--gold-dark);margin:8px 0}
 .pregnancy-planner-cover{display:block;width:min(100%,420px);max-height:520px;object-fit:contain;margin:12px auto 22px;border-radius:12px;border:1px solid var(--border)}
 </style>
@@ -235,7 +244,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg" alt="Planner 2027"></div><div class="product-info"><h3>Planner 2027</h3><p>خططي لعامك واجمعي أجمل ذكرياتك.</p><div class="product-actions"><button class="order-button" onclick="openPlanner()">اكتشفي المجموعة</button></div></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/0502729202911e12c629d2bbac1ab39c.jpg" alt="Coloring Book"></div><div class="product-info"><h3>Coloring Book</h3><p>اكتشفي صفحات التلوين واختاري تصميمك المفضل.</p><div class="product-actions"><button class="order-button" onclick="openColoringBook()">اكتشفي المجموعة</button></div></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" alt="Writing on Clothes" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Writing on Clothes</div>"'></div><div class="product-info"><h3>Writing on Clothes</h3><p>كتابة وتخصيص الملابس بعبارات وتصاميم مميزة.</p><div class="product-actions"><button class="order-button" onclick="openClothes()">اكتشفي المجموعة</button></div></div></article>
-  <article class="product"><div class="product-image">05</div><div class="product-info"><h3>ملصقات مخصصة</h3><p>ملصقات تحمل اسمك وهويتك الخاصة.</p><div class="product-actions"><button class="order-button" onclick="openOrder('ملصقات مخصصة',0)">اطلبي الآن</button><button class="add-cart-btn" onclick="addToCart('ملصقات مخصصة',0)">Add to Cart</button></div></div></article>
+  <article class="product"><div class="product-image has-bg-note"><img class="prod-bg" src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" alt="" loading="eager"><div class="unavailable-text">عذراً، هذه الخدمة ليست متوفرة في المتجر الآن.</div></div><div class="product-info"><h3>ملصقات مخصصة</h3><p>ملصقات تحمل اسمك وهويتك الخاصة.</p><div class="product-actions"><button class="order-button" onclick="openOrder('ملصقات مخصصة',0)">اطلبي الآن</button><button class="add-cart-btn" onclick="addToCart('ملصقات مخصصة',0)">Add to Cart</button></div></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/fbe9fe2794aecc4c620804dd64ae085e.jpg" alt="Logo and Carte Visite"></div><div class="product-info"><h3>Logo &amp; Carte Visite</h3><p>شعارات وبطاقات زيارة بتصاميم أنيقة لهويتك.</p><div class="product-actions"><button class="order-button" onclick="openLogoVisite()">اكتشفي المجموعة</button></div></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_17b36f84.jpg" alt="To do list" loading="eager" onerror='this.style.display="none"'></div><div class="product-info"><h3>To Do List</h3><p>كراس لتنظيم مهامك اليومية — 35 صفحة.</p><p class="product-price">250 دج للكراس</p><div class="product-actions"><button class="order-button" onclick="openTodoList()">اكتشفي المجموعة</button></div></div></article>
   <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/e63e4c226d906f5dd4546b0ae513d04e.jpg" alt="Calendar" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Calendar</div>"'></div><div class="product-info"><h3>Calendar</h3><p>تقويم بتصاميم متنوعة لتنظيم أيامك.</p><p class="product-price">320 دج</p><div class="product-actions"><button class="order-button" onclick="openCalendar()">اكتشفي المجموعة</button></div></div></article>
@@ -310,6 +319,20 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
   </select>
 
   <div id="deliveryAlert" class="delivery-alert" style="display:none"></div>
+
+  <div id="deliveryRatesCard" class="delivery-box" style="display:none">
+   <div><strong>أسعار التوصيل للولاية المختارة:</strong></div>
+   <div class="delivery-rates-grid">
+    <div class="rate-pill active" id="pillDomicile" onclick="selectDeliveryType('domicile')">
+     <span>للمنزل (A domicile)</span>
+     <strong id="rateDomVal">0 دج</strong>
+    </div>
+    <div class="rate-pill" id="pillStopdesk" onclick="selectDeliveryType('stopdesk')">
+     <span>للمكتب (Stop desk)</span>
+     <strong id="rateDeskVal">0 دج</strong>
+    </div>
+   </div>
+  </div>
 
   <div id="deliveryFields">
    <label>نوع التوصيل</label>
@@ -404,7 +427,7 @@ const tariffs={
   31:{name:"31 - وهران (Oran)",dom:700,desk:400},32:{name:"32 - البيض (El Bayadh)",dom:750,desk:400},33:{name:"33 - إليزي (Illizi)",dom:1200,desk:600},
   34:{name:"34 - برج بوعريريج (Bordj Bou Arreridj)",dom:750,desk:400},35:{name:"35 - بومرداس (Boumerdes)",dom:700,desk:400},36:{name:"36 - الطارف (El Tarf)",dom:950,desk:450},
   37:{name:"37 - تندوف (Tindouf)",dom:1200,desk:600},38:{name:"38 - تيسمسيلت (Tissemsilt)",dom:600,desk:400},39:{name:"39 - الوادي (El Oued)",dom:950,desk:450},
-  40:{name:"40 - خنشلة (Khenchela)",dom:950,desk:450},41:{name:"41 - سوق أهراس (Souk Ahras)",dom:950,desk:450},42:{name:"42 - تيبازة (Tipaza)",dom:600,desk:400},
+  40:{name:"40 - خنشلة (Khenchela)",dom:950,desk:450},41:{name:"41 - سوق أهراس (Souk Ahras)",dom:950,desk:450},42:{name:"42 - تيبازة (Tipaza)",dom:600,desk:450},
   43:{name:"43 - ميلة (Mila)",dom:850,desk:450},44:{name:"44 - عين الدفلى (Ain Defla)",dom:550,desk:400},45:{name:"45 - النعامة (Naama)",dom:800,desk:450},
   46:{name:"46 - عين تموشنت (Temouchent)",dom:700,desk:400},47:{name:"47 - غرداية (Ghardaia)",dom:900,desk:450},48:{name:"48 - غليزان (Relizane)",dom:550,desk:400},
   49:{name:"49 - تيميمون (Timimoun)",dom:1050,desk:500},50:{name:"50 - برج باجي مختار (Bordj Badji Mokhtar)",dom:1200,desk:600},51:{name:"51 - أولاد جلال (Ouled Djellal)",dom:850,desk:450},
@@ -415,11 +438,18 @@ const tariffs={
 };
 
 const communesByWilaya={
- 13:{"تلمسان":["وسط المدينة","عجير","كودية","أبو تاشفين"],"المنصورة":["الحي الجامعي","إمامة","بوهناء"],"سبدو":["مركز سبدو","حي النصر"],"مغنية":["وسط مغنية","حي السلام"],"الغزوات":["الميناء","وسط الغزوات"],"رمشي":["وسط رمشي","الحي الجديد"]},
+ 13:{"تلمسان":["وسط المدينة","عجير","كودية","أبو تاشفين"],"المنصورة":["الحي الجامعي","إمامة","بوهناء"],"سبدو":["مركز سبدو","حي النصر"],"مغنية":["وسط مغنية","حي السلام"],"الغزوات":["الميناء","وسط الغزوات"],"رمشي":["وسط رمشي","الحي الجديد"],"صبرة":["مركز صبرة","حي النور"]},
  3:{"الأغواط":["وسط المدينة","المعمورة","حي الوئام"],"آفلو":["مركز آفلو","حي النور"],"قصر الحيران":["المركز","حي المستقبل"]},
  2:{"الشلف":["وسط المدينة","حسينية","الجهة الغربية"],"تنس":["المركز","الشاطئ"],"وادي الفضة":["المركز","حي البدر"]},
- 16:{"الجزائر الوسطى":["ديدوش مراد","ساحة الشهداء"],"باب الوادي":["القصبة","تريولي"],"بئر مراد رايس":["حيدرة","القبة"]},
- 31:{"وهران":["وسط المدينة","العقيد لطفي","السانية"],"بئر الجير":["حي الياسمين","المرسى"]}
+ 16:{"الجزائر الوسطى":["ديدوش مراد","ساحة الشهداء"],"باب الوادي":["القصبة","تريولي"],"بئر مراد رايس":["حيدرة","القبة"],"الحراش":["وسط الحراش","بلفور"]},
+ 31:{"وهران":["وسط المدينة","العقيد لطفي","السانية"],"بئر الجير":["حي الياسمين","المرسى"],"السانية":["المركز","حي السلام"]},
+ 9:{"البليدة":["وسط المدينة","بن بولعيد","الورود"],"بوفاريك":["المركز","حي المستقبل"],"مفتاح":["المركز","حي النصر"]},
+ 6:{"بجاية":["وسط المدينة","إحدادن","تارقة"],"أقبو":["المركز","حي النور"],"سيدي عيش":["المركز","حي السلام"]},
+ 19:{"سطيف":["وسط المدينة","الهضاب","حي 1014"],"العلمة":["المركز","دبي"],"عين ولمان":["المركز","حي النصر"]},
+ 25:{"قسنطينة":["وسط المدينة","سيدي مبروك","زواغي"],"الخروب":["المدينة الجديدة علي منجلي","الوحدة الجوارية"]},
+ 22:{"سيدي بلعباس":["وسط المدينة","سيدي الجيلالي","حي النصر"],"تلاغ":["المركز","حي السلام"]},
+ 46:{"عين تموشنت":["وسط المدينة","حي الزيتون"],"بني صاف":["الميناء","الشاطئ"]},
+ 47:{"غرداية":["وسط المدينة","بني يزقن","العطف"],"متليلي":["المركز","حي النور"]}
 };
 
 function populateWilayas(){
@@ -433,15 +463,29 @@ function populateWilayas(){
 }
 populateWilayas();
 
+function selectDeliveryType(type){
+ document.getElementById("deliveryType").value=type;
+ updateDeliveryInfo();
+}
+
 function onWilayaChange(){
  const code=document.getElementById("customerWilaya").value;
  const alertEl=document.getElementById("deliveryAlert");
  const fieldsEl=document.getElementById("deliveryFields");
+ const ratesCard=document.getElementById("deliveryRatesCard");
  const communeSel=document.getElementById("customerCommune");
  const villageSel=document.getElementById("customerVillageSelect");
  communeSel.innerHTML='<option value="">اختاري البلدية (اختياري)</option>';
  villageSel.innerHTML='<option value="">اختاري القرية / الحي (اختياري)</option>';
+ if(!code){
+  ratesCard.style.display="none";
+  alertEl.style.display="none";
+  fieldsEl.style.display="block";
+  document.getElementById("deliverySummary").textContent="سعر التوصيل يظهر بعد اختيار الولاية.";
+  return;
+ }
  if(code==="UNAVAILABLE"){
+  ratesCard.style.display="none";
   alertEl.style.display="block";
   alertEl.textContent="اعتذر لا يتم التوصيل إلى هذه الولاية ولكن يمكننا حجز طلبك في ولاية قريبة لك، نعتذر لك.";
   fieldsEl.style.display="none";
@@ -450,8 +494,13 @@ function onWilayaChange(){
  }
  alertEl.style.display="none";
  fieldsEl.style.display="block";
+ ratesCard.style.display="block";
  const communes=communesByWilaya[Number(code)];
- if(communes){Object.keys(communes).forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;communeSel.appendChild(o);});}
+ if(communes){
+  Object.keys(communes).forEach(c=>{
+   const o=document.createElement("option");o.value=c;o.textContent=c;communeSel.appendChild(o);
+  });
+ }
  updateDeliveryInfo();
 }
 
@@ -480,10 +529,17 @@ function getDeliveryFee(){
 function updateDeliveryInfo(){
  const code=document.getElementById("customerWilaya").value;
  const sumEl=document.getElementById("deliverySummary");
- if(!code){sumEl.textContent="سعر التوصيل يظهر بعد اختيار الولاية.";return;}
- if(code==="UNAVAILABLE"){sumEl.textContent="التوصيل غير متاح لهذه الولاية.";return;}
+ const ratesCard=document.getElementById("deliveryRatesCard");
+ const dtype=document.getElementById("deliveryType").value;
+ document.getElementById("pillDomicile").classList.toggle("active",dtype==="domicile");
+ document.getElementById("pillStopdesk").classList.toggle("active",dtype==="stopdesk");
+ if(!code){ratesCard.style.display="none";sumEl.textContent="سعر التوصيل يظهر بعد اختيار الولاية.";return;}
+ if(code==="UNAVAILABLE"){ratesCard.style.display="none";sumEl.textContent="التوصيل غير متاح لهذه الولاية.";return;}
  const hub=document.getElementById("tariffHub").value;
  const w=tariffs[hub][code];
+ ratesCard.style.display="block";
+ document.getElementById("rateDomVal").textContent=w.dom+" دج";
+ document.getElementById("rateDeskVal").textContent=w.desk+" دج";
  const fee=getDeliveryFee();
  const qty=Math.max(1,Number(document.getElementById("quantity").value)||1);
  const subtotal=currentOrderSubtotal>0?currentOrderSubtotal*qty:0;
@@ -637,7 +693,7 @@ function showLogoVisiteGallery(k){const it=lvGroups[k];document.getElementById("
 
 const plannerData={
  victorian:{title:"Victorian Planner",cover:"Planner%202027/image_b0d1bbd5.jpg",types:{normal:{title:"Normal Planner",cover:"Planner%202027/Victorian%20Planner/image_b0d1bbd5%20(1).jpg",images:["Planner%202027/Victorian%20Planner/Normal%20planner/image_1619b292.jpg","Planner%202027/Victorian%20Planner/Normal%20planner/image_80ae0718.jpg"],prices:{100:500,150:800,200:1050,250:1200}},super:{title:"Super Planner",cover:"Planner%202027/Victorian%20Planner/image_2cb1d7f4%20(1).jpg",images:["Planner%202027/Victorian%20Planner/Super%20planner/image_2cb1d7f4%20(1).jpg","Planner%202027/Victorian%20Planner/Super%20planner/image_a1b7b171%20(1).jpg"],prices:{100:1100,150:1600,200:2000,250:2500}}}},
- small:{title:"Small Planner",cover:"Planner%202027/image_d1696648%20(1).jpg",images:["Planner%202027/Small%20%20planner/image_178ff343.jpg","Planner%202027/Small%20%20planner/image_a8fe4600.jpg"],prices:{40:350}},
+ small:{title:"Small Planner",cover:"Planner%202027/image_d1696648%20(1).jpg",images:["Planner%202027/Small%20planner/image_178ff343.jpg","Planner%202027/Small%20planner/image_a8fe4600.jpg"],prices:{40:350}},
  cute:{title:"Cute Planner",cover:"Planner%202027/image_7396a9a.jpg",images:["Planner%202027/Cute%20planner/image_1bdbd744%20(1).jpg","Planner%202027/Cute%20planner/image_2c68b3ba.jpg"],prices:{50:450}}
 };
 let plannerSelected=null;
