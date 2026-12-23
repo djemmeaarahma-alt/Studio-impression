@@ -181,6 +181,14 @@ footer p{font-size:11px;color:#999;margin-top:12px}
    <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/1797606403444.jpg" alt="Professors and supervisors notebooks" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Professors &amp; Supervisors</div>"'></div>
    <div class="product-info"><h3>Professors’ &amp; Supervisors’ Notebooks</h3><p>دفاتر مخصصة للأساتذة والمشرفين بتصاميم أنيقة.</p><p class="product-price">للطلب والاستفسار راسلونا عبر صفحاتنا.</p><button class="order-button" onclick="openProfessorNotebooks()">اكتشفي التصاميم</button></div>
   </article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/b60db2e71077b772e91f85a784b1ccd4.jpg" alt="Decoration" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Decoration</div>"'></div>
+   <div class="product-info"><h3>Decoration</h3><p>لوحات وتصاميم ديكور مطبوعة بمقاسات متعددة.</p><p class="product-price">A3: 200 دج — A2: 400 دج — A1: 600 دج — A0: 900 دج</p><button class="order-button" onclick="openDecoration()">اكتشفي المجموعة</button></div>
+  </article>
+  <article class="product">
+   <div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/IMG_aa08f91e-9bd1-45ef-a842-378b333197f5.jpg" alt="Large Brochures" loading="eager" onerror='this.outerHTML="<div class=planner-image-error>Large Brochures</div>"'></div>
+   <div class="product-info"><h3>Large Brochures</h3><p>مطبوعات وبروشورات كبيرة بمقاسات A3 حتى A0.</p><p class="product-price">A3: 200 دج — A2: 400 دج — A1: 600 دج — A0: 900 دج</p><button class="order-button" onclick="openLargeBrochures()">اكتشفي المجموعة</button></div>
+  </article>
  </div>
 </section>
 <section class="about" id="about"><h2>STUDIO IMPRESSION</h2><div class="underline"></div><p>نؤمن أن كل فكرة تستحق أن ترى النور. لذلك نجمع بين الإبداع والدقة لنقدم تصاميم ومنتجات مطبوعة تحمل لمسة خاصة.</p></section>
@@ -281,6 +289,22 @@ footer p{font-size:11px;color:#999;margin-top:12px}
   <p class="planner-note">دفاتر مخصصة للأساتذة والمشرفين. لاختيار التصميم أو طلب دفتر، راسلونا عبر صفحاتنا التالية:</p>
   <div class="coloring-grid" id="professorNotebooksGrid"></div>
   <div class="contact-card"><p><strong>Facebook:</strong> Tlemcen impression</p><p><strong>Instagram:</strong> S.impression</p></div>
+ </div>
+</div>
+
+<div class="coloring-modal" id="decorationModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>Decoration</h2><button class="coloring-close" onclick="closeDecoration()">إغلاق ✕</button></div>
+  <p class="planner-note"><strong>الأسعار:</strong> A3: 200 دج — A2: 400 دج — A1: 600 دج — A0: 900 دج.</p>
+  <div class="coloring-grid" id="decorationGrid"></div>
+ </div>
+</div>
+
+<div class="coloring-modal" id="largeBrochuresModal">
+ <div class="coloring-box">
+  <div class="coloring-top"><h2>Large Brochures</h2><button class="coloring-close" onclick="closeLargeBrochures()">إغلاق ✕</button></div>
+  <p class="planner-note"><strong>الأسعار (مطبوعة):</strong> A3: 200 دج — A2: 400 دج — A1: 600 دج — A0: 900 دج.</p>
+  <div class="coloring-grid" id="largeBrochuresGrid"></div>
  </div>
 </div>
 
@@ -605,8 +629,8 @@ const plannerData={
  small:{title:"Small Planner",cover:"Planner%202027/image_d1696648%20(1).jpg",images:[
   "Planner%202027/Small%20%20planner/image_178ff343.jpg",
   "Planner%202027/Small%20%20planner/image_7f12fb4%20(4).jpg",
-  "Planner%202027/Small%20%20planner/image_a8fe4600.jpg"],prices:{40:350}},
- cute:{title:"Cute Planner",cover:"Planner%202027/image_7396a9a.jpg",images:[
+  "Planner%2027/Small%20%20planner/image_a8fe4600.jpg"],prices:{40:350}},
+ cute:{title:"Cute Planner",cover:"Planner%2027/image_7396a9a.jpg",images:[
   "Planner%202027/Cute%20planner/image_1bdbd744%20(1).jpg",
   "Planner%202027/Cute%20planner/image_1bdbd744.jpg",
   "Planner%202027/Cute%20planner/image_2c68b3ba.jpg",
@@ -731,6 +755,39 @@ function openProfessorNotebooks(){
 }
 function closeProfessorNotebooks(){document.getElementById("professorNotebooksModal").style.display="none"}
 document.getElementById("professorNotebooksModal").addEventListener("click",function(e){if(e.target===this)closeProfessorNotebooks()});
+
+const decorationImages=[
+ "decoration/d65d78c64a7f8a08eb6d14758465ad88%20(1).jpg",
+ "decoration/b43b6e65a2555512da037d121eaff477.jpg",
+ "decoration/79ab4395ccb89d56f68b743220d5cb7b.jpg",
+ "decoration/2f7da24826ceda33a3f0ed7d445b79fd.jpg",
+ "decoration/0f26a88dfa0d803c815599417fc96eb8.jpg"
+];
+function openDecoration(){
+ const base="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+ const grid=document.getElementById("decorationGrid");
+ grid.innerHTML=decorationImages.map((file,i)=>`<div class="coloring-item"><img src="${base+file}" alt="Decoration ${i+1}" loading="eager" decoding="async" onerror="this.outerHTML='<div class=planner-image-error>تعذر عرض الصورة</div>'"><strong>A3: 200 دج — A2: 400 دج — A1: 600 دج — A0: 900 دج</strong><button class="order-button" onclick="openOrder('Decoration - تصميم ${i+1} (A3: 200 دج / A2: 400 دج / A1: 600 دج / A0: 900 دج)')">اطلبي هذا التصميم</button></div>`).join("");
+ const modal=document.getElementById("decorationModal");modal.style.display="flex";modal.style.zIndex="9999";modal.scrollTop=0;document.body.style.overflow="hidden";
+}
+function closeDecoration(){document.getElementById("decorationModal").style.display="none";document.body.style.overflow=""}
+document.getElementById("decorationModal").addEventListener("click",function(e){if(e.target===this)closeDecoration()});
+
+const largeBrochuresImages=[
+ "large%20brochures/IMG_bd0b50a6-62d0-42fa-aa43-4d9ba4e78dba.jpg",
+ "large%20brochures/IMG_aa08f91e-9bd1-45ef-a842-378b333197f5.jpg",
+ "large%20brochures/IMG_56b16112-0e74-4f8b-b9c6-aab5b0d1f644.jpg",
+ "large%20brochures/IMG_4d3e7d33-f7a9-41a9-8647-b047112549e9.jpg",
+ "large%20brochures/IMG_42e628ba-4f42-471a-bc5b-3f28b80a9de2.jpg",
+ "large%20brochures/IMG_352545a8-5c68-4fcc-8632-8b716498bb32.jpg"
+];
+function openLargeBrochures(){
+ const base="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/";
+ const grid=document.getElementById("largeBrochuresGrid");
+ grid.innerHTML=largeBrochuresImages.map((file,i)=>`<div class="coloring-item"><img src="${base+file}" alt="Large Brochure ${i+1}" loading="eager" decoding="async" onerror="this.outerHTML='<div class=planner-image-error>تعذر عرض الصورة</div>'"><strong>A3: 200 دج — A2: 400 دج — A1: 600 دج — A0: 900 دج</strong><button class="order-button" onclick="openOrder('Large Brochures - تصميم ${i+1} (A3: 200 دج / A2: 400 دج / A1: 600 دج / A0: 900 دج)')">اطلبي هذا التصميم</button></div>`).join("");
+ const modal=document.getElementById("largeBrochuresModal");modal.style.display="flex";modal.style.zIndex="9999";modal.scrollTop=0;document.body.style.overflow="hidden";
+}
+function closeLargeBrochures(){document.getElementById("largeBrochuresModal").style.display="none";document.body.style.overflow=""}
+document.getElementById("largeBrochuresModal").addEventListener("click",function(e){if(e.target===this)closeLargeBrochures()});
 </script>
 </body>
 </html>
