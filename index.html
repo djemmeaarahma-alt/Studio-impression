@@ -1207,6 +1207,21 @@ function showPlannerType(type){
 }
 function updatePlannerPrice(){const p=document.getElementById("plannerPages").value,price=plannerSelected.prices[p]||0;plannerSelected.pages=p;plannerSelected.price=price;document.getElementById("plannerPrice").textContent=price?price+" دج":"اختاري عدد الصفحات";}
 function orderPlanner(){if(!plannerSelected||!plannerSelected.pages){showToast("اختاري عدد الصفحات أولاً.");return;}closePlanner();openOrder(`Planner 2027 - ${plannerSelected.title} (${plannerSelected.pages} صفحة)`,plannerSelected.price);}
+function openOrderEmail(order) {
+  const to = "studioimpression13@gmail.com";
+  const subject = encodeURIComponent(`طلب جديد - ${order.receipt_id || ""}`);
+  const body = encodeURIComponent(
+    `الإيصال: ${order.receipt_id || ""}\n` +
+    `المنتج: ${order.product || ""} (الكمية: ${order.qty || "1"})\n` +
+    `الزبون: ${order.name || ""}\n` +
+    `الهاتف: ${order.phone || ""} / ${order.phone2 || ""}\n` +
+    `العنوان: ${order.wilaya || ""} - ${order.commune || ""} - ${order.village || ""}\n` +
+    `التوصيل: ${order.delivery_text || ""}\n` +
+    `الإجمالي: ${order.total_text || ""}\n` +
+    `التفاصيل: ${order.details || "لا يوجد"}`
+  );
+  window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+}
 </script>
 </body>
 </html>
