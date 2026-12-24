@@ -113,7 +113,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 .geo-status{font-size:11px;color:var(--muted);margin:4px 0 8px}
 .confirm-card{background:var(--cream);border:1px solid var(--gold);border-radius:10px;padding:18px;text-align:right;margin-top:10px;font-size:13px;line-height:1.9}
 .confirm-card h3{color:var(--gold-dark);margin-bottom:8px;text-align:center}
-.dm-textarea{width:100%;min-height:185px;background:#fff;border:1px dashed var(--gold);border-radius:8px;padding:12px;margin:10px 0;font-family:inherit;font-size:12px;line-height:1.7;color:var(--ink);resize:vertical}
+.dm-textarea{width:100%;min-height:220px;background:#fff;border:1px dashed var(--gold);border-radius:8px;padding:12px;margin:10px 0;font-family:inherit;font-size:13px;line-height:1.85;color:var(--ink);resize:vertical}
 .confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .confirm-actions a,.confirm-actions button{width:100%;margin-top:0 !important;text-align:center;text-decoration:none;border-radius:6px;padding:11px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;display:block}
 .ig-send-btn{background:#2b2723 !important;color:#fff !important;border:0 !important}
@@ -206,7 +206,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <div class="order-modal" id="orderModal">
  <div class="order-box">
   <h2>تأكيد طلبك</h2>
-  <p class="form-intro">املئي معلوماتك لتجهيز رسالة الطلب وحفظ الإيصال في المتصفح لإرسالها إلى @S.impression.</p>
+  <p class="form-intro">املئي معلوماتك لتجهيز رسالة واضحة لنسخها ولصقها في DM الحساب @S.impression.</p>
   <form id="orderForm">
    <input id="productName" readonly required aria-label="المنتج">
    <input id="customerName" type="text" placeholder="الاسم واللقب *" autocomplete="name" required>
@@ -269,7 +269,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
    <button type="button" class="close-order" onclick="closeOrder()">إلغاء</button>
   </form>
   <div id="orderConfirmation" style="display:none"></div>
-  <p class="ig-note">تُحفظ الطلبات محلياً في المتصفح، وتُجهّز رسالة للنسخ واللصق في DM الحساب @S.impression.</p>
+  <p class="ig-note">تُحفظ الطلبات محلياً في المتصفح، وتُجهّز رسالة واضحة للنسخ واللصق في DM الحساب @S.impression.</p>
  </div>
 </div>
 
@@ -307,7 +307,6 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <div class="si-toast" id="siToast" role="status" aria-live="polite"></div>
 
 <script>
-const INSTAGRAM_HANDLE = "S.impression";
 const INSTAGRAM_DM_URL = "https://ig.me/m/S.impression";
 const INSTAGRAM_PROFILE_URL = "https://www.instagram.com/S.impression/";
 const ALGERIA_GEO_URL = "https://raw.githubusercontent.com/islam-re/Algeria-wilayas/main/json/wilaya-daira-commune/wilayas.json";
@@ -529,26 +528,50 @@ function previewOrderImage(event){const file=event.target.files[0];if(!file){ord
 
 function buildInstagramMessage(data){
   return [
-    `السلام عليكم @${INSTAGRAM_HANDLE}، حابة نأكد طلبي:`,
-    `• رقم الإيصال: ${data.receiptId}`,
-    `• المنتج: ${data.product} × ${data.qty}`,
-    `• الاسم: ${data.name}`,
-    `• الهاتف: ${data.phonesDisplay}`,
-    `• العنوان: ${data.wilaya} - ${data.commune} - ${data.village}`,
-    `• التوصيل: ${data.deliveryText}`,
-    `• الإجمالي: ${data.totalText}`,
-    `• تفاصيل: ${data.details}`,
-    data.hasImage ? `• صورة مرفقة في جهازي: ${data.imageName} (سأرسلها في المحادثة)` : ""
+    "طلب جديد — STUDIO IMPRESSION",
+    `الاسم واللقب: ${data.name}`,
+    `الهاتف 1: ${data.phone}`,
+    `الهاتف 2: ${data.phone2}`,
+    `المنتج: ${data.product}`,
+    `الكمية: ${data.qty}`,
+    `التوصيل: ${data.deliveryText}`,
+    `الولاية: ${data.wilaya}`,
+    `البلدية / الحي: ${data.commune} - ${data.village}`,
+    `السعر: ${data.totalText}`,
+    `تفاصيل: ${data.details}`,
+    data.hasImage ? `صورة مرفقة: ${data.imageName} (سأرسلها في المحادثة)` : ""
   ].filter(Boolean).join("\n");
 }
 
+function legacyCopyText(text){
+  const ta=document.createElement("textarea");
+  ta.value=text;
+  ta.setAttribute("readonly","");
+  ta.style.position="fixed";
+  ta.style.top="-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok=false;
+  try{ok=document.execCommand("copy");}catch(_){ok=false;}
+  document.body.removeChild(ta);
+  return ok;
+}
+
 async function copyText(text, msg){
+  const plainText = String(text ?? "");
+  let copied = false;
   try{
-    await navigator.clipboard.writeText(text);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(plainText);
+      copied = true;
+    }
+  }catch(_){copied = false;}
+  if(!copied) copied = legacyCopyText(plainText);
+  if(copied){
     showToast(msg);
-  }catch(_){
+  }else{
     const ta=document.getElementById("dmMessageBox");
-    if(ta){ta.focus();ta.select();}
+    if(ta){ta.value=plainText;ta.focus();ta.select();}
     showToast("حدّدي النص وانسخيه يدوياً ثم الصقيه في إنستغرام.");
   }
 }
@@ -564,11 +587,17 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   const saved=getSavedOrders();saved.unshift(payload);localStorage.setItem("si_orders",JSON.stringify(saved));renderSavedOrdersCount();
 
   lastOrderSummaryText=buildInstagramMessage(payload);
-  try{await navigator.clipboard.writeText(lastOrderSummaryText);}catch(_){}
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(lastOrderSummaryText);
+    else legacyCopyText(lastOrderSummaryText);
+  }catch(_){legacyCopyText(lastOrderSummaryText);}
 
   document.getElementById("orderForm").style.display="none";
   const conf=document.getElementById("orderConfirmation");conf.style.display="block";
-  conf.innerHTML=`<div class="confirm-card"><h3>تم تجهيز رسالة الطلب (${receiptId})</h3><textarea id="dmMessageBox" class="dm-textarea" readonly>${lastOrderSummaryText}</textarea><div class="confirm-actions"><button type="button" class="copy-summary-btn" onclick="copyText(document.getElementById('dmMessageBox').value,'تم نسخ الرسالة — الصقيها في DM ✓')">نسخ الرسالة</button><a class="ig-send-btn" href="${INSTAGRAM_DM_URL}" target="_blank" rel="noopener noreferrer">إرسال في DM</a></div><div class="ig-note">إذا لم يفتح رابط DM على بعض المتصفحات، افتحي <a href="${INSTAGRAM_PROFILE_URL}" target="_blank" rel="noopener noreferrer">@S.impression</a> والصقي الرسالة.</div></div>`;
+  conf.innerHTML=`<div class="confirm-card"><h3>رسالة الطلب جاهزة (${receiptId})</h3><textarea id="dmMessageBox" class="dm-textarea" readonly></textarea><div class="confirm-actions"><button type="button" class="copy-summary-btn" id="copySummaryBtn">نسخ الرسالة</button><a class="ig-send-btn" href="${INSTAGRAM_DM_URL}" target="_blank" rel="noopener noreferrer">إرسال في DM</a></div><div class="ig-note">إذا لم يفتح رابط DM على بعض المتصفحات، افتحي <a href="${INSTAGRAM_PROFILE_URL}" target="_blank" rel="noopener noreferrer">@S.impression</a> والصقي الرسالة.</div></div>`;
+  const dmBox=document.getElementById("dmMessageBox");
+  dmBox.value=lastOrderSummaryText;
+  document.getElementById("copySummaryBtn").addEventListener("click",()=>copyText(dmBox.value,"تم نسخ الرسالة — الصقيها في DM ✓"));
 });
 
 renderCartCount();
