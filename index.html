@@ -1,4 +1,3 @@
-<!-- الأسطر 1–378 (الرأس، الهيدر، المنتجات، المودالات، وبداية <script>) -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -336,10 +335,11 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <div class="si-toast" id="siToast" role="status" aria-live="polite"></div>
 
 <script>
-// التعديل 1 (الأسطر 373–375): تعطيل Make.com وتفعيل Supabase
+// تعطيل Make.com نهائياً وتفعيل الإدراج المباشر إلى Supabase
 const ORDER_WEBHOOK_URL = "";
 const SUPABASE_ORDERS_URL = "https://rppgadjsonemqyoubwmr.supabase.co/rest/v1/orders";
-const SUPABASE_ANON_KEY = "sb_publishable_poUTruGJ1_0A9VMWlxcsbA_XjdVx3J-";
+// ضعي هنا مفتاح anon (public) الصحيح من Project Settings -> API Keys في Supabase
+const SUPABASE_ANON_KEY = "PUT_YOUR_ANON_KEY_HERE";
 const ALGERIA_GEO_URL = "https://raw.githubusercontent.com/islam-re/Algeria-wilayas/main/json/wilaya-daira-commune/wilayas.json";
 const SHOW_COMBINED_TOTAL = true;
 
@@ -357,7 +357,6 @@ function showToast(msg) {
   el._timer = setTimeout(() => el.classList.remove("show"), 2200);
 }
 
-// الأسطر 576–775 (اللغة، الولايات، الأسعار، البلديات، التوصيل)
 const state = { lang: localStorage.getItem("studio_lang") || "ar", customFileName: "" };
 let cart = JSON.parse(localStorage.getItem("si_cart") || "[]");
 function saveCart(){localStorage.setItem("si_cart",JSON.stringify(cart));renderCartCount();}
@@ -454,7 +453,6 @@ function onWilayaChange(){
   updateDeliveryInfo();
 }
 function onCommuneChange(){const code=Number(document.getElementById("customerWilaya").value),commune=document.getElementById("customerCommune").value,villageSel=document.getElementById("customerVillageSelect");if(commune)document.getElementById("customerCommuneCustom").value="";villageSel.innerHTML='<option value="">اختاري القرية أو الحي (اختياري)</option>';const list=(communesByWilaya[code]&&communesByWilaya[code][commune])||[];list.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;villageSel.appendChild(o);});}
-function onCommuneCustomInput(){if(document.getElementById("customerCommuneCustom").value.trim()){document.getElementById("customerCommune").value="";document.getElementById("customerVillageSelect").innerHTML='<option value="">اختاري القرية أو الحي (اختياري)</option>';}}
 function onVillageSelectChange(){if(document.getElementById("customerVillageSelect").value)document.getElementById("customerVillageCustom").value="";}
 function getOrderSubtotal(qty){if(currentOrderSubtotal<=0)return 0;if(currentOrderIsCart)return currentOrderSubtotal;return currentOrderSubtotal*qty;}
 function updateDeliveryInfo(){
@@ -471,7 +469,6 @@ function updateDeliveryInfo(){
   sumEl.innerHTML=`الولاية: <strong>${wName}</strong><br>المنزل: <strong>${w.dom}</strong> دج — المكتب: <strong>${w.desk}</strong> دج<br>الاختيار: <strong>${dtypeLabel}</strong> (${fee} دج)${totalLine}`;
 }
 
-// الأسطر 813–956 (السلة، سجل الطلبات، المعاينة، وتنظيف الحمولة)
 function openSavedOrders(){renderSavedOrdersList();document.getElementById("ordersModal").style.display="flex";}
 function closeSavedOrders(){document.getElementById("ordersModal").style.display="none";}
 function renderSavedOrdersList(){const list=getSavedOrders(),wrap=document.getElementById("savedOrdersList");if(!list.length){wrap.innerHTML='<p class="planner-note">لا توجد طلبات محفوظة بعد في هذا المتصفح.</p>';return;}wrap.innerHTML=list.map(o=>`<div class="saved-order-card"><div><strong>${o.receiptId}</strong> — ${o.product} (الكمية: ${o.qty})</div><div>الزبون: ${o.name} | الهاتف: ${o.phonesDisplay||o.phone}</div><div>العنوان: ${o.wilaya} — ${o.commune} — ${o.village}</div><div>الإجمالي: <strong>${o.totalText}</strong></div></div>`).join("");}
@@ -515,7 +512,6 @@ function buildCleanOrderPayload(payload){
   };
 }
 
-// التعديل 2 (الأسطر 957–995): إدراج مباشر إلى Supabase مع طباعة سبب الفشل
 async function sendOrderToSupabase(payload){
   if(!SUPABASE_ORDERS_URL||!SUPABASE_ANON_KEY||SUPABASE_ANON_KEY==="PUT_YOUR_ANON_KEY_HERE"){
     console.warn("Supabase key missing");
