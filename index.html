@@ -37,8 +37,8 @@ nav a{text-decoration:none;color:var(--muted);font-size:13px;transition:.2s}
 nav a:hover{color:var(--gold-dark)}
 .header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .lang-select{border:1px solid var(--border);background:var(--cream);color:var(--ink);padding:6px 10px;border-radius:5px;font-family:inherit;font-size:12px;cursor:pointer}
-.orders-btn{border:1px solid var(--border);background:var(--cream);color:var(--ink);padding:7px 12px;border-radius:5px;font-family:inherit;font-size:12px;cursor:pointer;font-weight:700}
-.orders-btn:hover{border-color:var(--gold);color:var(--gold-dark)}
+.orders-btn,.ig-btn{border:1px solid var(--border);background:var(--cream);color:var(--ink);padding:7px 12px;border-radius:5px;font-family:inherit;font-size:12px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.orders-btn:hover,.ig-btn:hover{border-color:var(--gold);color:var(--gold-dark)}
 .cart-btn{border:1px solid var(--gold);background:var(--gold);color:#fff;padding:7px 14px;border-radius:5px;font-family:inherit;font-size:12px;cursor:pointer;font-weight:700}
 .cart-btn:hover{background:var(--gold-dark);border-color:var(--gold-dark)}
 .hero{background:linear-gradient(180deg,var(--cream) 0%,var(--cream-card) 100%);min-height:490px;display:flex;align-items:center;justify-content:center;text-align:center;padding:75px 20px;border-bottom:1px solid var(--border)}
@@ -79,7 +79,6 @@ section{padding:82px 8%}
 .order-button:disabled{opacity:.45;cursor:not-allowed}
 .add-cart-btn{background:var(--cream);color:var(--ink);border:1px solid var(--border);border-radius:4px;padding:5px 12px;font-family:inherit;font-size:12px;cursor:pointer}
 .add-cart-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
-.unavailable-badge{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:6px;background:#fff5f0;border:1px solid #d4a38d;color:#8a4932;font-size:12px;font-weight:700}
 .about{background:var(--cream-card);text-align:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .about h2{font-size:27px;margin-bottom:16px}
 .about p{max-width:660px;margin:auto;line-height:2.4;font-size:14px;color:var(--muted)}
@@ -87,24 +86,23 @@ section{padding:82px 8%}
 .contact-card{max-width:600px;margin:auto;border:1px solid var(--border);padding:40px 20px;background:var(--cream-card)}
 .contact-card h3{font-size:20px}
 .contact-card p{color:var(--muted);font-size:13px;margin-top:14px;line-height:2}
-.contact-card a{color:var(--gold-dark);text-decoration:none}
+.contact-card a{color:var(--gold-dark);text-decoration:none;font-weight:700}
 footer{background:var(--cream-card);border-top:1px solid var(--border);text-align:center;padding:35px 15px}
 footer p{font-size:11px;color:var(--muted);margin-top:10px}
-.order-modal{display:none;position:fixed;inset:0;z-index:120;background:rgba(43,39,35,.65);padding:20px;align-items:center;justify-content:center}
-.order-box{background:var(--cream-card);width:100%;max-width:490px;padding:25px;border-radius:12px;max-height:92vh;overflow-y:auto;border:1px solid var(--border)}
+.order-modal,.cart-modal{display:none;position:fixed;inset:0;z-index:120;background:rgba(43,39,35,.65);padding:20px;align-items:center;justify-content:center}
+.order-box,.cart-box{background:var(--cream-card);width:100%;max-width:520px;padding:25px;border-radius:12px;max-height:92vh;overflow-y:auto;border:1px solid var(--border)}
 .order-box h2{text-align:center;margin-bottom:14px;font-size:21px}
 .order-box .form-intro{text-align:center;font-size:12px;color:var(--muted);margin-bottom:14px}
 .order-box input,.order-box textarea,.order-box select{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid var(--border);border-radius:5px;font-family:inherit;font-size:13px;background:#fff;color:var(--ink)}
 .phone-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .phone-row input{margin:8px 0}
-.order-box input:focus,.order-box textarea:focus,.order-box select:focus{outline:1px solid var(--gold)}
 .order-box label{font-size:12px;color:var(--muted);display:block;margin-top:6px}
-.order-box button{width:100%;padding:12px;margin-top:10px;background:var(--gold);color:white;border:none;cursor:pointer;font-family:inherit;border-radius:4px}
+.order-box button{width:100%;padding:12px;margin-top:10px;background:var(--gold);color:white;border:none;cursor:pointer;font-family:inherit;border-radius:4px;font-weight:700}
 .order-box .close-order{background:#7c746a}
 .file-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
 .file-btn{width:auto !important;margin-top:0 !important;background:var(--cream) !important;color:var(--ink) !important;border:1px solid var(--border) !important;border-radius:6px !important;padding:8px 14px !important;font-weight:700;cursor:pointer}
 .file-name{font-size:12px;color:var(--muted)}
-.whatsapp-note{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
+.ig-note{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
 .delivery-box{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0;font-size:12px}
 .delivery-rates-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .rate-pill{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:.2s}
@@ -115,51 +113,24 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 .geo-status{font-size:11px;color:var(--muted);margin:4px 0 8px}
 .confirm-card{background:var(--cream);border:1px solid var(--gold);border-radius:10px;padding:18px;text-align:right;margin-top:10px;font-size:13px;line-height:1.9}
 .confirm-card h3{color:var(--gold-dark);margin-bottom:8px;text-align:center}
-.sweet-msg{background:#fff;border:1px dashed var(--gold);border-radius:8px;padding:12px;margin:10px 0;font-size:12px;white-space:pre-line;color:var(--ink)}
-.cart-modal{display:none;position:fixed;inset:0;z-index:115;background:rgba(43,39,35,.65);padding:18px;align-items:center;justify-content:center}
-.cart-box{background:var(--cream-card);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;padding:24px;border-radius:12px;border:1px solid var(--border)}
+.dm-textarea{width:100%;min-height:185px;background:#fff;border:1px dashed var(--gold);border-radius:8px;padding:12px;margin:10px 0;font-family:inherit;font-size:12px;line-height:1.7;color:var(--ink);resize:vertical}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.confirm-actions a,.confirm-actions button{width:100%;margin-top:0 !important;text-align:center;text-decoration:none;border-radius:6px;padding:11px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;display:block}
+.ig-send-btn{background:#2b2723 !important;color:#fff !important;border:0 !important}
+.copy-summary-btn{background:var(--cream) !important;color:var(--ink) !important;border:1px solid var(--border) !important}
 .cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;flex-wrap:wrap;background:#fff}
 .cart-qty{display:flex;gap:6px;align-items:center}
 .cart-qty button{width:28px;height:28px;border:1px solid var(--border);background:var(--cream);cursor:pointer;font-family:inherit}
 .cart-summary{background:var(--cream);padding:14px;border-radius:8px;margin-top:12px;font-size:13px;border:1px solid var(--border)}
 .saved-order-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;font-size:12px;line-height:1.8}
-.planner-modal{display:none;position:fixed;inset:0;z-index:90;background:rgba(43,39,35,.72);padding:15px;align-items:center;justify-content:center}
-.planner-box{background:var(--cream-card);width:100%;max-width:850px;max-height:92vh;overflow-y:auto;padding:22px;border-radius:10px;border:1px solid var(--border)}
 .planner-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
 .planner-top h2{font-size:21px}
-.planner-close,.planner-back{border:1px solid var(--border);background:var(--cream);color:var(--gold-dark);padding:9px 14px;cursor:pointer;font-family:inherit}
-.planner-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.planner-card{border:1px solid var(--border);padding:10px;text-align:center;cursor:pointer;background:#fff;transition:.2s}
-.planner-card:hover{border-color:var(--gold);background:var(--cream)}
-.planner-card img{width:100%;height:220px;object-fit:cover;display:block}
-.planner-card h3{font-size:15px;margin-top:10px}
-.planner-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
-.planner-gallery img{width:100%;height:220px;object-fit:cover;border:1px solid var(--border);border-radius:5px;cursor:zoom-in}
-.planner-price-area{margin-top:20px;padding:18px;background:var(--cream);text-align:center;border:1px solid var(--border)}
-.planner-price-area select{width:100%;padding:12px;border:1px solid var(--border);background:#fff;font-family:inherit;margin:10px 0}
-.planner-price{font-size:23px;color:var(--gold-dark);font-weight:700}
-.planner-note{font-size:12px;color:var(--muted);line-height:2;margin-top:15px}
-.planner-order{display:block;width:100%;border:0;background:var(--gold);color:white;padding:13px;margin-top:18px;font-family:inherit;cursor:pointer}
-.coloring-modal{display:none;position:fixed;inset:0;z-index:95;background:rgba(43,39,35,.72);padding:15px;align-items:center;justify-content:center}
-.coloring-box{background:var(--cream-card);width:100%;max-width:850px;max-height:92vh;overflow-y:auto;padding:22px;border-radius:10px;border:1px solid var(--border)}
-.coloring-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
-.coloring-top h2{font-size:21px}
-.coloring-close{border:1px solid var(--border);background:var(--cream);color:var(--gold-dark);padding:9px 14px;cursor:pointer;font-family:inherit}
-.coloring-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.coloring-item{border:1px solid var(--border);padding:10px;text-align:center;background:#fff}
-.coloring-item img{width:100%;height:230px;object-fit:contain;background:var(--cream);display:block}
-.coloring-item strong{display:block;color:var(--gold-dark);font-size:19px;margin-top:8px}
-.size-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
-.size-btn{border:1px solid var(--border);background:var(--cream);color:var(--gold-dark);padding:5px 11px;border-radius:4px;font-family:inherit;font-size:12px;cursor:pointer;transition:.2s}
-.size-btn:hover,.size-btn.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+.planner-close{border:1px solid var(--border);background:var(--cream);color:var(--gold-dark);padding:9px 14px;cursor:pointer;font-family:inherit}
 .custom-preview{width:100%;max-height:220px;object-fit:contain;margin-top:10px;display:none;border:1px solid var(--border);border-radius:6px;background:var(--cream)}
 .si-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2b2723;color:#fff;padding:10px 18px;border-radius:8px;z-index:300;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .25s}
 .si-toast.show{opacity:1}
-@media(max-width:500px){.coloring-grid{grid-template-columns:1fr}.coloring-item img{height:260px}.phone-row{grid-template-columns:1fr}}
-@media(max-width:750px){header{flex-direction:column;gap:12px}nav{gap:12px;justify-content:center}.categories{grid-template-columns:repeat(2,1fr)}.category{min-height:190px}.products{grid-template-columns:1fr}section{padding:60px 6%}.product-image{height:240px}}
-@media(max-width:500px){.planner-grid,.planner-gallery{grid-template-columns:1fr}.planner-card img{height:220px}.categories{grid-template-columns:1fr}.delivery-rates-grid{grid-template-columns:1fr}}
-.product-price{font-weight:700;color:var(--gold-dark);margin:8px 0}
-.pregnancy-planner-cover{display:block;width:min(100%,420px);max-height:520px;object-fit:contain;margin:12px auto 22px;border-radius:12px;border:1px solid var(--border)}
+@media(max-width:750px){header{flex-direction:column;gap:12px}nav{gap:12px;justify-content:center}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr}section{padding:60px 6%}.product-image{height:240px}}
+@media(max-width:500px){.categories,.delivery-rates-grid,.phone-row,.confirm-actions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -182,6 +153,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
    <option value="en">English</option>
    <option value="tzm">Tamazight</option>
   </select>
+  <a class="ig-btn" href="https://www.instagram.com/S.impression/" target="_blank" rel="noopener noreferrer">@S.impression</a>
   <button type="button" class="orders-btn" id="ordersBtn" onclick="openSavedOrders()">طلباتي (0)</button>
   <button type="button" class="cart-btn" id="cartBtn" onclick="openCart()">السلة (0)</button>
  </div>
@@ -203,10 +175,10 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <section id="products">
  <div class="heading"><h2 data-i18n="prod_title">منتجاتنا المختارة</h2><div class="underline"></div><p data-i18n="prod_sub">اختاري ما يناسب ذوقك</p></div>
  <div class="products">
-  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg" alt="Planner 2027" loading="lazy"></div><div class="product-info"><h3>Planner 2027</h3><p>خططي لعامك واجمعي أجمل ذكرياتك.</p><div class="product-actions"><button class="order-button" onclick="openPlanner()">اكتشفي المجموعة</button></div></div></article>
-  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/0502729202911e12c629d2bbac1ab39c.jpg" alt="Coloring Book" loading="lazy"></div><div class="product-info"><h3>Coloring Book</h3><p>اكتشفي صفحات التلوين واختاري تصميمك المفضل.</p><div class="product-actions"><button class="order-button" onclick="openColoringBook()">اكتشفي المجموعة</button></div></div></article>
-  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" alt="Writing on Clothes" loading="lazy" onerror="this.style.display='none'"></div><div class="product-info"><h3>Writing on Clothes</h3><p>كتابة وتخصيص الملابس بعبارات وتصاميم مميزة.</p><div class="product-actions"><button class="order-button" onclick="openClothes()">اكتشفي المجموعة</button></div></div></article>
-  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_d2149d9d.jpg" alt="كتابة في مرآة" loading="lazy" onerror="this.style.display='none'"></div><div class="product-info"><h3>كتابة في مرآة</h3><p>هذه خدمة ليست متوفرة في متجر نعتذر عن ذلك</p><div class="product-actions"><button class="order-button" onclick="openMirrorWriting()">اكتشفي المجموعة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg" alt="Planner 2027" loading="lazy"></div><div class="product-info"><h3>Planner 2027</h3><p>خططي لعامك واجمعي أجمل ذكرياتك.</p><div class="product-actions"><button class="order-button" onclick="openOrder('Planner 2027', 0, false, '')">اطلبي الآن</button><button class="add-cart-btn" onclick="addToCart('Planner 2027', 0)">أضيفي للسلة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/0502729202911e12c629d2bbac1ab39c.jpg" alt="Coloring Book" loading="lazy"></div><div class="product-info"><h3>Coloring Book</h3><p>اكتشفي صفحات التلوين واختاري تصميمك المفضل.</p><div class="product-actions"><button class="order-button" onclick="openOrder('Coloring Book', 0, false, '')">اطلبي الآن</button><button class="add-cart-btn" onclick="addToCart('Coloring Book', 0)">أضيفي للسلة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg" alt="Writing on Clothes" loading="lazy" onerror="this.style.display='none'"></div><div class="product-info"><h3>Writing on Clothes</h3><p>كتابة وتخصيص الملابس بعبارات وتصاميم مميزة.</p><div class="product-actions"><button class="order-button" onclick="openOrder('Writing on Clothes', 0, false, '')">اطلبي الآن</button><button class="add-cart-btn" onclick="addToCart('Writing on Clothes', 0)">أضيفي للسلة</button></div></div></article>
+  <article class="product"><div class="product-image"><img src="https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_d2149d9d.jpg" alt="كتابة في مرآة" loading="lazy" onerror="this.style.display='none'"></div><div class="product-info"><h3>كتابة في مرآة</h3><p>هذه الخدمة ليست متوفرة في متجر نعتذر عن ذلك</p><div class="product-actions"><button class="order-button" disabled>غير متوفر</button></div></div></article>
  </div>
 </section>
 
@@ -220,7 +192,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
  <div class="heading"><h2 data-i18n="contact_title">التواصل</h2><div class="underline"></div><p data-i18n="contact_sub">للطلبات والاستفسارات نحن هنا لمساعدتك</p></div>
  <div class="contact-card">
   <h3>STUDIO IMPRESSION</h3>
-  <p>تلمسان - الجزائر<br>للتصميم والطباعة حسب الطلب</p>
+  <p>تلمسان - الجزائر<br>للتصميم والطباعة حسب الطلب<br>إنستغرام: <a href="https://www.instagram.com/S.impression/" target="_blank" rel="noopener noreferrer">@S.impression</a></p>
  </div>
 </section>
 </main>
@@ -234,7 +206,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <div class="order-modal" id="orderModal">
  <div class="order-box">
   <h2>تأكيد طلبك</h2>
-  <p class="form-intro">املئي معلوماتك لإرسال الطلب وإصدار إيصال الطلب مباشرة عبر الموقع.</p>
+  <p class="form-intro">املئي معلوماتك لتجهيز رسالة الطلب وحفظ الإيصال في المتصفح لإرسالها إلى @S.impression.</p>
   <form id="orderForm">
    <input id="productName" readonly required aria-label="المنتج">
    <input id="customerName" type="text" placeholder="الاسم واللقب *" autocomplete="name" required>
@@ -274,30 +246,30 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
     </select>
     <label data-i18n="form.communeLabel">البلدية (اختياري)</label>
     <select id="customerCommune" onchange="onCommuneChange()">
-     <option value="" data-i18n="form.chooseCommune">اختاري البلدية (اختياري)</option>
+     <option value="">اختاري البلدية (اختياري)</option>
     </select>
-    <input id="customerCommuneCustom" type="text" data-i18n-placeholder="form.communeManual" placeholder="لم تجدي البلدية؟ اكتبيها هنا (اختياري)">
+    <input id="customerCommuneCustom" type="text" placeholder="لم تجدي البلدية؟ اكتبيها هنا (اختياري)">
     <label data-i18n="form.villageLabel">القرية / الحي (اختياري)</label>
     <select id="customerVillageSelect" onchange="onVillageSelectChange()">
-     <option value="" data-i18n="form.chooseVillage">اختاري القرية أو الحي (اختياري)</option>
+     <option value="">اختاري القرية أو الحي (اختياري)</option>
     </select>
-    <input id="customerVillageCustom" type="text" data-i18n-placeholder="form.villageManual" placeholder="لم تجدي القرية أو الحي؟ اكتبيه هنا (اختياري)">
+    <input id="customerVillageCustom" type="text" placeholder="لم تجدي القرية أو الحي؟ اكتبيه هنا (اختياري)">
    </div>
    <input id="quantity" type="number" min="1" value="1" placeholder="الكمية *" required oninput="updateDeliveryInfo()">
    <textarea id="orderDetails" rows="3" placeholder="وصف / تفاصيل إضافية عما تريدينه (اختياري)"></textarea>
    <label data-i18n="form.fileLabel">إرفاق صورة إضافية تشرح عن المنتج (اختياري)</label>
    <div class="file-row">
     <input id="orderImage" type="file" accept="image/*" hidden onchange="previewOrderImage(event)">
-    <button type="button" class="file-btn" id="fileBtn" onclick="document.getElementById('orderImage').click()" data-i18n="form.chooseFile">اختيار ملف</button>
-    <span class="file-name" id="fileName" data-i18n="form.noFile">لم يتم اختيار أي ملف</span>
+    <button type="button" class="file-btn" id="fileBtn" onclick="document.getElementById('orderImage').click()">اختيار ملف</button>
+    <span class="file-name" id="fileName">لم يتم اختيار أي ملف</span>
    </div>
    <img id="orderImagePreview" class="custom-preview" alt="معاينة الصورة المرفقة">
    <div class="delivery-box" id="deliverySummary">سعر التوصيل يظهر بعد اختيار الولاية.</div>
-   <button type="submit" id="submitOrderBtn" data-i18n="form.submit">إرسال الطلب</button>
+   <button type="submit" id="submitOrderBtn">تأكيد وتجهيز رسالة إنستغرام</button>
    <button type="button" class="close-order" onclick="closeOrder()">إلغاء</button>
   </form>
   <div id="orderConfirmation" style="display:none"></div>
-  <p class="whatsapp-note">Supabase يعرض إيصال الطلب فوراً على الموقع ويرسل إشعار تيليغرام تلقائياً عبر قاعدة البيانات.</p>
+  <p class="ig-note">تُحفظ الطلبات محلياً في المتصفح، وتُجهّز رسالة للنسخ واللصق في DM الحساب @S.impression.</p>
  </div>
 </div>
 
@@ -335,16 +307,16 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <div class="si-toast" id="siToast" role="status" aria-live="polite"></div>
 
 <script>
-// تعطيل Make.com نهائياً وتفعيل الإدراج المباشر إلى Supabase
-const ORDER_WEBHOOK_URL = "";
-const SUPABASE_ORDERS_URL = "https://rppgadjsonemqyoubwmr.supabase.co/rest/v1/orders";
-const SUPABASE_ANON_KEY = "sb_publishable_poUTruGJ1_0A9VMWlxcsbA_XjdVx3J-";
+const INSTAGRAM_HANDLE = "S.impression";
+const INSTAGRAM_DM_URL = "https://ig.me/m/S.impression";
+const INSTAGRAM_PROFILE_URL = "https://www.instagram.com/S.impression/";
 const ALGERIA_GEO_URL = "https://raw.githubusercontent.com/islam-re/Algeria-wilayas/main/json/wilaya-daira-commune/wilayas.json";
 const SHOW_COMBINED_TOTAL = true;
 
 let currentOrderSubtotal = 0;
 let currentOrderIsCart = false;
 let orderImageFile = null;
+let lastOrderSummaryText = "";
 let geoData = [];
 
 function showToast(msg) {
@@ -353,13 +325,82 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(el._timer);
-  el._timer = setTimeout(() => el.classList.remove("show"), 2200);
+  el._timer = setTimeout(() => el.classList.remove("show"), 2400);
 }
 
+const i18n = {
+  ar: {
+    "nav.home":"الرئيسية","nav.services":"خدماتنا","nav.products":"منتجاتنا","nav.about":"قصتنا","nav.contact":"التواصل",
+    "hero_title":"تفاصيل صغيرة،<br><span>انطباعات لا تُنسى.</span>",
+    "hero_desc":"للطباعة الرقمية والتصميم الإبداعي — نصنع منتجات مميزة، ونحوّل أفكارك إلى تفاصيل ملموسة.",
+    "hero_cta":"اكتشفي مجموعتنا","cat_title":"اكتشفي عالمنا","cat_sub":"كل ما تحتاجينه بلمسة إبداعية",
+    "prod_title":"منتجاتنا المختارة","prod_sub":"اختاري ما يناسب ذوقك",
+    "about_desc":"للطباعة الرقمية والتصميم الإبداعي — نؤمن أن كل فكرة تستحق أن ترى النور بدقة وأناقة.",
+    "contact_title":"التواصل","contact_sub":"للطلبات والاستفسارات نحن هنا لمساعدتك"
+  },
+  fr: {
+    "nav.home":"Accueil","nav.services":"Services","nav.products":"Produits","nav.about":"À propos","nav.contact":"Contact",
+    "hero_title":"Petits détails,<br><span>impressions durables.</span>",
+    "hero_desc":"Impression numérique et design créatif — des créations sur mesure qui marquent les esprits.",
+    "hero_cta":"Découvrir la collection","cat_title":"Notre univers","cat_sub":"Tout ce qu'il vous faut avec style",
+    "prod_title":"Sélection du studio","prod_sub":"Choisissez ce qui vous ressemble",
+    "about_desc":"Studio d'impression boutique — chaque idée mérite un rendu précis et élégant.",
+    "contact_title":"Contact","contact_sub":"Nous sommes là pour vos commandes et questions"
+  },
+  en: {
+    "nav.home":"Home","nav.services":"Services","nav.products":"Products","nav.about":"About","nav.contact":"Contact",
+    "hero_title":"Small details,<br><span>lasting impressions.</span>",
+    "hero_desc":"Digital printing & creative design — crafting standout pieces from your ideas.",
+    "hero_cta":"Explore Collection","cat_title":"Explore Our World","cat_sub":"Everything crafted with care",
+    "prod_title":"Featured Products","prod_sub":"Pick what fits your taste",
+    "about_desc":"Boutique printing studio — every idea deserves precision and elegance.",
+    "contact_title":"Contact","contact_sub":"Here to help with orders and inquiries"
+  },
+  tzm: {
+    "nav.home":"Agejdi","nav.services":"Imeẓla","nav.products":"Ifarisen","nav.about":"Ɣef-neɣ","nav.contact":"Anermis",
+    "hero_title":"Talqayt tameẓyant,<br><span>ccbaḥ ur nettwattu.</span>",
+    "hero_desc":"Asiggez umḍin d usnulfu — nessexdam ifarisen s lɛali.",
+    "hero_cta":"Wali tasɣunt","cat_title":"Amḍiq-nneɣ","cat_sub":"Kulci s tɣara",
+    "prod_title":"Ifarisen yettwafernen","prod_sub":"Fren ayen i k-yeɛǧben",
+    "about_desc":"Studio n usiggez — yal tikti tesɛa azal.",
+    "contact_title":"Anermis","contact_sub":"Nella-d i lmend-nwen"
+  }
+};
+
+const categoriesData = [
+  {num:"01",title:"Planners",desc:"أجندات وتخطيط يومي",img:"https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_bbb01a81.jpg"},
+  {num:"02",title:"Coloring Books",desc:"كتب تلوين وإبداع",img:"https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/0502729202911e12c629d2bbac1ab39c.jpg"},
+  {num:"03",title:"Clothes Printing",desc:"طباعة وتخصيص الملابس",img:"https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/2016f47588fda22974ca1cc28a881edb.jpg"},
+  {num:"04",title:"Custom Gifts",desc:"هدايا مطبوعة حسب الطلب",img:"https://rppgadjsonemqyoubwmr.supabase.co/storage/v1/object/public/products-studio-impression/image_d2149d9d.jpg"}
+];
+
+function renderCategories(){
+  const grid=document.getElementById("categoriesGrid");
+  if(!grid)return;
+  grid.innerHTML=categoriesData.map(c=>`<div class="category"><img class="cat-bg" src="${c.img}" alt="${c.title}" loading="lazy" onerror="this.style.display='none'"><div class="number">${c.num}</div><h3>${c.title}</h3><p>${c.desc}</p></div>`).join("");
+}
+renderCategories();
+
 const state = { lang: localStorage.getItem("studio_lang") || "ar", customFileName: "" };
+function applyLang(lang){
+  state.lang=i18n[lang]?lang:"ar";
+  localStorage.setItem("studio_lang",state.lang);
+  document.documentElement.lang=state.lang;
+  document.documentElement.dir=state.lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key=el.getAttribute("data-i18n");
+    if(i18n[state.lang]&&i18n[state.lang][key])el.innerHTML=i18n[state.lang][key];
+  });
+}
+const langSel=document.getElementById("langSelect");
+langSel.value=state.lang;
+langSel.addEventListener("change",()=>applyLang(langSel.value));
+applyLang(state.lang);
+
 let cart = JSON.parse(localStorage.getItem("si_cart") || "[]");
 function saveCart(){localStorage.setItem("si_cart",JSON.stringify(cart));renderCartCount();}
 function renderCartCount(){const c=cart.reduce((s,i)=>s+i.qty,0);const b=document.getElementById("cartBtn");if(b)b.textContent=`السلة (${c})`;}
+function addToCart(name,price){const idx=cart.findIndex(i=>i.name===name);if(idx>=0)cart[idx].qty+=1;else cart.push({name,price:Number(price)||0,qty:1});saveCart();showToast("تمت الإضافة إلى السلة ✓");}
 function getSavedOrders(){return JSON.parse(localStorage.getItem("si_orders")||"[]");}
 function renderSavedOrdersCount(){const b=document.getElementById("ordersBtn");if(b)b.textContent=`طلباتي (${getSavedOrders().length})`;}
 
@@ -470,14 +511,14 @@ function updateDeliveryInfo(){
 
 function openSavedOrders(){renderSavedOrdersList();document.getElementById("ordersModal").style.display="flex";}
 function closeSavedOrders(){document.getElementById("ordersModal").style.display="none";}
-function renderSavedOrdersList(){const list=getSavedOrders(),wrap=document.getElementById("savedOrdersList");if(!list.length){wrap.innerHTML='<p class="planner-note">لا توجد طلبات محفوظة بعد في هذا المتصفح.</p>';return;}wrap.innerHTML=list.map(o=>`<div class="saved-order-card"><div><strong>${o.receiptId}</strong> — ${o.product} (الكمية: ${o.qty})</div><div>الزبون: ${o.name} | الهاتف: ${o.phonesDisplay||o.phone}</div><div>العنوان: ${o.wilaya} — ${o.commune} — ${o.village}</div><div>الإجمالي: <strong>${o.totalText}</strong></div></div>`).join("");}
-function exportSavedOrders(){navigator.clipboard?.writeText(JSON.stringify(getSavedOrders(),null,2)).then(()=>showToast("تم نسخ سجل الطلبات JSON ✓")).catch(()=>showToast("تعذر النسخ التلقائي."));}
+function renderSavedOrdersList(){const list=getSavedOrders(),wrap=document.getElementById("savedOrdersList");if(!list.length){wrap.innerHTML='<p class="ig-note">لا توجد طلبات محفوظة بعد في هذا المتصفح.</p>';return;}wrap.innerHTML=list.map(o=>`<div class="saved-order-card"><div><strong>${o.receiptId}</strong> — ${o.product} (الكمية: ${o.qty})</div><div>الزبون: ${o.name} | الهاتف: ${o.phonesDisplay||o.phone}</div><div>العنوان: ${o.wilaya} — ${o.commune} — ${o.village}</div><div>الإجمالي: <strong>${o.totalText}</strong></div></div>`).join("");}
+function exportSavedOrders(){copyText(JSON.stringify(getSavedOrders(),null,2),"تم نسخ سجل الطلبات JSON ✓");}
 function clearSavedOrders(){localStorage.removeItem("si_orders");renderSavedOrdersCount();renderSavedOrdersList();showToast("تم مسح سجل الطلبات.");}
 function changeCartQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);saveCart();renderCart();}
 function clearCart(){cart=[];saveCart();renderCart();showToast("تم إفراغ السلة.");}
 function openCart(){renderCart();document.getElementById("cartModal").style.display="flex";}
 function closeCart(){document.getElementById("cartModal").style.display="none";}
-function renderCart(){const wrap=document.getElementById("cartItems"),sum=document.getElementById("cartSummary");if(!cart.length){wrap.innerHTML='<p class="planner-note">السلة فارغة حالياً.</p>';sum.innerHTML="";return;}wrap.innerHTML=cart.map((item,i)=>`<div class="cart-item"><div><strong>${item.name}</strong><br><small>${item.price?item.price+" دج":"حسب الطلب"}</small></div><div class="cart-qty"><button onclick="changeCartQty(${i},-1)">-</button><span>${item.qty}</span><button onclick="changeCartQty(${i},1)">+</button></div></div>`).join("");const total=cart.reduce((s,i)=>s+i.price*i.qty,0);sum.innerHTML=`مجموع المنتجات: <strong>${total} دج</strong> (التوصيل مرة واحدة يُجمع عند إتمام الطلب)`;}
+function renderCart(){const wrap=document.getElementById("cartItems"),sum=document.getElementById("cartSummary");if(!cart.length){wrap.innerHTML='<p class="ig-note">السلة فارغة حالياً.</p>';sum.innerHTML="";return;}wrap.innerHTML=cart.map((item,i)=>`<div class="cart-item"><div><strong>${item.name}</strong><br><small>${item.price?item.price+" دج":"حسب الطلب"}</small></div><div class="cart-qty"><button onclick="changeCartQty(${i},-1)">-</button><span>${item.qty}</span><button onclick="changeCartQty(${i},1)">+</button></div></div>`).join("");const total=cart.reduce((s,i)=>s+i.price*i.qty,0);sum.innerHTML=`مجموع المنتجات: <strong>${total} دج</strong> (التوصيل مرة واحدة يُجمع عند إتمام الطلب)`;}
 function checkoutCart(){if(!cart.length){showToast("السلة فارغة.");return;}const summary=cart.map(i=>`- ${i.name} × ${i.qty} (${i.price?i.price*i.qty+" دج":"حسب الطلب"})`).join("\n");const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);closeCart();openOrder("طلب من السلة ("+cart.length+" أصناف)",subtotal,true,summary);}
 function openOrder(product,unitPrice=0,isCart=false,presetDetails=""){currentOrderSubtotal=Number(unitPrice)||0;currentOrderIsCart=Boolean(isCart);document.getElementById("orderForm").style.display="block";document.getElementById("orderConfirmation").style.display="none";document.getElementById("productName").value=product;document.getElementById("quantity").value=1;document.getElementById("orderDetails").value=presetDetails;updateDeliveryInfo();document.getElementById("orderModal").style.display="flex";}
 function closeOrder(){document.getElementById("orderModal").style.display="none";}
@@ -485,82 +526,49 @@ document.getElementById("orderModal").addEventListener("click",function(e){if(e.
 document.getElementById("cartModal").addEventListener("click",function(e){if(e.target===this)closeCart();});
 document.getElementById("ordersModal").addEventListener("click",function(e){if(e.target===this)closeSavedOrders();});
 function previewOrderImage(event){const file=event.target.files[0];if(!file){orderImageFile=null;state.customFileName="";document.getElementById("fileName").textContent="لم يتم اختيار أي ملف";return;}orderImageFile=file;state.customFileName=file.name;document.getElementById("fileName").textContent=file.name;const img=document.getElementById("orderImagePreview");if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);const url=URL.createObjectURL(file);img.dataset.url=url;img.src=url;img.style.display="block";}
-function buildSweetConfirmation(data){return `يا أهلاً وسهلاً بكِ ${data.name} ✨\nيسعدنا جداً في STUDIO IMPRESSION استلام طلبك وتأكيده بكل حب 🤍\nرقم الإيصال: ${data.receiptId}`;}
 
-function buildCleanOrderPayload(payload){
-  return {
-    receiptId:String(payload.receiptId||"").trim(),
-    createdAt:String(payload.createdAt||new Date().toISOString()),
-    name:String(payload.name||"").trim(),
-    phone:String(payload.phone||"").trim(),
-    phone2:String(payload.phone2||"").trim(),
-    phonesDisplay:String(payload.phonesDisplay||"").trim(),
-    wilaya:String(payload.wilaya||"").trim(),
-    commune:String(payload.commune||"").trim(),
-    village:String(payload.village||"").trim(),
-    product:String(payload.product||"").trim(),
-    qty:Number(payload.qty)||1,
-    deliveryType:String(payload.deliveryType||"domicile"),
-    deliveryFee:Number(payload.deliveryFee)||0,
-    deliveryText:String(payload.deliveryText||"").trim(),
-    totalText:String(payload.totalText||"").trim(),
-    details:String(payload.details||"لا يوجد").trim(),
-    hasImage:Boolean(payload.hasImage),
-    imageName:String(payload.imageName||"").trim(),
-    telegramMessage:String(payload.telegramMessage||"").trim()
-  };
+function buildInstagramMessage(data){
+  return [
+    `السلام عليكم @${INSTAGRAM_HANDLE}، حابة نأكد طلبي:`,
+    `• رقم الإيصال: ${data.receiptId}`,
+    `• المنتج: ${data.product} × ${data.qty}`,
+    `• الاسم: ${data.name}`,
+    `• الهاتف: ${data.phonesDisplay}`,
+    `• العنوان: ${data.wilaya} - ${data.commune} - ${data.village}`,
+    `• التوصيل: ${data.deliveryText}`,
+    `• الإجمالي: ${data.totalText}`,
+    `• تفاصيل: ${data.details}`,
+    data.hasImage ? `• صورة مرفقة في جهازي: ${data.imageName} (سأرسلها في المحادثة)` : ""
+  ].filter(Boolean).join("\n");
 }
 
-async function sendOrderToSupabase(payload){
-  if(!SUPABASE_ORDERS_URL||!SUPABASE_ANON_KEY||SUPABASE_ANON_KEY==="PUT_YOUR_ANON_KEY_HERE"){
-    console.warn("Supabase key missing");
-    return {ok:false,mode:"missing_supabase_key"};
-  }
-  const p=buildCleanOrderPayload(payload);
-  const row={receipt_id:p.receiptId,product:p.product,qty:String(p.qty),name:p.name,phone:p.phone,phone2:p.phone2,wilaya:p.wilaya,commune:p.commune,village:p.village,delivery_fee:String(p.deliveryFee),delivery_text:p.deliveryText,total_text:p.totalText,details:p.details};
+async function copyText(text, msg){
   try{
-    const res=await fetch(SUPABASE_ORDERS_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":`Bearer ${SUPABASE_ANON_KEY}`,"Prefer":"return=minimal"},
-      body:JSON.stringify(row)
-    });
-    if(res.ok)return {ok:true,mode:"supabase_ok"};
-    const errText=await res.text().catch(()=>"");
-    console.error("Supabase insert failed:",res.status,errText);
-    return {ok:false,mode:`supabase_${res.status}`,error:errText};
-  }catch(err){
-    console.error("Supabase network error:",err);
-    return {ok:false,mode:"supabase_network_error"};
+    await navigator.clipboard.writeText(text);
+    showToast(msg);
+  }catch(_){
+    const ta=document.getElementById("dmMessageBox");
+    if(ta){ta.focus();ta.select();}
+    showToast("حدّدي النص وانسخيه يدوياً ثم الصقيه في إنستغرام.");
   }
-}
-
-async function sendOrderToWebhook(payload){
-  if(!ORDER_WEBHOOK_URL)return {ok:false,mode:"missing_url"};
-  const cleanPayload=buildCleanOrderPayload(payload);
-  try{const resp=await fetch(ORDER_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json;charset=UTF-8"},body:JSON.stringify(cleanPayload)});if(resp.ok)return {ok:true,mode:"json_cors"};return {ok:false,mode:"http_"+resp.status};}
-  catch(_){return {ok:false,mode:"network_error"};}
-}
-
-async function submitStudioImpressionOrder(payload){
-  const [sbRes,whRes]=await Promise.allSettled([sendOrderToSupabase(payload),sendOrderToWebhook(payload)]);
-  return {supabase:sbRes.status==="fulfilled"?sbRes.value:{ok:false,mode:"supabase_error"},webhook:whRes.status==="fulfilled"?whRes.value:{ok:false,mode:"webhook_error"}};
 }
 
 document.getElementById("orderForm").addEventListener("submit",async function(e){
   e.preventDefault();
-  const submitBtn=document.getElementById("submitOrderBtn"),product=document.getElementById("productName").value,name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),phone2=document.getElementById("customerPhone2").value.trim(),wilayaCode=document.getElementById("customerWilaya").value,qty=Math.max(1,Number(document.getElementById("quantity").value)||1),details=document.getElementById("orderDetails").value.trim();
+  const product=document.getElementById("productName").value,name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),phone2=document.getElementById("customerPhone2").value.trim(),wilayaCode=document.getElementById("customerWilaya").value,qty=Math.max(1,Number(document.getElementById("quantity").value)||1),details=document.getElementById("orderDetails").value.trim();
   if(!name||!phone||!phone2||!wilayaCode){showToast("يرجى ملء الاسم ورقم الهاتف 1 ورقم الهاتف 2 والولاية.");return;}
   const hub=document.getElementById("tariffHub").value,w=tariffs[hub]&&tariffs[hub][Number(wilayaCode)];
   if(!w){showToast("يتعذر التوصيل إلى هذه الولاية.");return;}
   const wName=getWilayaName(wilayaCode),dtype=document.getElementById("deliveryType").value==="desk"?"desk":"domicile",deliveryFee=dtype==="desk"?w.desk:w.dom,deliveryText=`${dtype==="desk"?"للمكتب (Stop desk)":"للمنزل (A domicile)"} - ${deliveryFee} دج`,commune=(document.getElementById("customerCommuneCustom").value.trim()||document.getElementById("customerCommune").value||"غير محدد"),village=(document.getElementById("customerVillageCustom").value.trim()||document.getElementById("customerVillageSelect").value||"غير محدد"),subtotal=getOrderSubtotal(qty),totalText=subtotal>0?`${subtotal+deliveryFee} دج`:`${deliveryFee} دج (توصيل فقط)`,receiptId="SI-"+Date.now().toString().slice(-6);
   const payload={receiptId,createdAt:new Date().toISOString(),name,phone,phone2,phonesDisplay:`${phone} / ${phone2}`,wilaya:wName,commune,village,product,qty,deliveryType:dtype,deliveryFee,deliveryText,totalText,details:details||"لا يوجد",hasImage:Boolean(orderImageFile),imageName:orderImageFile?orderImageFile.name:""};
-  submitBtn.disabled=true;
-  const res=await submitStudioImpressionOrder(payload);
-  submitBtn.disabled=false;
   const saved=getSavedOrders();saved.unshift(payload);localStorage.setItem("si_orders",JSON.stringify(saved));renderSavedOrdersCount();
+
+  lastOrderSummaryText=buildInstagramMessage(payload);
+  try{await navigator.clipboard.writeText(lastOrderSummaryText);}catch(_){}
+
   document.getElementById("orderForm").style.display="none";
   const conf=document.getElementById("orderConfirmation");conf.style.display="block";
-  conf.innerHTML=`<div class="confirm-card"><h3>تم تسجيل الطلب (${receiptId})</h3><div class="sweet-msg" id="sweetMsgBox">${buildSweetConfirmation(payload)}</div><div>حالة Supabase: <strong>${res.supabase.ok?"تم الحفظ ✓":res.supabase.mode}</strong></div></div>`;
+  conf.innerHTML=`<div class="confirm-card"><h3>تم تجهيز رسالة الطلب (${receiptId})</h3><textarea id="dmMessageBox" class="dm-textarea" readonly>${lastOrderSummaryText}</textarea><div class="confirm-actions"><button type="button" class="copy-summary-btn" onclick="copyText(document.getElementById('dmMessageBox').value,'تم نسخ الرسالة — الصقيها في DM ✓')">نسخ الرسالة</button><a class="ig-send-btn" href="${INSTAGRAM_DM_URL}" target="_blank" rel="noopener noreferrer">إرسال في DM</a></div><div class="ig-note">إذا لم يفتح رابط DM على بعض المتصفحات، افتحي <a href="${INSTAGRAM_PROFILE_URL}" target="_blank" rel="noopener noreferrer">@S.impression</a> والصقي الرسالة.</div></div>`;
 });
 
 renderCartCount();
