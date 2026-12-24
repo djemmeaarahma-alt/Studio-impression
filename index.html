@@ -249,9 +249,10 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
   <h3>STUDIO IMPRESSION</h3>
   <p>تلمسان – الجزائر</p>
   <p>التصميم والطباعة حسب الطلب</p>
-  <p>صفحاتنا: Facebook: Tlemcen impression | Instagram: S.impression</p>
+  <p>صفحاتنا: Facebook: Tlemcen impression | Instagram: s.impression</p>
   <div class="social-links">
-   <a class="ig-btn" href="https://www.instagram.com/s.impression/" target="_blank" rel="noopener noreferrer">Instagram — S.impression</a>
+   <a class="ig-btn" href="https://ig.me/m/s.impression" target="_blank" rel="noopener noreferrer">Instagram DM — s.impression</a>
+   <a class="ig-btn" href="https://www.instagram.com/s.impression/" target="_blank" rel="noopener noreferrer">Instagram — s.impression</a>
   </div>
  </div>
 </section>
@@ -259,7 +260,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <footer>
  <div class="logo">STUDIO <span>IMPRESSION</span></div>
  <p>Boutique Printing Studio — Creativity in every impression.</p>
- <a class="footer-ig" href="https://www.instagram.com/s.impression/" target="_blank" rel="noopener noreferrer">Instagram: S.impression</a>
+ <a class="footer-ig" href="https://www.instagram.com/s.impression/" target="_blank" rel="noopener noreferrer">Instagram: s.impression</a>
  <p>© 2027 STUDIO IMPRESSION</p>
 </footer>
 
@@ -275,7 +276,7 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <div class="coloring-modal" id="notebookDesignModal"><div class="coloring-box"><div class="coloring-top"><h2>Notebook Design</h2><button class="coloring-close" onclick="closeNotebookDesign()">إغلاق ✕</button></div><p class="planner-note">اختاري الغلاف والتصميم، ثم حددي عدد الصفحات.</p><h3>الأغلفة</h3><div class="coloring-grid" id="notebookCoversGrid"></div><h3>التصاميم الداخلية</h3><div class="coloring-grid" id="notebookInsideGrid"></div><p class="planner-note"><strong>الأسعار:</strong> 100 صفحة: 500 دج — 150 صفحة: 750 دج — 200 صفحة: 800 دج — 250 صفحة: 1100 دج.</p></div></div>
 <div class="coloring-modal" id="ramadanModal"><div class="coloring-box"><div class="coloring-top"><h2>Ramadan</h2><button class="coloring-close" onclick="closeRamadan()">إغلاق ✕</button></div><div class="coloring-grid" id="ramadanGrid"></div></div></div>
 <div class="coloring-modal" id="recipesModal"><div class="coloring-box"><div class="coloring-top"><h2>Mes recettes</h2><button class="coloring-close" onclick="closeRecipes()">إغلاق ✕</button></div><div class="coloring-grid" id="recipesGrid"></div></div></div>
-<div class="coloring-modal" id="professorNotebooksModal"><div class="coloring-box"><div class="coloring-top"><h2>Professors’ &amp; Supervisors’ Notebooks</h2><button class="coloring-close" onclick="closeProfessorNotebooks()">إغلاق ✕</button></div><div class="coloring-grid" id="professorNotebooksGrid"></div><div class="contact-card"><p><strong>Facebook:</strong> Tlemcen impression</p><p><strong>Instagram:</strong> <a href="https://www.instagram.com/s.impression/" target="_blank" rel="noopener noreferrer">S.impression</a></p></div></div></div>
+<div class="coloring-modal" id="professorNotebooksModal"><div class="coloring-box"><div class="coloring-top"><h2>Professors’ &amp; Supervisors’ Notebooks</h2><button class="coloring-close" onclick="closeProfessorNotebooks()">إغلاق ✕</button></div><div class="coloring-grid" id="professorNotebooksGrid"></div><div class="contact-card"><p><strong>Facebook:</strong> Tlemcen impression</p><p><strong>Instagram:</strong> <a href="https://www.instagram.com/s.impression/" target="_blank" rel="noopener noreferrer">s.impression</a></p></div></div></div>
 <div class="coloring-modal" id="decorationModal"><div class="coloring-box"><div class="coloring-top"><h2>Decoration</h2><button class="coloring-close" onclick="closeDecoration()">إغلاق ✕</button></div><p class="planner-note">اضغطي على الحجم المطلوب لإظهار السعر.</p><div class="coloring-grid" id="decorationGrid"></div></div></div>
 <div class="coloring-modal" id="largeBrochuresModal"><div class="coloring-box"><div class="coloring-top"><h2>Large Brochures</h2><button class="coloring-close" onclick="closeLargeBrochures()">إغلاق ✕</button></div><p class="planner-note">مطبوعة — اضغطي على الحجم المطلوب لإظهار السعر.</p><div class="coloring-grid" id="largeBrochuresGrid"></div></div></div>
 <div class="coloring-modal" id="budgetingModal"><div class="coloring-box"><div class="coloring-top"><h2>Budgeting Book</h2><button class="coloring-close" onclick="closeBudgetingBook()">إغلاق ✕</button></div><p class="planner-note">دفتر الميزانية — السعر: 1500 دج.</p><div class="coloring-grid" id="budgetingGrid"></div></div></div>
@@ -390,6 +391,8 @@ footer p{font-size:11px;color:var(--muted);margin-top:10px}
 <script>
 const ORDER_WEBHOOK_URL = "https://hook.eu1.make.com/qyivihnzaifw3dfcif0rl7y7uphyuf6w";
 const ALGERIA_GEO_URL = "https://raw.githubusercontent.com/islam-re/Algeria-wilayas/main/json/wilaya-daira-commune/wilaya-daira-commune-arabic.json";
+const IG_USERNAME = "s.impression";
+const IG_DM_URL = "https://ig.me/m/s.impression";
 const SHOW_COMBINED_TOTAL = true;
 
 let currentOrderSubtotal=0;
@@ -934,6 +937,49 @@ function previewOrderImage(event){
  const url=URL.createObjectURL(file);img.dataset.url=url;img.src=url;img.style.display="block";
 }
 
+function buildInstagramOrderText(data){
+ return [
+  "طلب جديد — STUDIO IMPRESSION",
+  `رقم الإيصال: ${data.receiptId}`,
+  `الاسم واللقب: ${data.name}`,
+  `الهاتف: ${data.phonesDisplay}`,
+  `المنتج: ${data.product} (الكمية: ${data.qty})`,
+  `العنوان: ${data.wName} — ${data.commune} — ${data.village}`,
+  `التوصيل: ${data.deliveryText}`,
+  `الإجمالي: ${data.totalText}`,
+  `التفاصيل: ${data.details || "لا يوجد"}`
+ ].join("\n");
+}
+
+function copyOrderForInstagram(btn){
+ const box=document.getElementById("igOrderBox");
+ if(!box)return;
+ const text=box.textContent.trim();
+ if(navigator.clipboard?.writeText){
+  navigator.clipboard.writeText(text).then(()=>{
+   if(btn)btn.textContent="تم نسخ الطلبية ✓";
+   showToast("تم نسخ الطلبية ✓");
+  }).catch(()=>showToast("انسخي الطلبية يدوياً من الخانة."));
+ }else{
+  showToast("انسخي الطلبية يدوياً من الخانة.");
+ }
+}
+
+function confirmAndOpenInstagramDm(btn){
+ const box=document.getElementById("igOrderBox");
+ if(!box)return;
+ const text=box.textContent.trim();
+ const openIg=()=>{
+  window.open(IG_DM_URL,"_blank","noopener,noreferrer");
+  if(btn)btn.textContent=`تم النسخ وفُتح ${IG_USERNAME} — اضغطي إرسال ✓`;
+ };
+ if(navigator.clipboard?.writeText){
+  navigator.clipboard.writeText(text).then(openIg).catch(openIg);
+ }else{
+  openIg();
+ }
+}
+
 function buildSweetConfirmation(data){
  return `يا أهلاً وسهلاً بكِ ${data.name} 🤍✨\nيسعدنا جداً في STUDIO IMPRESSION استلام طلبكِ وتأكيده بكل حب!\n\n🧾 رقم الإيصال: ${data.receiptId}\n📞 الهاتف: ${data.phonesDisplay}\n🎀 المنتج: ${data.product} (الكمية: ${data.qty})\n📍 التوصيل: ${data.wName} — ${data.commune} — ${data.deliveryText}\n💰 الإجمالي: ${data.totalText}\n\nبدأنا نُحضّر تفاصيلكِ بعناية لتصل إليكِ بأجمل صورة 🌸`;
 }
@@ -1039,6 +1085,9 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   ? "تم إرسال الطلب وحفظه في «طلباتي» — إذا وصلت رسالة فارغة في Telegram فراجع ربط {{telegramMessage}} داخل Make ✓"
   : `تم حفظ الإيصال في «طلباتي» (${sendResult.mode})، يُرجى التحقق من الشبكة أو إعدادات Make.`;
 
+ const igOrderText=buildInstagramOrderText({
+  receiptId,name,phonesDisplay,product,qty,wName,commune,village,deliveryText,totalText,details
+ });
  const sweetMsg=buildSweetConfirmation({receiptId,name,phonesDisplay,product,qty,wName,commune,deliveryText,totalText});
  document.getElementById("orderForm").style.display="none";
  const conf=document.getElementById("orderConfirmation");conf.style.display="block";
@@ -1052,6 +1101,9 @@ document.getElementById("orderForm").addEventListener("submit",async function(e)
   <p><strong>العنوان:</strong> ${wName} — ${commune} — ${village}</p>
   <p><strong>التوصيل:</strong> ${deliveryText}</p>
   <p><strong>الإجمالي:</strong> ${totalText}</p>
+  <div class="sweet-msg" id="igOrderBox">${igOrderText}</div>
+  <button type="button" onclick="copyOrderForInstagram(this)">نسخ الطلبية</button>
+  <button type="button" onclick="confirmAndOpenInstagramDm(this)">تأكيد وإرسال إلى إنستغرام (${IG_USERNAME})</button>
   <div class="sweet-msg" id="sweetMsgBox">${sweetMsg}</div>
   <button type="button" onclick="copySweetMsg(this)">نسخ رسالة التأكيد اللطيفة</button>
   <button type="button" onclick="closeOrder();openSavedOrders()">فتح سجل «طلباتي»</button>
